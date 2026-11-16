@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng Làm Việc Cuộc Họp - Meeting AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 1. Thanh điều hướng Header -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🎙️</span>
+            <div>
+                <h2>Meeting AI</h2>
+                <span class="nav-sub">Hệ thống ghi biên bản cuộc họp thông minh</span>
+            </div>
+        </div>
+        <div class="nav-user" id="navUserSection">
+            <span id="navRoleBadge" class="badge badge-user">Thành Viên (User)</span>
+            <span id="navUserGreeting" class="user-greeting">Xin chào, Thành Viên</span>
+            <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị & Thống Kê</button>
+            <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ==================== KHỐI 1: TẢI LÊN FILE ÂM THANH ==================== -->
+        <div class="card">
+            <h2>🎙️ Bước 1: Tải lên file âm thanh cuộc họp</h2>
+            <p class="desc">Hỗ trợ các định dạng: MP3, WAV, M4A, AAC, FLAC. File sẽ được lưu trữ riêng cho tài khoản của bạn.</p>
+
+            <div class="upload-zone" id="dropZone">
+                <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.aac,.flac">
+                <label for="audioInput" class="upload-btn">📁 Kéo thả hoặc Chọn file âm thanh</label>
+                <p id="selectedFileName">Chưa chọn file nào</p>
+            </div>
+
+            <!-- Trình phát nghe trước âm thanh -->
+            <div class="audio-preview-section" id="audioPreviewSection" style="display: none;">
+                <h3>🎧 Nghe thử trước khi gửi:</h3>
+                <audio id="audioPlayer" controls></audio>
+            </div>
+
+            <button id="uploadBtn" class="action-btn" disabled>🚀 Gửi lên Server (FastAPI)</button>
+
+            <!-- Trạng thái & kết quả upload -->
+            <div id="statusMessage" class="status-box" style="display: none;"></div>
+            <div id="resultBox" class="result-box" style="display: none;"></div>
+
+            <!-- Hộp kích hoạt bóc băng AI & Tách người nói -->
+            <div id="aiActionBox" class="ai-action-box" style="display: none;">
+                <div class="ai-action-header">
+                    <div>
+                        <h3>🤖 Giai đoạn 2: Bóc băng & Tách người nói AI</h3>
+                        <p class="desc" style="margin-bottom: 0;">Mô hình: Faster-Whisper Small (int8) + Pyannote Diarization 3.1.</p>
+                    </div>
+                    <button id="startAiBtn" class="btn btn-primary btn-ai">🎙️ Bắt đầu bóc băng & Nhận diện người nói</button>
+                </div>
+
+                <!-- Hiệu ứng đang chạy AI -->
+                <div id="aiLoadingIndicator" class="ai-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <div>
+                        <strong>Đang xử lý âm thanh tiếng Việt & tách từng người nói...</strong>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Quá trình phân đoạn có thể mất 10 - 30 giây tùy độ dài file, vui lòng đợi nhé!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== KHỐI 2: KỊCH BẢN ĐỐI THOẠI (TRANSCRIPT) ==================== -->
+        <div id="transcriptSection" class="card" style="margin-top: 25px; display: none;">
+            <div class="card-header-flex">
+                <div>
+                    <h3>💬 Kịch bản đối thoại cuộc họp</h3>
+                    <p class="desc" style="margin-bottom: 0;">
+                        👉 <em>Bấm vào câu bất kỳ để nghe lại! Âm thanh phát đến đâu, câu thoại sáng viền vàng theo dõi đến đó.</em>
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button id="quickExtractActionsBtn" class="btn btn-warning btn-sm">⚡ Bóc tách Action Items</button>
+                    <div class="transcript-badges" id="transcriptBadges">
+                        <!-- Thống kê số lượng người nói và thời lượng -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danh sách câu thoại đồng bộ âm thanh -->
+            <div id="dialogueList" class="dialogue-container">
+                <!-- Dữ liệu câu thoại render bằng JavaScript -->
+            </div>
+        </div>
+
+        <!-- ==================== KHỐI 3: VIỆC CẦN LÀM & DEADLINE (ACTION ITEMS) ==================== -->
+        <div id="actionItemsSection" class="card" style="margin-top: 25px; display: none;">
+            <div class="card-header-flex">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <h3>✅ Danh sách Việc cần làm & Hạn chót (Action Items)</h3>
+                        <span id="actionItemsCountBadge" class="badge" style="background: #e0e7ff; color: #3730a3; padding: 4px 9px;">0 việc</span>
+                    </div>
+                    <p class="desc" style="margin-bottom: 0;">
+                        Mô hình Token Classification NER (Electra) và Temporal Parser bóc tách người phụ trách, nội dung việc và hạn chót.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button id="extractActionsBtn" class="btn btn-warning">⚡ Bóc tách Việc cần làm & Deadline</button>
+                    <button id="addManualActionBtn" class="btn btn-sm btn-outline-primary">+ Thêm việc thủ công</button>
+                </div>
+            </div>
+
+            <!-- Form Thêm việc thủ công (ẩn/hiện) -->
+            <div id="manualActionBox" class="manual-action-box" style="display: none; margin-top: 15px;">
+                <h4 style="margin-bottom: 10px; color: var(--primary);">➕ Thêm công việc thủ công</h4>
+                <form id="manualActionForm">
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label>Người phụ trách:</label>
+                            <input type="text" id="manualAssignee" placeholder="VD: Lan, Tuấn, Nam..." required>
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Nội dung công việc:</label>
+                            <input type="text" id="manualTask" placeholder="VD: Thiết kế giao diện báo cáo, kiểm thử API..." required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Hạn chót (Deadline):</label>
+                            <input type="date" id="manualDeadlineDate">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label>Trạng thái:</label>
+                            <select id="manualStatus" class="form-control">
+                                <option value="TODO">TODO (Chưa làm)</option>
+                                <option value="IN_PROGRESS">IN PROGRESS (Đang làm)</option>
+                                <option value="DONE">DONE (Đã xong)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-actions" style="margin-top: 12px; display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-success btn-sm">💾 Thêm vào danh sách</button>
+                        <button type="button" id="cancelManualActionBtn" class="btn btn-secondary btn-sm">Hủy</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Hiệu ứng đang chạy NER AI -->
+            <div id="nerLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px;">
+                <div class="spinner"></div>
+                <div>
+                    <strong>Đang quét thực thể tên người & phân tích hạn chót bằng NLP...</strong>
+                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Mô hình NlpHUST/ner-vietnamese-electra-base đang xử lý.</p>
+                </div>
+            </div>
+
+            <!-- Bảng Action Items -->
+            <div class="table-responsive" style="margin-top: 15px;">
+                <table class="data-table action-items-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 140px;">👤 Người phụ trách</th>
+                            <th style="min-width: 320px;">📋 Nội dung công việc</th>
+                            <th style="width: 210px;">📅 Hạn chót (Deadline)</th>
+                            <th style="width: 140px;">📌 Trạng thái</th>
+                            <th style="width: 120px; text-align: center;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="actionItemsTableBody">
+                        <!-- Render bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="actionItemsEmptyHint" class="empty-hint" style="display: none; padding: 25px; text-align: center;">
+                Chưa có việc cần làm nào được ghi nhận. Bấm <strong>"⚡ Bóc tách Việc cần làm & Deadline"</strong> để AI tự động phân tích kịch bản hoặc bấm <strong>"+ Thêm việc thủ công"</strong>.
+            </div>
+        </div>
+
+        <!-- ==================== KHỐI 4: DANH SÁCH CUỘC HỌP CỦA BẠN ==================== -->
+        <div class="card" style="margin-top: 25px;">
+            <div class="card-header-flex">
+                <h3>📁 Các cuộc họp của bạn</h3>
+                <button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary">🔄 Làm mới</button>
+            </div>
+            <div id="userMeetingsList" class="user-meetings-container">
+                <p class="empty-hint">Chưa có cuộc họp nào được ghi lại.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/workspace.js"></script>
+</body>
+
+</html>
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị Hệ Thống & Thống Kê - Meeting AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 1. Thanh điều hướng Header -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🎙️</span>
+            <div>
+                <h2>Meeting AI</h2>
+                <span class="nav-sub">Hệ thống ghi biên bản cuộc họp thông minh</span>
+            </div>
+        </div>
+        <div class="nav-user" id="navUserSection">
+            <span id="navRoleBadge" class="badge badge-admin">Quản Trị Viên (Admin)</span>
+            <span id="navUserGreeting" class="user-greeting">Xin chào, Quản Trị Viên</span>
+            <button id="navWorkspaceSwitchBtn" class="nav-btn">🎙️ Workspace Cuộc Họp</button>
+            <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ==================== KHỐI THỐNG KÊ TỔNG QUAN (4 THẺ) ==================== -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-info">
+                    <h4 id="statTotalUsers">0</h4>
+                    <p>Tổng số Người Dùng</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📁</div>
+                <div class="stat-info">
+                    <h4 id="statTotalMeetings">0</h4>
+                    <p>Tổng số Cuộc Họp</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <h4 id="statCompletedMeetings">0</h4>
+                    <p>Cuộc Họp Hoàn Tất</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <h4 id="statProcessingMeetings">0</h4>
+                    <p>Đang Xử Lý AI</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== BẢNG QUẢN LÝ TÀI KHOẢN NGƯỜI DÙNG ==================== -->
+        <div class="card" style="margin-top: 25px;">
+            <div class="card-header-flex">
+                <h3>👥 Danh sách Tất Cả Tài Khoản Hệ Thống</h3>
+                <button id="adminShowAddUserBtn" class="btn btn-sm btn-primary">+ Thêm Thành Viên Mới</button>
+            </div>
+            <p class="desc">Chỉ Admin mới có quyền xem, tạo mới và xóa tài khoản của các thành viên.</p>
+
+            <!-- Form Thêm Thành Viên Mới (mặc định ẩn) -->
+            <div id="adminAddUserBox" class="admin-add-user-box" style="display: none;">
+                <h4>➕ Thêm tài khoản thành viên mới (Quyền Admin)</h4>
+                <form id="adminAddUserForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Họ tên: <span class="req" style="color: red;">*</span></label>
+                            <input type="text" id="adminNewFullname" placeholder="Ví dụ: Trần Văn Tuấn" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tên đăng nhập: <span class="req" style="color: red;">*</span></label>
+                            <input type="text" id="adminNewUsername" placeholder="viết liền (tuan_tv)" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mật khẩu: <span class="req" style="color: red;">*</span></label>
+                            <input type="password" id="adminNewPassword" placeholder="Tối thiểu 4 ký tự" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Số điện thoại: <span class="req" style="color: red;">*</span></label>
+                            <input type="tel" id="adminNewPhone" pattern="0[0-9]{9}" maxlength="10" placeholder="Đủ 10 số (VD: 0987654321)" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="adminNewEmail" placeholder="tuan@gmail.com (tùy chọn)">
+                        </div>
+                        <div class="form-group">
+                            <label>Phân quyền:</label>
+                            <select id="adminNewRole" class="form-control">
+                                <option value="user">User (Người dùng thường)</option>
+                                <option value="admin">Admin (Quản trị viên)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Ngày sinh:</label>
+                            <input type="date" id="adminNewDob">
+                        </div>
+                        <div class="form-group">
+                            <label>Giới tính:</label>
+                            <div class="gender-radio-group">
+                                <label class="radio-label"><input type="radio" name="adminNewGender" value="Nam" checked> Nam</label>
+                                <label class="radio-label"><input type="radio" name="adminNewGender" value="Nữ"> Nữ</label>
+                                <label class="radio-label"><input type="radio" name="adminNewGender" value="Khác"> Khác</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Lưu Thành Viên</button>
+                        <button type="button" id="adminCancelAddUserBtn" class="btn btn-secondary">Hủy Bỏ</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bảng danh sách người dùng -->
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">ID</th>
+                            <th>Họ và Tên</th>
+                            <th>Tên Đăng Nhập</th>
+                            <th style="width: 85px; text-align: center;">Quyền Hạn</th>
+                            <th style="width: 75px; text-align: center;">Giới Tính</th>
+                            <th style="width: 95px;">Ngày Sinh</th>
+                            <th style="width: 105px;">Số Điện Thoại</th>
+                            <th>Email</th>
+                            <th style="width: 95px; text-align: center;">Số Cuộc Họp</th>
+                            <th style="width: 85px; text-align: center;">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersTableBody">
+                        <!-- Dữ liệu render bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
+

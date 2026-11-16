@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập & Đăng Ký - Meeting AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- 1. Thanh điều hướng Header -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">🎙️</span>
+            <div>
+                <h2>Meeting AI</h2>
+                <span class="nav-sub">Hệ thống ghi biên bản cuộc họp thông minh</span>
+            </div>
+        </div>
+        <div class="nav-user">
+            <span class="badge badge-user">Cổng Đăng Nhập</span>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 580px; margin-top: 40px;">
+        <!-- ==================== KHỐI ĐĂNG NHẬP / ĐĂNG KÝ ==================== -->
+        <section class="card auth-card">
+            <div class="auth-tabs">
+                <button id="tabLoginBtn" class="auth-tab active">🔑 Đăng Nhập</button>
+                <button id="tabRegisterBtn" class="auth-tab">📝 Đăng Ký Tài Khoản Mới</button>
+            </div>
+
+            <!-- Form Đăng Nhập -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginUsername">Tên đăng nhập:</label>
+                    <input type="text" id="loginUsername" placeholder="Nhập tên đăng nhập..." required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mật khẩu:</label>
+                    <input type="password" id="loginPassword" placeholder="Nhập mật khẩu..." required autocomplete="current-password">
+                </div>
+                <button type="submit" class="action-btn">🚀 Đăng Nhập Ngay</button>
+
+                <div class="demo-accounts-hint">
+                    <p><strong>💡 Tài khoản mẫu thử nghiệm:</strong></p>
+                    <p>• <strong>Admin:</strong> <code>admin</code> / Mật khẩu: <code>admin123</code> (vào trang Thống kê & Quản trị)</p>
+                    <p>• <strong>User:</strong> <code>tuan123</code> / Mật khẩu: <code>123456</code> (vào trang Workspace Cuộc họp)</p>
+                </div>
+            </form>
+
+            <!-- Form Đăng Ký Người Dùng Mới (Quyền User) -->
+            <form id="registerForm" class="auth-form" style="display: none;">
+                <div class="alert alert-info" style="background: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px; border-radius: 6px; font-size: 0.9rem; color: #1e40af; margin-bottom: 15px;">
+                    ℹ️ <em>Đăng ký công khai áp dụng cho tài khoản <strong>Thành viên (User)</strong>. Tài khoản Admin được quản trị nội bộ.</em>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFullname">Họ và tên: <span class="req" style="color: red;">*</span></label>
+                        <input type="text" id="regFullname" placeholder="Ví dụ: Nguyễn Văn An" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regUsername">Tên đăng nhập: <span class="req" style="color: red;">*</span></label>
+                        <input type="text" id="regUsername" placeholder="viết liền không dấu (an_nv)" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Mật khẩu: <span class="req" style="color: red;">*</span></label>
+                        <input type="password" id="regPassword" placeholder="Tối thiểu 4 ký tự..." required autocomplete="new-password">
+                    </div>
+                    <div class="form-group">
+                        <label for="regDob">Ngày sinh:</label>
+                        <input type="date" id="regDob">
+                    </div>
+                </div>
+
+                <!-- Giới tính tích chọn Radio -->
+                <div class="form-group">
+                    <label>Giới tính: <span class="req" style="color: red;">*</span></label>
+                    <div class="gender-radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="regGender" value="Nam" checked> Nam
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="regGender" value="Nữ"> Nữ
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="regGender" value="Khác"> Khác
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPhone">Số điện thoại: <span class="req" style="color: red;">*</span></label>
+                        <input type="tel" id="regPhone" pattern="0[0-9]{9}" maxlength="10" placeholder="Đủ 10 số (VD: 0912345678)" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email (nếu có):</label>
+                        <input type="email" id="regEmail" placeholder="an@gmail.com (tùy chọn)">
+                    </div>
+                </div>
+
+                <button type="submit" class="action-btn btn-success">✅ Hoàn Tất Đăng Ký (User)</button>
+            </form>
+
+            <div id="authStatusMessage" class="status-box" style="display: none; margin-top: 15px;"></div>
+        </section>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/common.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
+

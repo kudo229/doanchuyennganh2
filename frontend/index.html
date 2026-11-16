@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting AI - Hệ thống Ghi Biên Bản Thông Minh</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Điều hướng tự động theo trạng thái đăng nhập
+        (function() {
+            try {
+                var userRaw = sessionStorage.getItem('meeting_ai_user');
+                if (!userRaw) {
+                    window.location.replace('login.html');
+                } else {
+                    var user = JSON.parse(userRaw);
+                    if (user && user.role === 'admin') {
+                        window.location.replace('admin.html');
+                    } else {
+                        window.location.replace('workspace.html');
+                    }
+                }
+            } catch (e) {
+                window.location.replace('login.html');
+            }
+        })();
+    </script>
+</head>
+
+<body style="display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f8fafc;">
+    <div style="text-align: center; max-width: 460px; padding: 30px; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #e2e8f0;">
+        <span style="font-size: 3rem;">🎙️</span>
+        <h2 style="color: #4f46e5; margin: 12px 0 6px;">Meeting AI</h2>
+        <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 20px;">Hệ thống đang chuyển hướng tới phân hệ phù hợp...</p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <a href="login.html" class="btn btn-primary" style="text-decoration: none; font-size: 0.85rem;">🔑 Đăng Nhập</a>
+            <a href="workspace.html" class="btn btn-secondary" style="text-decoration: none; font-size: 0.85rem;">🎙️ Workspace</a>
+            <a href="admin.html" class="btn btn-secondary" style="text-decoration: none; font-size: 0.85rem;">📊 Quản Trị</a>
+        </div>
+    </div>
+</body>
+
+</html>

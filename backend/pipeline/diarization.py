@@ -1,0 +1,166 @@
+import os
+from pathlib import Path
+from typing import List, Dict, Any, Optional, Union
+import torch
+from pyannote.audio import Pipeline
+
+from backend.core.config import HF_TOKEN
+from backend.pipeline.audio_utils import convert_to_wav_16k_mono, get_audio_info
+
+# Bộ nhớ đệm lưu pipeline đã nạp để tối ưu tài nguyên
+_cached_diarization_pipeline = None
+
+
+def get_diarization_pipeline(
+    token: Optional[str] = None,
+    device: Optional[str] = None
+) -> Pipeline:
+    """
+    Khởi tạo hoặc tái sử dụng Pyannote Diarization Pipeline (Singleton Pattern).
+    Mô hình: pyannote/speaker-diarization-3.1
+    """
+    global _cached_diarization_pipeline
+
+    if _cached_diarization_pipeline is not None:
+        return _cached_diarization_pipeline
+
+    auth_token = token or HF_TOKEN
+    if not auth_token:
+        raise ValueError(
+            "Không tìm thấy Hugging Face Token! Vui lòng thiết lập HF_TOKEN trong file .env."
+        )
+
+    print("-> Đang tải mô hình phân đoạn người nói: pyannote/speaker-diarization-3.1...")
+    pipeline = Pipeline.from_pretrained(
+        "pyannote/speaker-diarization-3.1",
+        use_auth_token=auth_token.strip()
+    )
+
+    # Chọn thiết bị chạy (Ưu tiên GPU CUDA nếu có, fallback về CPU)
+    if device is None:
+        selected_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    else:
+        selected_device = torch.device(device)
+
+    print(f"✓ Gán Pyannote Pipeline vào thiết bị: {selected_device}")
+    pipeline.to(selected_device)
+
+    _cached_diarization_pipeline = pipeline
+    return _cached_diarization_pipeline
+
+
+def format_speaker_label(raw_speaker: str, speaker_mapping: Dict[str, str]) -> str:
+    """
+    Chuyển đổi nhãn SPEAKER_00, SPEAKER_01 thành 'Người nói A', 'Người nói B'...
+    """
+    if raw_speaker not in speaker_mapping:
+        index = len(speaker_mapping)
+        # Bảng chữ cái A, B, C, D...
+        letter = chr(65 + index) if index < 26 else str(index + 1)
+        speaker_mapping[raw_speaker] = f"Người nói {letter}"
+    return speaker_mapping[raw_speaker]
+
+
+def diarize(
+    audio_path: Union[str, Path],
+    token: Optional[str] = None,
+    num_speakers: Optional[int] = None,
+    min_speakers: Optional[int] = None,
+    max_speakers: Optional[int] = None,
+    device: Optional[str] = None
+) -> Dict[str, Any]:
+    """
+    Tách và nhận diện các đoạn giọng nói của từng người trong file âm thanh.
+
+    Parameters
+    ----------
+    audio_path : str | Path
+        Đường dẫn file âm thanh cuộc họp.
+    token : str, optional
+        Hugging Face Access Token. Mặc định lấy từ file .env.
+    num_speakers : int, optional
+        Số lượng người nói chính xác nếu biết trước (ví dụ: cuộc họp có 2 người).
+    min_speakers : int, optional
+        Số người nói tối thiểu.
+    max_speakers : int, optional
+        Số người nói tối đa.
+    device : str, optional
+        'cuda' hoặc 'cpu'.
+
+    Returns
+    -------
+    dict
+        {
+            "status": "success",
+            "num_speakers": int,
+            "speakers": list,
+            "turns": [
+                {
+                    "start": float,
+                    "end": float,
+                    "duration": float,
+                    "speaker": str,      # 'Người nói A'
+                    "raw_speaker": str  # 'SPEAKER_00'
+                }
+            ]
+        }
+    """
+    input_file = Path(audio_path).resolve()
+    if not input_file.exists():
+        raise FileNotFoundError(f"Không tìm thấy file âm thanh: {input_file}")
+
+    # 1. Đảm bảo âm thanh chuẩn 16kHz Mono WAV (Yêu cầu bắt buộc của Pyannote)
+    info = get_audio_info(input_file)
+    if info.get("is_16k_mono") is True:
+        wav_path = input_file
+    else:
+        wav_path = convert_to_wav_16k_mono(input_file)
+
+    # 2. Lấy Pipeline từ cache
+    pipeline = get_diarization_pipeline(token=token, device=device)
+
+    # 3. Thiết lập các tham số số lượng người nói nếu có
+    pipeline_params = {}
+    if num_speakers is not None:
+        pipeline_params["num_speakers"] = int(num_speakers)
+    if min_speakers is not None:
+        pipeline_params["min_speakers"] = int(min_speakers)
+    if max_speakers is not None:
+        pipeline_params["max_speakers"] = int(max_speakers)
+
+    print(f"-> Đang thực thi tách người nói trên file: {wav_path.name}...")
+    diarization_result = pipeline(str(wav_path), **pipeline_params)
+
+    # 4. Trích xuất danh sách các lượt nói (Speaker Turns)
+    turns = []
+    speaker_mapping = {}
+    speaker_total_time = {}
+
+    for turn, _, speaker in diarization_result.itertracks(yield_label=True):
+        friendly_label = format_speaker_label(speaker, speaker_mapping)
+        turn_duration = round(turn.end - turn.start, 2)
+
+        speaker_total_time[friendly_label] = (
+            speaker_total_time.get(friendly_label, 0.0) + turn_duration
+        )
+
+        turns.append({
+            "start": round(turn.start, 2),
+            "end": round(turn.end, 2),
+            "duration": turn_duration,
+            "speaker": friendly_label,
+            "raw_speaker": speaker
+        })
+
+    unique_speakers = list(speaker_mapping.values())
+
+    return {
+        "status": "success",
+        "num_speakers": len(unique_speakers),
+        "speakers": unique_speakers,
+        "speaker_time_stats": {
+            spk: round(sec, 2) for spk, sec in speaker_total_time.items()
+        },
+        "turns": turns
+    }
+

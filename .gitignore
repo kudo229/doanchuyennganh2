@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Storage & Uploads
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Models & Weights
+*.pt
+*.bin
+*.onnx
+*.safetensors
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

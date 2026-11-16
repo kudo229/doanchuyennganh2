@@ -1,0 +1,45 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+
+from backend.core.config import STORAGE_DIR
+from backend.controllers import auth_router, admin_router, meeting_router
+
+# 1. Khởi tạo FastAPI App
+app = FastAPI(
+    title="Meeting AI API",
+    description="Backend API phục vụ tự động chuyển đổi âm thanh cuộc họp sang biên bản & Quản lý người dùng (Kiến trúc MVC)",
+    version="1.2.0"
+)
+
+# 2. Cấu hình CORS (Cho phép Frontend kết nối)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# 3. Phục vụ phát file âm thanh trực tiếp cho trình duyệt
+app.mount("/api/storage", StaticFiles(directory=str(STORAGE_DIR)), name="storage")
+
+# 4. Đăng ký các Controllers (Routers)
+app.include_router(auth_router)
+app.include_router(admin_router)
+app.include_router(meeting_router)
+
+# 5. API Healthcheck Endpoint
+@app.get("/api/health", summary="Health Check API")
+def read_root():
+    return {
+        "status": "success",
+        "message": "Chào mừng bạn đến với Meeting AI API (Kiến trúc MVC)!",
+        "version": "1.2.0"
+    }
+
+# 6. Phục vụ toàn bộ giao diện Frontend tĩnh (HTML/CSS/JS)
+from pathlib import Path
+FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+if FRONTEND_DIR.exists():
+    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

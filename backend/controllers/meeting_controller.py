@@ -1,0 +1,117 @@
+from typing import Optional
+from fastapi import APIRouter, UploadFile, File, Form, Depends
+from sqlalchemy.orm import Session
+
+from backend.core.database import get_db
+from backend.services.meeting_service import (
+    save_uploaded_audio,
+    get_user_meetings,
+    get_meeting_detail,
+    create_action_item_manual,
+    update_action_item_detail,
+    delete_action_item_detail
+)
+from backend.services.ai_service import (
+    process_meeting_transcription,
+    extract_and_save_action_items
+)
+from backend.schemas.meeting_schemas import (
+    ActionItemCreateRequest,
+    ActionItemUpdateRequest
+)
+
+router = APIRouter(tags=["Meetings & Audio"])
+
+@router.post("/api/upload", summary="Tải lên file âm thanh cuộc họp")
+async def upload_audio(
+    file: UploadFile = File(...),
+    user_id: Optional[int] = Form(None),
+    db: Session = Depends(get_db)
+):
+    """
+    Tiếp nhận file âm thanh, gắn với user_id và lưu vào thư mục riêng:
+    backend/storage/<tên_user>/<tên_file>
+    """
+    return save_uploaded_audio(db, file, user_id)
+
+@router.get("/api/meetings/my/{user_id}", summary="Lấy danh sách cuộc họp của người dùng")
+def list_user_meetings(user_id: int, db: Session = Depends(get_db)):
+    """
+    User chỉ xem các cuộc họp của chính mình.
+    """
+    return get_user_meetings(db, user_id)
+
+@router.get("/api/meetings/{meeting_id}", summary="Lấy chi tiết cuộc họp, kịch bản đối thoại và đầu việc")
+def get_meeting(meeting_id: int, db: Session = Depends(get_db)):
+    """
+    Trả về chi tiết cuộc họp bao gồm các đoạn hội thoại (segments) và hành động (actions).
+    """
+    return get_meeting_detail(db, meeting_id)
+
+@router.post("/api/meetings/{meeting_id}/transcribe", summary="Bóc băng Speech-to-Text & Tách người nói (AI Pipeline)")
+def transcribe_meeting(
+    meeting_id: int,
+    model_size: str = "small",
+    device: str = "cpu",
+    db: Session = Depends(get_db)
+):
+    """
+    Kích hoạt toàn bộ Pipeline AI:
+    1. Chuẩn hóa 16kHz Mono bằng FFmpeg.
+    2. Bóc băng lời nói tiếng Việt bằng faster-whisper (small, int8).
+    3. Tách người nói bằng pyannote/speaker-diarization-3.1.
+    4. Gán câu thoại vào đúng người nói bằng thuật toán Maximum Overlap.
+    5. Lưu các câu thoại vào bảng transcript_segments trong MySQL.
+    """
+    return process_meeting_transcription(
+        db=db,
+        meeting_id=meeting_id,
+        model_size=model_size,
+        device=device
+    )
+
+@router.post("/api/meetings/{meeting_id}/extract-actions", summary="Bóc tách Việc cần làm & Hạn chót (NER Hybrid Pipeline)")
+def extract_actions(
+    meeting_id: int,
+    device: str = "cpu",
+    db: Session = Depends(get_db)
+):
+    """
+    Kích hoạt Pipeline NER Hybrid Giai đoạn 3:
+    1. Quét kịch bản đối thoại từ transcript_segments trong MySQL.
+    2. Nhận diện tên người phụ trách (Hugging Face NlpHUST Token Classification).
+    3. Phát hiện từ khóa giao việc (phụ trách, chịu trách nhiệm, nộp trước, hoàn thành, làm phần...).
+    4. Chuẩn hóa hạn chót sang ngày cụ thể YYYY-MM-DD.
+    5. Lưu toàn bộ vào bảng action_items trong MySQL và trả về danh sách công việc.
+    """
+    return extract_and_save_action_items(
+        db=db,
+        meeting_id=meeting_id,
+        device=device
+    )
+
+@router.post("/api/meetings/{meeting_id}/action-items", summary="Thêm việc cần làm thủ công")
+def create_action_item(
+    meeting_id: int,
+    req: ActionItemCreateRequest,
+    db: Session = Depends(get_db)
+):
+    """Người dùng thêm thủ công một công việc vào cuộc họp."""
+    return create_action_item_manual(db=db, meeting_id=meeting_id, req=req)
+
+@router.put("/api/action-items/{action_id}", summary="Cập nhật thông tin việc cần làm")
+def update_action_item(
+    action_id: int,
+    req: ActionItemUpdateRequest,
+    db: Session = Depends(get_db)
+):
+    """Người dùng chỉnh sửa nhanh người phụ trách, nội dung, deadline hoặc trạng thái."""
+    return update_action_item_detail(db=db, action_id=action_id, req=req)
+
+@router.delete("/api/action-items/{action_id}", summary="Xóa một việc cần làm")
+def delete_action_item(
+    action_id: int,
+    db: Session = Depends(get_db)
+):
+    """Xóa một công việc khỏi bảng action_items."""
+    return delete_action_item_detail(db=db, action_id=action_id)
