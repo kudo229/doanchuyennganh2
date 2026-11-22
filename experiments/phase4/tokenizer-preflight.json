@@ -1,0 +1,76 @@
+{
+  "tokenizer_revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+  "passed_no_tail_loss_and_budget": true,
+  "samples": [
+    {
+      "sample_id": "pilot_001",
+      "chunks": 1,
+      "token_counts": [
+        346
+      ]
+    },
+    {
+      "sample_id": "pilot_002",
+      "chunks": 1,
+      "token_counts": [
+        353
+      ]
+    },
+    {
+      "sample_id": "pilot_003",
+      "chunks": 1,
+      "token_counts": [
+        282
+      ]
+    },
+    {
+      "sample_id": "pilot_004",
+      "chunks": 1,
+      "token_counts": [
+        310
+      ]
+    },
+    {
+      "sample_id": "pilot_005",
+      "chunks": 1,
+      "token_counts": [
+        299
+      ]
+    },
+    {
+      "sample_id": "pilot_006",
+      "chunks": 1,
+      "token_counts": [
+        324
+      ]
+    },
+    {
+      "sample_id": "pilot_007",
+      "chunks": 1,
+      "token_counts": [
+        330
+      ]
+    },
+    {
+      "sample_id": "pilot_008",
+      "chunks": 1,
+      "token_counts": [
+        307
+      ]
+    },
+    {
+      "sample_id": "pilot_009",
+      "chunks": 1,
+      "token_counts": [
+        314
+      ]
+    },
+    {
+      "sample_id": "pilot_010",
+      "chunks": 1,
+      "token_counts": [
+        350
+      ]
+    }
+  ]
+}

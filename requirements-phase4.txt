@@ -1,0 +1,7 @@
+# Optional ViT5 environment, separate from requirements.txt / ASR environment.
+# TextRank and its tests use Python standard library only.
+torch==2.6.0
+transformers==4.48.3
+sentencepiece==0.2.0
+safetensors==0.8.0
+protobuf==5.29.6

@@ -1,0 +1,128 @@
+{
+  "old_svm": {
+    "report": {
+      "GIAO_VIEC": {
+        "precision": 0.9230769230769231,
+        "recall": 0.5925925925925926,
+        "f1-score": 0.7218045112781954,
+        "support": 81.0
+      },
+      "KHAC": {
+        "precision": 0.7333333333333333,
+        "recall": 0.6875,
+        "f1-score": 0.7096774193548387,
+        "support": 16.0
+      },
+      "QUYET_DINH": {
+        "precision": 0.9230769230769231,
+        "recall": 0.42857142857142855,
+        "f1-score": 0.5853658536585366,
+        "support": 28.0
+      },
+      "THAO_LUAN": {
+        "precision": 0.5652173913043478,
+        "recall": 0.9285714285714286,
+        "f1-score": 0.7027027027027027,
+        "support": 70.0
+      },
+      "accuracy": 0.6974358974358974,
+      "macro avg": {
+        "precision": 0.7861761426978817,
+        "recall": 0.6593088624338624,
+        "f1-score": 0.6798876217485683,
+        "support": 195.0
+      },
+      "weighted avg": {
+        "precision": 0.7790458222565246,
+        "recall": 0.6974358974358974,
+        "f1-score": 0.6943612164863563,
+        "support": 195.0
+      }
+    },
+    "accuracy": 0.6974358974358974
+  },
+  "new_lr": {
+    "report": {
+      "GIAO_VIEC": {
+        "precision": 0.9759036144578314,
+        "recall": 1.0,
+        "f1-score": 0.9878048780487805,
+        "support": 81.0
+      },
+      "KHAC": {
+        "precision": 1.0,
+        "recall": 0.9375,
+        "f1-score": 0.967741935483871,
+        "support": 16.0
+      },
+      "QUYET_DINH": {
+        "precision": 0.9615384615384616,
+        "recall": 0.8928571428571429,
+        "f1-score": 0.9259259259259259,
+        "support": 28.0
+      },
+      "THAO_LUAN": {
+        "precision": 0.971830985915493,
+        "recall": 0.9857142857142858,
+        "f1-score": 0.9787234042553191,
+        "support": 70.0
+      },
+      "accuracy": 0.9743589743589743,
+      "macro avg": {
+        "precision": 0.9773182654779465,
+        "recall": 0.9540178571428571,
+        "f1-score": 0.9650490359284741,
+        "support": 195.0
+      },
+      "weighted avg": {
+        "precision": 0.974356095939722,
+        "recall": 0.9743589743589743,
+        "f1-score": 0.9740134887871355,
+        "support": 195.0
+      }
+    },
+    "accuracy": 0.9743589743589743
+  },
+  "rules": {
+    "report": {
+      "GIAO_VIEC": {
+        "precision": 1.0,
+        "recall": 0.24691358024691357,
+        "f1-score": 0.39603960396039606,
+        "support": 81.0
+      },
+      "KHAC": {
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1-score": 0.7692307692307693,
+        "support": 16.0
+      },
+      "QUYET_DINH": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 28.0
+      },
+      "THAO_LUAN": {
+        "precision": 0.41358024691358025,
+        "recall": 0.9571428571428572,
+        "f1-score": 0.5775862068965517,
+        "support": 70.0
+      },
+      "accuracy": 0.49743589743589745,
+      "macro avg": {
+        "precision": 0.6033950617283951,
+        "recall": 0.45726410934744266,
+        "f1-score": 0.4357141450219293,
+        "support": 195.0
+      },
+      "weighted avg": {
+        "precision": 0.645900601456157,
+        "recall": 0.49743589743589745,
+        "f1-score": 0.4349637677499641,
+        "support": 195.0
+      }
+    },
+    "accuracy": 0.49743589743589745
+  }
+}

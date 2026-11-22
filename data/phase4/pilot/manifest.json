@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "purpose": "pilot_development",
+  "final_test_eligible": false,
+  "split_policy": "No train/validation/test assignment yet. All variants sharing group_id must remain together. Pilot is excluded from final test.",
+  "samples": [
+    {
+      "sample_id": "pilot_001",
+      "group_id": "scenario_001",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_002",
+      "group_id": "scenario_002",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_003",
+      "group_id": "scenario_003",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_004",
+      "group_id": "scenario_004",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_005",
+      "group_id": "scenario_005",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_006",
+      "group_id": "scenario_006",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_007",
+      "group_id": "scenario_007",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_008",
+      "group_id": "scenario_008",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_009",
+      "group_id": "scenario_009",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "pilot_010",
+      "group_id": "scenario_010",
+      "role": "pilot_development"
+    }
+  ]
+}

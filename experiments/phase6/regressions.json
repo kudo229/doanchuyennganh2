@@ -1,0 +1,7 @@
+{
+  "tests_run": 65,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "scope": "isolated DB; real classifier/metrics/DOCX; ASR error paths mocked, not ASR quality"
+}

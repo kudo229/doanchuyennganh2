@@ -60,7 +60,9 @@ def process_meeting_transcription(
     db: Session,
     meeting_id: int,
     model_size: str = "small",
-    device: str = "cpu"
+    device: str = "cpu",
+    speaker_mode: str = "auto",
+    progress_callback=None
 ) -> Dict[str, Any]:
     """
     Toàn bộ quy trình AI Giai đoạn 2:
@@ -78,6 +80,13 @@ def process_meeting_transcription(
     if not meeting:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy cuộc họp #{meeting_id}")
 
+    def report(stage,message):
+        if progress_callback:progress_callback(stage,message)
+
+    if device == 'cpu':
+        import torch
+        torch.set_num_threads(max(1,int(os.getenv('MEETING_AI_CPU_THREADS','4'))))
+
     audio_file = Path(meeting.audio_path)
     if not audio_file.exists():
         raise HTTPException(status_code=400, detail=f"Không tìm thấy file âm thanh trên đĩa: {audio_file}")
@@ -88,11 +97,13 @@ def process_meeting_transcription(
     db.commit()
 
     try:
+        report('normalize','Chuẩn hóa âm thanh.')
         # 3. Chuẩn hóa âm thanh về 16kHz Mono WAV
         print(f"-> [Meeting #{meeting_id}] Bắt đầu chuẩn hóa âm thanh...")
         wav_path = convert_to_wav_16k_mono(audio_file)
         duration_sec = get_audio_duration(wav_path)
 
+        report('asr','Đang bóc băng. File dài trên CPU có thể mất nhiều phút.')
         # 4. Bóc băng Speech-to-Text (faster-whisper)
         print(f"-> [Meeting #{meeting_id}] Đang bóc băng tiếng Việt bằng faster-whisper...")
         stt_result = speech_to_text(
@@ -104,14 +115,17 @@ def process_meeting_transcription(
         )
         transcript_segments = stt_result.get("segments", [])
 
+        report('diarization','Đang xử lý người nói.')
         # 5. Tách người nói Speaker Diarization (pyannote.audio)
         print(f"-> [Meeting #{meeting_id}] Đang nhận diện người nói bằng pyannote.audio...")
-        diar_result = speaker_diarization(
-            audio_path=wav_path,
-            device=device
-        )
+        if speaker_mode == 'single':
+            diar_result={'turns':[{'start':0.0,'end':duration_sec,'speaker':'Người nói A'}],
+                'num_speakers':1,'speakers':['Người nói A']}
+        else:
+            diar_result = speaker_diarization(audio_path=wav_path,device=device)
         diar_turns = diar_result.get("turns", [])
 
+        report('alignment','Ghép câu thoại với người nói.')
         # 6. Thuật toán Maximum Overlap Alignment
         print(f"-> [Meeting #{meeting_id}] Đang ghép câu thoại vào người nói (Maximum Overlap)...")
         aligned_dialogue = align_segments_with_speakers(
@@ -120,6 +134,7 @@ def process_meeting_transcription(
             default_speaker="Người nói A"
         )
 
+        report('save','Lưu bản chép lời.')
         # 7. Lưu các đoạn hội thoại vào bảng transcript_segments trong MySQL
         print(f"-> [Meeting #{meeting_id}] Đang lưu {len(aligned_dialogue)} câu thoại vào MySQL...")
         

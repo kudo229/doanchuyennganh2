@@ -1,0 +1,15 @@
+{
+  "database_dialect": "mysql",
+  "tables": [
+    "action_items",
+    "evaluation_runs",
+    "meetings",
+    "process_jobs",
+    "summary_revisions",
+    "summary_runs",
+    "transcript_segments",
+    "users"
+  ],
+  "new_tables_present": true,
+  "project_connection_ok": true
+}

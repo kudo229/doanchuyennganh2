@@ -1,0 +1,13 @@
+{
+  "python": "3.12.14",
+  "executable": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-venv\\Scripts\\python.exe",
+  "textrank_ready": true,
+  "vit5_dependencies_present": true,
+  "modules": {
+    "torch": true,
+    "transformers": true,
+    "sentencepiece": true
+  },
+  "model_weights_checked": false,
+  "cuda_checked": false
+}

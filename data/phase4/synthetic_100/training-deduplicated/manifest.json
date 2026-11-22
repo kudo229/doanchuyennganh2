@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "purpose": "pilot_development",
+  "final_test_eligible": false,
+  "source_type": "ai_authored_synthetic",
+  "human_reviewed_samples": 0,
+  "dialogue_count": 22,
+  "group_count": 20,
+  "unit_count": 945,
+  "label_counts": {
+    "KHAC": 81,
+    "THAO_LUAN": 327,
+    "QUYET_DINH": 132,
+    "GIAO_VIEC": 405
+  },
+  "split_policy": "All five stages of the same story must stay in one group; shared template families cross groups, so held-out synthetic scores do not establish generalization to real meetings.",
+  "generation_method": "20 domain-specific scenario seeds with 5 shared meeting-stage templates; no audio and no external dataset copied.",
+  "samples": [
+    {
+      "sample_id": "training_synth_story_01_1",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_02_1",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_03_1",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_04_1",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_04_2",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_05_1",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_06_1",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_07_1",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_08_1",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_09_1",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_10_1",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_11_1",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_12_1",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_13_1",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_14_1",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_15_1",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_16_1",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_17_1",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_18_1",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_19_1",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_20_1",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "training_synth_story_20_2",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    }
+  ],
+  "unique_normalized_sentences": 945,
+  "exact_duplicate_occurrences": 1055,
+  "files_sha256": {
+    "dialogues.jsonl": "24e81c2980bb82b4aae2b8530c56e7728b34e7283d1282cf4428650b6024cd5c",
+    "annotations.jsonl": "15d7b6b00485b6d0105dd8e159b6d57c53b96e9bda43cb2238b5dd080bcf4c94",
+    "review-labels.csv": "34d7b2fcf22a416d091c9bc941e4f88e967a135ab57aae5dd639d59887d8e437",
+    "hoi-thoai.md": "944370a031527d2a3a852540060a294ccda0de9fdcb30af810f377e992269244"
+  },
+  "derived_view": "Exact deduplication only; not linguistic diversity or semantic deduplication; still synthetic and unreviewed."
+}

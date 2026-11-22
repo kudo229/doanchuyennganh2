@@ -11,13 +11,18 @@ from backend.services.meeting_service import (
     update_action_item_detail,
     delete_action_item_detail
 )
-from backend.services.ai_service import (
-    process_meeting_transcription,
-    extract_and_save_action_items
-)
 from backend.schemas.meeting_schemas import (
     ActionItemCreateRequest,
-    ActionItemUpdateRequest
+    ActionItemUpdateRequest,
+    SummarizeRequest,
+    SummaryUpdateRequest,
+    SummaryDetailResponse
+)
+from backend.services.summary_service import (
+    execute_meeting_summarization,
+    get_meeting_summary_detail,
+    save_user_edited_summary,
+    list_summary_runs
 )
 
 router = APIRouter(tags=["Meetings & Audio"])
@@ -63,12 +68,15 @@ def transcribe_meeting(
     4. Gán câu thoại vào đúng người nói bằng thuật toán Maximum Overlap.
     5. Lưu các câu thoại vào bảng transcript_segments trong MySQL.
     """
-    return process_meeting_transcription(
-        db=db,
-        meeting_id=meeting_id,
-        model_size=model_size,
-        device=device
-    )
+    from backend.services.ai_service import process_meeting_transcription
+    from backend.services.processing_service import manual_ai_slot
+    with manual_ai_slot():
+        return process_meeting_transcription(
+            db=db,
+            meeting_id=meeting_id,
+            model_size=model_size,
+            device=device
+        )
 
 @router.post("/api/meetings/{meeting_id}/extract-actions", summary="Bóc tách Việc cần làm & Hạn chót (NER Hybrid Pipeline)")
 def extract_actions(
@@ -84,11 +92,14 @@ def extract_actions(
     4. Chuẩn hóa hạn chót sang ngày cụ thể YYYY-MM-DD.
     5. Lưu toàn bộ vào bảng action_items trong MySQL và trả về danh sách công việc.
     """
-    return extract_and_save_action_items(
-        db=db,
-        meeting_id=meeting_id,
-        device=device
-    )
+    from backend.services.ai_service import extract_and_save_action_items
+    from backend.services.processing_service import manual_ai_slot
+    with manual_ai_slot():
+        return extract_and_save_action_items(
+            db=db,
+            meeting_id=meeting_id,
+            device=device
+        )
 
 @router.post("/api/meetings/{meeting_id}/action-items", summary="Thêm việc cần làm thủ công")
 def create_action_item(
@@ -115,3 +126,55 @@ def delete_action_item(
 ):
     """Xóa một công việc khỏi bảng action_items."""
     return delete_action_item_detail(db=db, action_id=action_id)
+
+# =========================================================================
+# GIAI ĐOẠN 4: TÓM TẮT HỘI THOẠI CÓ ĐỊNH HƯỚNG QUYẾT ĐỊNH & CÔNG VIỆC (NLP)
+# =========================================================================
+
+@router.post("/api/meetings/{meeting_id}/summarize", summary="Tạo tóm tắt cuộc họp tự động (NLP Pipeline Giai đoạn 4)", response_model=SummaryDetailResponse)
+def summarize_meeting(
+    meeting_id: int,
+    req: SummarizeRequest = None,
+    db: Session = Depends(get_db)
+):
+    """
+    Kích hoạt Pipeline Tóm tắt Giai đoạn 4:
+    - method_c_guided (Đề xuất): Phân loại câu + Chọn nội dung định hướng + ViT5 sinh + Trích xuất quyết định có nguồn
+    - method_b_vit5: Baseline ViT5 Map-Reduce
+    - method_a_textrank: Baseline TextRank trích xuất
+    Lưu kết quả vào summary_runs và cập nhật meetings.summary.
+    """
+    if req is None:
+        req = SummarizeRequest()
+    from backend.services.processing_service import manual_ai_slot
+    with manual_ai_slot():
+        return execute_meeting_summarization(db=db, meeting_id=meeting_id, req=req)
+
+@router.get("/api/meetings/{meeting_id}/summary", summary="Lấy kết quả tóm tắt và kiểm tra tính hợp lệ dữ liệu", response_model=SummaryDetailResponse)
+def get_meeting_summary(
+    meeting_id: int,
+    run_id: Optional[int] = None,
+    db: Session = Depends(get_db)
+):
+    """
+    Lấy bản tóm tắt mới nhất. Tự động kiểm tra hash kịch bản & action items:
+    Nếu dữ liệu nguồn đã đổi sau lần tóm tắt, trả về cờ is_stale=True.
+    """
+    return get_meeting_summary_detail(db=db, meeting_id=meeting_id, run_id=run_id)
+
+@router.put("/api/meetings/{meeting_id}/summary", summary="Lưu bản tóm tắt do người dùng chỉnh sửa")
+def update_meeting_summary(
+    meeting_id: int,
+    req: SummaryUpdateRequest,
+    db: Session = Depends(get_db)
+):
+    """
+    Lưu bản tóm tắt do người dùng chỉnh sửa trực tiếp.
+    Giữ riêng bản máy sinh (generated_summary) để đối chứng, không bị ghi đè.
+    """
+    return save_user_edited_summary(db=db, meeting_id=meeting_id, edited_summary=req.edited_summary, run_id=req.run_id)
+
+
+@router.get("/api/meetings/{meeting_id}/summary-runs", tags=["Phase 4"])
+def summary_history(meeting_id: int, db: Session = Depends(get_db)):
+    return {"data": list_summary_runs(db, meeting_id)}

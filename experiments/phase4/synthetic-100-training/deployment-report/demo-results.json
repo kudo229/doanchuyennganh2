@@ -1,0 +1,4018 @@
+[
+  {
+    "sample_id": "marketing_clean_user",
+    "method": "trained_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Thảo: Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n\nGiao việc và thời hạn\n• Phong: Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Thảo: Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Phong: Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Thảo: Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:31-85",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Phong",
+        "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+        "char_start": 31,
+        "char_end": 85,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.13250904527778967,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.18587772781288323,
+            "KHAC": 0.18825344843986022,
+            "QUYET_DINH": 0.23952160960152105,
+            "THAO_LUAN": 0.38634721414573553
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:1:22-100",
+        "segment_id": 1,
+        "sequence_order": 1,
+        "speaker": "Thảo",
+        "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+        "char_start": 22,
+        "char_end": 100,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_progress",
+        "score": 0.4025200159562218,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.17333581047604005,
+            "KHAC": 0.10903546249144502,
+            "QUYET_DINH": 0.13748196066023696,
+            "THAO_LUAN": 0.580146766372278
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:2:9-99",
+        "segment_id": 2,
+        "sequence_order": 2,
+        "speaker": "Phong",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+        "char_start": 9,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.17798340828139178,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.35851457383710167,
+            "KHAC": 0.14034389357165486,
+            "QUYET_DINH": 0.1566158936522052,
+            "THAO_LUAN": 0.3445256389390382
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:3:0-90",
+        "segment_id": 3,
+        "sequence_order": 3,
+        "speaker": "Thảo",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+        "char_start": 0,
+        "char_end": 90,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.2716643443590077,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.669033863320265,
+            "KHAC": 0.07069888341057953,
+            "QUYET_DINH": 0.04547643928254401,
+            "THAO_LUAN": 0.21479081398661143
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:4:0-117",
+        "segment_id": 4,
+        "sequence_order": 4,
+        "speaker": "Phong",
+        "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "char_start": 0,
+        "char_end": 117,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.28464259321866275,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6090152831498201,
+            "KHAC": 0.059286309398701734,
+            "QUYET_DINH": 0.13223435459618757,
+            "THAO_LUAN": 0.1994640528552906
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:5:0-99",
+        "segment_id": 5,
+        "sequence_order": 5,
+        "speaker": "Thảo",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 0,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.23749821111780214,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6067479603462907,
+            "KHAC": 0.14417525347593171,
+            "QUYET_DINH": 0.059085194186180405,
+            "THAO_LUAN": 0.18999159199159707
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:0:31-85",
+        "score": 0.13250904527778967,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.18587772781288323,
+            "KHAC": 0.18825344843986022,
+            "QUYET_DINH": 0.23952160960152105,
+            "THAO_LUAN": 0.38634721414573553
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:1:22-100",
+        "score": 0.4025200159562218,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.17333581047604005,
+            "KHAC": 0.10903546249144502,
+            "QUYET_DINH": 0.13748196066023696,
+            "THAO_LUAN": 0.580146766372278
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:2:9-99",
+        "score": 0.17798340828139178,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.35851457383710167,
+            "KHAC": 0.14034389357165486,
+            "QUYET_DINH": 0.1566158936522052,
+            "THAO_LUAN": 0.3445256389390382
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:3:0-90",
+        "score": 0.2716643443590077,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.669033863320265,
+            "KHAC": 0.07069888341057953,
+            "QUYET_DINH": 0.04547643928254401,
+            "THAO_LUAN": 0.21479081398661143
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:4:0-117",
+        "score": 0.28464259321866275,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6090152831498201,
+            "KHAC": 0.059286309398701734,
+            "QUYET_DINH": 0.13223435459618757,
+            "THAO_LUAN": 0.1994640528552906
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:5:0-99",
+        "score": 0.23749821111780214,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6067479603462907,
+            "KHAC": 0.14417525347593171,
+            "QUYET_DINH": 0.059085194186180405,
+            "THAO_LUAN": 0.18999159199159707
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "marketing_clean_user",
+    "method": "rules_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Thảo: Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Thảo: Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n\nGiao việc và thời hạn\n• Phong: Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Phong: Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Thảo: Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:31-85",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Phong",
+        "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+        "char_start": 31,
+        "char_end": 85,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:1:22-100",
+        "segment_id": 1,
+        "sequence_order": 1,
+        "speaker": "Thảo",
+        "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+        "char_start": 22,
+        "char_end": 100,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_progress",
+        "score": 0.3,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:2:9-99",
+        "segment_id": 2,
+        "sequence_order": 2,
+        "speaker": "Phong",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+        "char_start": 9,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:3:0-90",
+        "segment_id": 3,
+        "sequence_order": 3,
+        "speaker": "Thảo",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+        "char_start": 0,
+        "char_end": 90,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:4:0-117",
+        "segment_id": 4,
+        "sequence_order": 4,
+        "speaker": "Phong",
+        "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "char_start": 0,
+        "char_end": 117,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:5:0-99",
+        "segment_id": 5,
+        "sequence_order": 5,
+        "speaker": "Thảo",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 0,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:0:31-85",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:1:22-100",
+        "score": 0.3,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:2:9-99",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:3:0-90",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:4:0-117",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:5:0-99",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "marketing_clean_user",
+    "method": "textrank_baseline",
+    "display_summary": "Anh Phong đây. Dạ em chào anh Phong. Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé. Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ. Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11. Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai. Dạ em cảm ơn anh Phong. Em chào anh ạ.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:16-30",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Phong",
+        "text": "Anh Phong đây.",
+        "char_start": 16,
+        "char_end": 30,
+        "start": null,
+        "end": null,
+        "score": 0.0706572635895859
+      },
+      {
+        "unit_id": "seg:1:0-21",
+        "segment_id": 1,
+        "sequence_order": 1,
+        "speaker": "Thảo",
+        "text": "Dạ em chào anh Phong.",
+        "char_start": 0,
+        "char_end": 21,
+        "start": null,
+        "end": null,
+        "score": 0.14698697429721497
+      },
+      {
+        "unit_id": "seg:2:9-99",
+        "segment_id": 2,
+        "sequence_order": 2,
+        "speaker": "Phong",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+        "char_start": 9,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "score": 0.06576357075830461
+      },
+      {
+        "unit_id": "seg:3:0-90",
+        "segment_id": 3,
+        "sequence_order": 3,
+        "speaker": "Thảo",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+        "char_start": 0,
+        "char_end": 90,
+        "start": null,
+        "end": null,
+        "score": 0.101830999378343
+      },
+      {
+        "unit_id": "seg:4:0-117",
+        "segment_id": 4,
+        "sequence_order": 4,
+        "speaker": "Phong",
+        "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "char_start": 0,
+        "char_end": 117,
+        "start": null,
+        "end": null,
+        "score": 0.06002569808048541
+      },
+      {
+        "unit_id": "seg:5:0-99",
+        "segment_id": 5,
+        "sequence_order": 5,
+        "speaker": "Thảo",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 0,
+        "char_end": 99,
+        "start": null,
+        "end": null,
+        "score": 0.07995397083010558
+      },
+      {
+        "unit_id": "seg:7:0-23",
+        "segment_id": 7,
+        "sequence_order": 7,
+        "speaker": "Thảo",
+        "text": "Dạ em cảm ơn anh Phong.",
+        "char_start": 0,
+        "char_end": 23,
+        "start": null,
+        "end": null,
+        "score": 0.12521254318397843
+      },
+      {
+        "unit_id": "seg:7:24-38",
+        "segment_id": 7,
+        "sequence_order": 7,
+        "speaker": "Thảo",
+        "text": "Em chào anh ạ.",
+        "char_start": 24,
+        "char_end": 38,
+        "start": null,
+        "end": null,
+        "score": 0.12163248089679563
+      }
+    ]
+  },
+  {
+    "sample_id": "marketing_user_pasted_asr",
+    "method": "trained_no_textrank",
+    "display_summary": "Giao việc và thời hạn\n• Người nói: Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Người nói: Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Người nói: Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Người nói: Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:62-152",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+        "char_start": 62,
+        "char_end": 152,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.17798340828139178,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.35851457383710167,
+            "KHAC": 0.14034389357165486,
+            "QUYET_DINH": 0.1566158936522052,
+            "THAO_LUAN": 0.3445256389390382
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:0:153-243",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+        "char_start": 153,
+        "char_end": 243,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.2716643443590077,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.669033863320265,
+            "KHAC": 0.07069888341057953,
+            "QUYET_DINH": 0.04547643928254401,
+            "THAO_LUAN": 0.21479081398661143
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:0:244-363",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "char_start": 244,
+        "char_end": 363,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.29507006832693045,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.508376837520666,
+            "KHAC": 0.061965231878254805,
+            "QUYET_DINH": 0.26028094923578754,
+            "THAO_LUAN": 0.16937698136529167
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:0:364-463",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 364,
+        "char_end": 463,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.23749821111780214,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6067479603462907,
+            "KHAC": 0.14417525347593171,
+            "QUYET_DINH": 0.059085194186180405,
+            "THAO_LUAN": 0.18999159199159707
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:0:62-152",
+        "score": 0.17798340828139178,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.35851457383710167,
+            "KHAC": 0.14034389357165486,
+            "QUYET_DINH": 0.1566158936522052,
+            "THAO_LUAN": 0.3445256389390382
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:0:153-243",
+        "score": 0.2716643443590077,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.669033863320265,
+            "KHAC": 0.07069888341057953,
+            "QUYET_DINH": 0.04547643928254401,
+            "THAO_LUAN": 0.21479081398661143
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:0:244-363",
+        "score": 0.29507006832693045,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.508376837520666,
+            "KHAC": 0.061965231878254805,
+            "QUYET_DINH": 0.26028094923578754,
+            "THAO_LUAN": 0.16937698136529167
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:0:364-463",
+        "score": 0.23749821111780214,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6067479603462907,
+            "KHAC": 0.14417525347593171,
+            "QUYET_DINH": 0.059085194186180405,
+            "THAO_LUAN": 0.18999159199159707
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "marketing_user_pasted_asr",
+    "method": "rules_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Người nói: Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n\nGiao việc và thời hạn\n• Người nói: Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Người nói: Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Người nói: Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:62-152",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+        "char_start": 62,
+        "char_end": 152,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:0:153-243",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+        "char_start": 153,
+        "char_end": 243,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_THAO_LUAN",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:0:244-363",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "char_start": 244,
+        "char_end": 363,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:0:364-463",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 364,
+        "char_end": 463,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:0:62-152",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:0:153-243",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:0:244-363",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:0:364-463",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "marketing_user_pasted_asr",
+    "method": "textrank_baseline",
+    "display_summary": "Anh Phong đây. Dạ em chào anh Phong. Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé. Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à. Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai. Tuyệt vời, cảm ơn em nhiều nhé. Dạ em cảm ơn anh Phong. Em chào anh nha.",
+    "selected_units": [
+      {
+        "unit_id": "seg:0:16-30",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Anh Phong đây.",
+        "char_start": 16,
+        "char_end": 30,
+        "start": null,
+        "end": null,
+        "score": 0.08711353183997539
+      },
+      {
+        "unit_id": "seg:0:31-52",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ em chào anh Phong.",
+        "char_start": 31,
+        "char_end": 52,
+        "start": null,
+        "end": null,
+        "score": 0.18063453271989446
+      },
+      {
+        "unit_id": "seg:0:62-152",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+        "char_start": 62,
+        "char_end": 152,
+        "start": null,
+        "end": null,
+        "score": 0.07589282406628942
+      },
+      {
+        "unit_id": "seg:0:153-243",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+        "char_start": 153,
+        "char_end": 243,
+        "start": null,
+        "end": null,
+        "score": 0.11151780222771462
+      },
+      {
+        "unit_id": "seg:0:364-463",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "char_start": 364,
+        "char_end": 463,
+        "start": null,
+        "end": null,
+        "score": 0.0802649565435551
+      },
+      {
+        "unit_id": "seg:0:464-495",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+        "char_start": 464,
+        "char_end": 495,
+        "start": null,
+        "end": null,
+        "score": 0.06699996520172646
+      },
+      {
+        "unit_id": "seg:0:496-519",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Dạ em cảm ơn anh Phong.",
+        "char_start": 496,
+        "char_end": 519,
+        "start": null,
+        "end": null,
+        "score": 0.15519307589633355
+      },
+      {
+        "unit_id": "seg:0:520-536",
+        "segment_id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Em chào anh nha.",
+        "char_start": 520,
+        "char_end": 536,
+        "start": null,
+        "end": null,
+        "score": 0.12117163575497804
+      }
+    ]
+  },
+  {
+    "sample_id": "pilot_001",
+    "method": "trained_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Nam: Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Nam: Phần tóm tắt cần giữ đúng tên người và hạn nộp.\n• Minh: Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n\nQuyết định dự đoán — cần xác nhận\n• Nam: Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Lan: Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n• Minh: Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.\n\nGiao việc và thời hạn\n• Minh: Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam: Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan: Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh: Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Minh: Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.\n• Nam: Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.\n• Lan: Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.\n\nNgữ cảnh cần đối chiếu\n• Nam: Cảm ơn mọi người, kết thúc buổi họp.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_001_s005:0-55",
+        "segment_id": "pilot_001_s005",
+        "sequence_order": 4,
+        "speaker": "Nam",
+        "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.20515682182664916,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.24600151663870012,
+            "KHAC": 0.11893226050760958,
+            "QUYET_DINH": 0.32635666818172754,
+            "THAO_LUAN": 0.3087095546719627
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s006:0-64",
+        "segment_id": "pilot_001_s006",
+        "sequence_order": 5,
+        "speaker": "Lan",
+        "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+        "char_start": 0,
+        "char_end": 64,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_QUYET_DINH",
+        "score": 0.28820466500231257,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.11141260103642653,
+            "KHAC": 0.0581340148839998,
+            "QUYET_DINH": 0.6381660689113547,
+            "THAO_LUAN": 0.19228731516821893
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s007:0-61",
+        "segment_id": "pilot_001_s007",
+        "sequence_order": 6,
+        "speaker": "Minh",
+        "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+        "char_start": 0,
+        "char_end": 61,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.2539202971096472,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.47377528767262495,
+            "KHAC": 0.09310987778582384,
+            "QUYET_DINH": 0.20758039399440484,
+            "THAO_LUAN": 0.22553444054714633
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s008:0-71",
+        "segment_id": "pilot_001_s008",
+        "sequence_order": 7,
+        "speaker": "Nam",
+        "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+        "char_start": 0,
+        "char_end": 71,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.285861245710995,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6761130215357934,
+            "KHAC": 0.07006880010553201,
+            "QUYET_DINH": 0.07357449279446014,
+            "THAO_LUAN": 0.1802436855642144
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s009:0-54",
+        "segment_id": "pilot_001_s009",
+        "sequence_order": 8,
+        "speaker": "Lan",
+        "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.2641417045172756,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.5875317279438187,
+            "KHAC": 0.06603531076294349,
+            "QUYET_DINH": 0.10584018873084203,
+            "THAO_LUAN": 0.24059277256239575
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s010:0-51",
+        "segment_id": "pilot_001_s010",
+        "sequence_order": 9,
+        "speaker": "Minh",
+        "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+        "char_start": 0,
+        "char_end": 51,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.3527371662696036,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.842764595349904,
+            "KHAC": 0.03330390235096166,
+            "QUYET_DINH": 0.055730271499585725,
+            "THAO_LUAN": 0.06820123079954869
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s011:0-55",
+        "segment_id": "pilot_001_s011",
+        "sequence_order": 10,
+        "speaker": "Nam",
+        "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.15026541165775797,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.19173314283349144,
+            "KHAC": 0.1832132158267436,
+            "QUYET_DINH": 0.2755369942242752,
+            "THAO_LUAN": 0.34951664711548985
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s013:0-66",
+        "segment_id": "pilot_001_s013",
+        "sequence_order": 12,
+        "speaker": "Minh",
+        "text": "Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.",
+        "char_start": 0,
+        "char_end": 66,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.22362240941793765,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.41221490933711386,
+            "KHAC": 0.06897220908772089,
+            "QUYET_DINH": 0.18132721875159075,
+            "THAO_LUAN": 0.3374856628235745
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s014:0-47",
+        "segment_id": "pilot_001_s014",
+        "sequence_order": 13,
+        "speaker": "Nam",
+        "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+        "char_start": 0,
+        "char_end": 47,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.09807792071554619,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2143179002341115,
+            "KHAC": 0.3014808724474081,
+            "QUYET_DINH": 0.18161733777845795,
+            "THAO_LUAN": 0.30258388954002235
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s016:0-54",
+        "segment_id": "pilot_001_s016",
+        "sequence_order": 15,
+        "speaker": "Minh",
+        "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_THAO_LUAN",
+        "score": 0.19977148931731006,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2725421478772767,
+            "KHAC": 0.09735308864474462,
+            "QUYET_DINH": 0.2755631197383707,
+            "THAO_LUAN": 0.3545416437396079
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s017:0-72",
+        "segment_id": "pilot_001_s017",
+        "sequence_order": 16,
+        "speaker": "Nam",
+        "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+        "char_start": 0,
+        "char_end": 72,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.2591108789778624,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.4536051277653571,
+            "KHAC": 0.0596646970371597,
+            "QUYET_DINH": 0.22400441819787864,
+            "THAO_LUAN": 0.2627257569996045
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s018:0-54",
+        "segment_id": "pilot_001_s018",
+        "sequence_order": 17,
+        "speaker": "Lan",
+        "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.27842784096965556,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6787958171725016,
+            "KHAC": 0.07137366184628913,
+            "QUYET_DINH": 0.05296061617478179,
+            "THAO_LUAN": 0.19686990480642746
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s019:0-55",
+        "segment_id": "pilot_001_s019",
+        "sequence_order": 18,
+        "speaker": "Minh",
+        "text": "Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.25404649009799996,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.041280005771813656,
+            "KHAC": 0.1656610602301629,
+            "QUYET_DINH": 0.6766667495882677,
+            "THAO_LUAN": 0.11639218440975582
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s020:0-36",
+        "segment_id": "pilot_001_s020",
+        "sequence_order": 19,
+        "speaker": "Nam",
+        "text": "Cảm ơn mọi người, kết thúc buổi họp.",
+        "char_start": 0,
+        "char_end": 36,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": -0.16953991846553773,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.01598237888089094,
+            "KHAC": 0.9214907613837332,
+            "QUYET_DINH": 0.020913205647131373,
+            "THAO_LUAN": 0.04161365408824452
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:pilot_001_s001:0-42",
+        "score": -0.14715667879530314,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.01439250851310435,
+            "KHAC": 0.8864833952667495,
+            "QUYET_DINH": 0.060957492132012535,
+            "THAO_LUAN": 0.03816660408813361
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:pilot_001_s002:0-56",
+        "score": 0.026363568733506045,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.11077652197070137,
+            "KHAC": 0.24975638543674955,
+            "QUYET_DINH": 0.0800105925814385,
+            "THAO_LUAN": 0.5594565000111106
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:pilot_001_s003:0-77",
+        "score": 0.044777171087774445,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.05862660215266168,
+            "KHAC": 0.11270387914259554,
+            "QUYET_DINH": 0.10966826513807221,
+            "THAO_LUAN": 0.7190012535666706
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:pilot_001_s004:0-64",
+        "score": 0.1918748217886765,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.4285818269744953,
+            "KHAC": 0.13893868839979504,
+            "QUYET_DINH": 0.12057457169709336,
+            "THAO_LUAN": 0.3119049129286162
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:pilot_001_s005:0-55",
+        "score": 0.20515682182664916,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.24600151663870012,
+            "KHAC": 0.11893226050760958,
+            "QUYET_DINH": 0.32635666818172754,
+            "THAO_LUAN": 0.3087095546719627
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:pilot_001_s006:0-64",
+        "score": 0.28820466500231257,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.11141260103642653,
+            "KHAC": 0.0581340148839998,
+            "QUYET_DINH": 0.6381660689113547,
+            "THAO_LUAN": 0.19228731516821893
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 6,
+        "unit_id": "seg:pilot_001_s007:0-61",
+        "score": 0.2539202971096472,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.47377528767262495,
+            "KHAC": 0.09310987778582384,
+            "QUYET_DINH": 0.20758039399440484,
+            "THAO_LUAN": 0.22553444054714633
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 7,
+        "unit_id": "seg:pilot_001_s008:0-71",
+        "score": 0.285861245710995,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6761130215357934,
+            "KHAC": 0.07006880010553201,
+            "QUYET_DINH": 0.07357449279446014,
+            "THAO_LUAN": 0.1802436855642144
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 8,
+        "unit_id": "seg:pilot_001_s009:0-54",
+        "score": 0.2641417045172756,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.5875317279438187,
+            "KHAC": 0.06603531076294349,
+            "QUYET_DINH": 0.10584018873084203,
+            "THAO_LUAN": 0.24059277256239575
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 9,
+        "unit_id": "seg:pilot_001_s010:0-51",
+        "score": 0.3527371662696036,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.842764595349904,
+            "KHAC": 0.03330390235096166,
+            "QUYET_DINH": 0.055730271499585725,
+            "THAO_LUAN": 0.06820123079954869
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 10,
+        "unit_id": "seg:pilot_001_s011:0-55",
+        "score": 0.15026541165775797,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.19173314283349144,
+            "KHAC": 0.1832132158267436,
+            "QUYET_DINH": 0.2755369942242752,
+            "THAO_LUAN": 0.34951664711548985
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 11,
+        "unit_id": "seg:pilot_001_s012:0-74",
+        "score": 0.09430218743301653,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.12412655167942087,
+            "KHAC": 0.14904407126009053,
+            "QUYET_DINH": 0.18615095253316574,
+            "THAO_LUAN": 0.5406784245273228
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 12,
+        "unit_id": "seg:pilot_001_s013:0-66",
+        "score": 0.22362240941793765,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.41221490933711386,
+            "KHAC": 0.06897220908772089,
+            "QUYET_DINH": 0.18132721875159075,
+            "THAO_LUAN": 0.3374856628235745
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 13,
+        "unit_id": "seg:pilot_001_s014:0-47",
+        "score": 0.09807792071554619,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2143179002341115,
+            "KHAC": 0.3014808724474081,
+            "QUYET_DINH": 0.18161733777845795,
+            "THAO_LUAN": 0.30258388954002235
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 14,
+        "unit_id": "seg:pilot_001_s015:0-48",
+        "score": 0.048371284453107836,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.07020176482392348,
+            "KHAC": 0.0658330823293615,
+            "QUYET_DINH": 0.08364298747352683,
+            "THAO_LUAN": 0.7803221653731882
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 15,
+        "unit_id": "seg:pilot_001_s016:0-54",
+        "score": 0.19977148931731006,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2725421478772767,
+            "KHAC": 0.09735308864474462,
+            "QUYET_DINH": 0.2755631197383707,
+            "THAO_LUAN": 0.3545416437396079
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 16,
+        "unit_id": "seg:pilot_001_s017:0-72",
+        "score": 0.2591108789778624,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.4536051277653571,
+            "KHAC": 0.0596646970371597,
+            "QUYET_DINH": 0.22400441819787864,
+            "THAO_LUAN": 0.2627257569996045
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 17,
+        "unit_id": "seg:pilot_001_s018:0-54",
+        "score": 0.27842784096965556,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.6787958171725016,
+            "KHAC": 0.07137366184628913,
+            "QUYET_DINH": 0.05296061617478179,
+            "THAO_LUAN": 0.19686990480642746
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 18,
+        "unit_id": "seg:pilot_001_s019:0-55",
+        "score": 0.25404649009799996,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.041280005771813656,
+            "KHAC": 0.1656610602301629,
+            "QUYET_DINH": 0.6766667495882677,
+            "THAO_LUAN": 0.11639218440975582
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 19,
+        "unit_id": "seg:pilot_001_s020:0-36",
+        "score": -0.16953991846553773,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.01598237888089094,
+            "KHAC": 0.9214907613837332,
+            "QUYET_DINH": 0.020913205647131373,
+            "THAO_LUAN": 0.04161365408824452
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "pilot_001",
+    "method": "rules_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Nam: Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.\n• Lan: Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.\n• Minh: Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Nam: Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Minh: Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam: Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Minh: Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Lan: Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.\n\nQuyết định dự đoán — cần xác nhận\n• Lan: Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n\nGiao việc và thời hạn\n• Nam: Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan: Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh: Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Nam: Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_001_s002:0-56",
+        "segment_id": "pilot_001_s002",
+        "sequence_order": 1,
+        "speaker": "Nam",
+        "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_THAO_LUAN",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s003:0-77",
+        "segment_id": "pilot_001_s003",
+        "sequence_order": 2,
+        "speaker": "Lan",
+        "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+        "char_start": 0,
+        "char_end": 77,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s004:0-64",
+        "segment_id": "pilot_001_s004",
+        "sequence_order": 3,
+        "speaker": "Minh",
+        "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+        "char_start": 0,
+        "char_end": 64,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s005:0-55",
+        "segment_id": "pilot_001_s005",
+        "sequence_order": 4,
+        "speaker": "Nam",
+        "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s006:0-64",
+        "segment_id": "pilot_001_s006",
+        "sequence_order": 5,
+        "speaker": "Lan",
+        "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+        "char_start": 0,
+        "char_end": 64,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_QUYET_DINH",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s007:0-61",
+        "segment_id": "pilot_001_s007",
+        "sequence_order": 6,
+        "speaker": "Minh",
+        "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+        "char_start": 0,
+        "char_end": 61,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s008:0-71",
+        "segment_id": "pilot_001_s008",
+        "sequence_order": 7,
+        "speaker": "Nam",
+        "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+        "char_start": 0,
+        "char_end": 71,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s009:0-54",
+        "segment_id": "pilot_001_s009",
+        "sequence_order": 8,
+        "speaker": "Lan",
+        "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s010:0-51",
+        "segment_id": "pilot_001_s010",
+        "sequence_order": 9,
+        "speaker": "Minh",
+        "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+        "char_start": 0,
+        "char_end": 51,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s011:0-55",
+        "segment_id": "pilot_001_s011",
+        "sequence_order": 10,
+        "speaker": "Nam",
+        "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s016:0-54",
+        "segment_id": "pilot_001_s016",
+        "sequence_order": 15,
+        "speaker": "Minh",
+        "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s017:0-72",
+        "segment_id": "pilot_001_s017",
+        "sequence_order": 16,
+        "speaker": "Nam",
+        "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+        "char_start": 0,
+        "char_end": 72,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_001_s018:0-54",
+        "segment_id": "pilot_001_s018",
+        "sequence_order": 17,
+        "speaker": "Lan",
+        "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:pilot_001_s001:0-42",
+        "score": -0.2,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 1.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:pilot_001_s002:0-56",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:pilot_001_s003:0-77",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:pilot_001_s004:0-64",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:pilot_001_s005:0-55",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:pilot_001_s006:0-64",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 6,
+        "unit_id": "seg:pilot_001_s007:0-61",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 7,
+        "unit_id": "seg:pilot_001_s008:0-71",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 8,
+        "unit_id": "seg:pilot_001_s009:0-54",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 9,
+        "unit_id": "seg:pilot_001_s010:0-51",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 10,
+        "unit_id": "seg:pilot_001_s011:0-55",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 11,
+        "unit_id": "seg:pilot_001_s012:0-74",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 12,
+        "unit_id": "seg:pilot_001_s013:0-66",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 13,
+        "unit_id": "seg:pilot_001_s014:0-47",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 14,
+        "unit_id": "seg:pilot_001_s015:0-48",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 15,
+        "unit_id": "seg:pilot_001_s016:0-54",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 16,
+        "unit_id": "seg:pilot_001_s017:0-72",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 17,
+        "unit_id": "seg:pilot_001_s018:0-54",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 18,
+        "unit_id": "seg:pilot_001_s019:0-55",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 19,
+        "unit_id": "seg:pilot_001_s020:0-36",
+        "score": -0.2,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 1.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "pilot_001",
+    "method": "textrank_baseline",
+    "display_summary": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại. Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp. Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không? Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026. Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn. Phần tóm tắt cần giữ đúng tên người và hạn nộp. Hiện nhóm chưa có kết quả đo chất lượng tóm tắt. Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_001_s002:0-56",
+        "segment_id": "pilot_001_s002",
+        "sequence_order": 1,
+        "speaker": "Nam",
+        "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "score": 0.05023370986234062
+      },
+      {
+        "unit_id": "seg:pilot_001_s003:0-77",
+        "segment_id": "pilot_001_s003",
+        "sequence_order": 2,
+        "speaker": "Lan",
+        "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+        "char_start": 0,
+        "char_end": 77,
+        "start": null,
+        "end": null,
+        "score": 0.060486931642535983
+      },
+      {
+        "unit_id": "seg:pilot_001_s004:0-64",
+        "segment_id": "pilot_001_s004",
+        "sequence_order": 3,
+        "speaker": "Minh",
+        "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+        "char_start": 0,
+        "char_end": 64,
+        "start": null,
+        "end": null,
+        "score": 0.07275578139409261
+      },
+      {
+        "unit_id": "seg:pilot_001_s009:0-54",
+        "segment_id": "pilot_001_s009",
+        "sequence_order": 8,
+        "speaker": "Lan",
+        "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "score": 0.0599339945944159
+      },
+      {
+        "unit_id": "seg:pilot_001_s011:0-55",
+        "segment_id": "pilot_001_s011",
+        "sequence_order": 10,
+        "speaker": "Nam",
+        "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "score": 0.06389807423439715
+      },
+      {
+        "unit_id": "seg:pilot_001_s014:0-47",
+        "segment_id": "pilot_001_s014",
+        "sequence_order": 13,
+        "speaker": "Nam",
+        "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+        "char_start": 0,
+        "char_end": 47,
+        "start": null,
+        "end": null,
+        "score": 0.06408106177032448
+      },
+      {
+        "unit_id": "seg:pilot_001_s015:0-48",
+        "segment_id": "pilot_001_s015",
+        "sequence_order": 14,
+        "speaker": "Lan",
+        "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+        "char_start": 0,
+        "char_end": 48,
+        "start": null,
+        "end": null,
+        "score": 0.06336981061902515
+      },
+      {
+        "unit_id": "seg:pilot_001_s016:0-54",
+        "segment_id": "pilot_001_s016",
+        "sequence_order": 15,
+        "speaker": "Minh",
+        "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+        "char_start": 0,
+        "char_end": 54,
+        "start": null,
+        "end": null,
+        "score": 0.05092785116212685
+      }
+    ]
+  },
+  {
+    "sample_id": "pilot_002",
+    "method": "trained_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Tuấn: Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Hà: Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.\n• Tuấn: Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Phương: Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Phương: Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Hà: Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Tuấn: Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Hà: Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.\n• Phương: Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.\n\nQuyết định dự đoán — cần xác nhận\n• Hà: Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.\n\nGiao việc và thời hạn\n• Hà: Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Tuấn: Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Phương: Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.\n• Tuấn: Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.\n\nNgữ cảnh cần đối chiếu\n• Tuấn: Cảm ơn, mọi người tiếp tục công việc nhé.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_002_s005:0-50",
+        "segment_id": "pilot_002_s005",
+        "sequence_order": 4,
+        "speaker": "Tuấn",
+        "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+        "char_start": 0,
+        "char_end": 50,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_THAO_LUAN",
+        "score": 0.20103900304665825,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2617005935536953,
+            "KHAC": 0.05823175613386533,
+            "QUYET_DINH": 0.270012792129883,
+            "THAO_LUAN": 0.41005485818255644
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s007:0-60",
+        "segment_id": "pilot_002_s007",
+        "sequence_order": 6,
+        "speaker": "Hà",
+        "text": "Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.",
+        "char_start": 0,
+        "char_end": 60,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.1907895015731821,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.34515154425683364,
+            "KHAC": 0.07747459631345978,
+            "QUYET_DINH": 0.1705595078328515,
+            "THAO_LUAN": 0.40681435159685503
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s008:0-57",
+        "segment_id": "pilot_002_s008",
+        "sequence_order": 7,
+        "speaker": "Tuấn",
+        "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.04452191846571415,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.062880099977566,
+            "KHAC": 0.08187138390253333,
+            "QUYET_DINH": 0.08936038813798604,
+            "THAO_LUAN": 0.7658881279819146
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s009:0-56",
+        "segment_id": "pilot_002_s009",
+        "sequence_order": 8,
+        "speaker": "Phương",
+        "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_progress",
+        "score": 0.8196791316125984,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.04579466674870191,
+            "KHAC": 0.05926068376663613,
+            "QUYET_DINH": 0.7830335041661121,
+            "THAO_LUAN": 0.1119111453185498
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s010:0-61",
+        "segment_id": "pilot_002_s010",
+        "sequence_order": 9,
+        "speaker": "Hà",
+        "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+        "char_start": 0,
+        "char_end": 61,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.31654570455373693,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.5260853616262681,
+            "KHAC": 0.06012579347329874,
+            "QUYET_DINH": 0.29534179649472353,
+            "THAO_LUAN": 0.1184470484057097
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s011:0-59",
+        "segment_id": "pilot_002_s011",
+        "sequence_order": 10,
+        "speaker": "Tuấn",
+        "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+        "char_start": 0,
+        "char_end": 59,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.30404906472153076,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.656908256375212,
+            "KHAC": 0.054598240559529686,
+            "QUYET_DINH": 0.1305135257083798,
+            "THAO_LUAN": 0.1579799773568786
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s012:0-46",
+        "segment_id": "pilot_002_s012",
+        "sequence_order": 11,
+        "speaker": "Phương",
+        "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+        "char_start": 0,
+        "char_end": 46,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.11403099715133297,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.20054716958750585,
+            "KHAC": 0.12998949130780785,
+            "QUYET_DINH": 0.14952506894473044,
+            "THAO_LUAN": 0.5199382701599559
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s013:0-57",
+        "segment_id": "pilot_002_s013",
+        "sequence_order": 12,
+        "speaker": "Hà",
+        "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.15674176151532482,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.21922695836729011,
+            "KHAC": 0.1817285617775069,
+            "QUYET_DINH": 0.2634917263097754,
+            "THAO_LUAN": 0.3355527535454277
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s014:0-68",
+        "segment_id": "pilot_002_s014",
+        "sequence_order": 13,
+        "speaker": "Tuấn",
+        "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+        "char_start": 0,
+        "char_end": 68,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0937412756075025,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.16299615694155448,
+            "KHAC": 0.19567007807014994,
+            "QUYET_DINH": 0.16919207111227674,
+            "THAO_LUAN": 0.4721416938760188
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s015:0-50",
+        "segment_id": "pilot_002_s015",
+        "sequence_order": 14,
+        "speaker": "Phương",
+        "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+        "char_start": 0,
+        "char_end": 50,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.19893239296923942,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.3046846370173547,
+            "KHAC": 0.1485112148812713,
+            "QUYET_DINH": 0.26690195284637946,
+            "THAO_LUAN": 0.2799021952549945
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s016:0-53",
+        "segment_id": "pilot_002_s016",
+        "sequence_order": 15,
+        "speaker": "Hà",
+        "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+        "char_start": 0,
+        "char_end": 53,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.15042715894800326,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.24631896433823805,
+            "KHAC": 0.11483387714426581,
+            "QUYET_DINH": 0.187165871603903,
+            "THAO_LUAN": 0.4516812869135931
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s017:0-53",
+        "segment_id": "pilot_002_s017",
+        "sequence_order": 16,
+        "speaker": "Tuấn",
+        "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+        "char_start": 0,
+        "char_end": 53,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.3415439970975638,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.8184115965057968,
+            "KHAC": 0.047586508052142755,
+            "QUYET_DINH": 0.05924165026418398,
+            "THAO_LUAN": 0.07476024517787648
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s018:0-55",
+        "segment_id": "pilot_002_s018",
+        "sequence_order": 17,
+        "speaker": "Phương",
+        "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.14946367414291703,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.32919700290524234,
+            "KHAC": 0.11630633585082262,
+            "QUYET_DINH": 0.10261535037746157,
+            "THAO_LUAN": 0.4518813108664735
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s019:0-59",
+        "segment_id": "pilot_002_s019",
+        "sequence_order": 18,
+        "speaker": "Hà",
+        "text": "Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.",
+        "char_start": 0,
+        "char_end": 59,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.2572112247141397,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.3075089681848844,
+            "KHAC": 0.07340482166132395,
+            "QUYET_DINH": 0.37222150443112684,
+            "THAO_LUAN": 0.24686470572266478
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s020:0-41",
+        "segment_id": "pilot_002_s020",
+        "sequence_order": 19,
+        "speaker": "Tuấn",
+        "text": "Cảm ơn, mọi người tiếp tục công việc nhé.",
+        "char_start": 0,
+        "char_end": 41,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": -0.12580829538052848,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.04090781598084921,
+            "KHAC": 0.8543087446697761,
+            "QUYET_DINH": 0.07172581790271765,
+            "THAO_LUAN": 0.03305762144665711
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:pilot_002_s001:0-42",
+        "score": -0.13475043201223552,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.017841423930038805,
+            "KHAC": 0.8515862339961875,
+            "QUYET_DINH": 0.07107561303746618,
+            "THAO_LUAN": 0.059496729036307566
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:pilot_002_s002:0-56",
+        "score": 0.12676627029754517,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.32655733409772025,
+            "KHAC": 0.279503533542022,
+            "QUYET_DINH": 0.13011010841715367,
+            "THAO_LUAN": 0.26382902394310404
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:pilot_002_s003:0-75",
+        "score": 0.04902021634247391,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.08911280832311491,
+            "KHAC": 0.060682736447594345,
+            "QUYET_DINH": 0.06377910075686705,
+            "THAO_LUAN": 0.7864253544724238
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:pilot_002_s004:0-57",
+        "score": 0.09533258210280585,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.1616487863915425,
+            "KHAC": 0.12621749653889736,
+            "QUYET_DINH": 0.1397914171349208,
+            "THAO_LUAN": 0.5723422999346394
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:pilot_002_s005:0-50",
+        "score": 0.20103900304665825,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2617005935536953,
+            "KHAC": 0.05823175613386533,
+            "QUYET_DINH": 0.270012792129883,
+            "THAO_LUAN": 0.41005485818255644
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:pilot_002_s006:0-76",
+        "score": 0.15740869311514172,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.2617092646527014,
+            "KHAC": 0.1065786750648359,
+            "QUYET_DINH": 0.18510180566757084,
+            "THAO_LUAN": 0.44661025461489184
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 6,
+        "unit_id": "seg:pilot_002_s007:0-60",
+        "score": 0.1907895015731821,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.34515154425683364,
+            "KHAC": 0.07747459631345978,
+            "QUYET_DINH": 0.1705595078328515,
+            "THAO_LUAN": 0.40681435159685503
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 7,
+        "unit_id": "seg:pilot_002_s008:0-57",
+        "score": 0.04452191846571415,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.062880099977566,
+            "KHAC": 0.08187138390253333,
+            "QUYET_DINH": 0.08936038813798604,
+            "THAO_LUAN": 0.7658881279819146
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 8,
+        "unit_id": "seg:pilot_002_s009:0-56",
+        "score": 0.8196791316125984,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.04579466674870191,
+            "KHAC": 0.05926068376663613,
+            "QUYET_DINH": 0.7830335041661121,
+            "THAO_LUAN": 0.1119111453185498
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": true
+      },
+      {
+        "index": 9,
+        "unit_id": "seg:pilot_002_s010:0-61",
+        "score": 0.31654570455373693,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.5260853616262681,
+            "KHAC": 0.06012579347329874,
+            "QUYET_DINH": 0.29534179649472353,
+            "THAO_LUAN": 0.1184470484057097
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 10,
+        "unit_id": "seg:pilot_002_s011:0-59",
+        "score": 0.30404906472153076,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.656908256375212,
+            "KHAC": 0.054598240559529686,
+            "QUYET_DINH": 0.1305135257083798,
+            "THAO_LUAN": 0.1579799773568786
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 11,
+        "unit_id": "seg:pilot_002_s012:0-46",
+        "score": 0.11403099715133297,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.20054716958750585,
+            "KHAC": 0.12998949130780785,
+            "QUYET_DINH": 0.14952506894473044,
+            "THAO_LUAN": 0.5199382701599559
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 12,
+        "unit_id": "seg:pilot_002_s013:0-57",
+        "score": 0.15674176151532482,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.21922695836729011,
+            "KHAC": 0.1817285617775069,
+            "QUYET_DINH": 0.2634917263097754,
+            "THAO_LUAN": 0.3355527535454277
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 13,
+        "unit_id": "seg:pilot_002_s014:0-68",
+        "score": 0.0937412756075025,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.16299615694155448,
+            "KHAC": 0.19567007807014994,
+            "QUYET_DINH": 0.16919207111227674,
+            "THAO_LUAN": 0.4721416938760188
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 14,
+        "unit_id": "seg:pilot_002_s015:0-50",
+        "score": 0.19893239296923942,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.3046846370173547,
+            "KHAC": 0.1485112148812713,
+            "QUYET_DINH": 0.26690195284637946,
+            "THAO_LUAN": 0.2799021952549945
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 15,
+        "unit_id": "seg:pilot_002_s016:0-53",
+        "score": 0.15042715894800326,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.24631896433823805,
+            "KHAC": 0.11483387714426581,
+            "QUYET_DINH": 0.187165871603903,
+            "THAO_LUAN": 0.4516812869135931
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 16,
+        "unit_id": "seg:pilot_002_s017:0-53",
+        "score": 0.3415439970975638,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 0.8184115965057968,
+            "KHAC": 0.047586508052142755,
+            "QUYET_DINH": 0.05924165026418398,
+            "THAO_LUAN": 0.07476024517787648
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 17,
+        "unit_id": "seg:pilot_002_s018:0-55",
+        "score": 0.14946367414291703,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.32919700290524234,
+            "KHAC": 0.11630633585082262,
+            "QUYET_DINH": 0.10261535037746157,
+            "THAO_LUAN": 0.4518813108664735
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 18,
+        "unit_id": "seg:pilot_002_s019:0-59",
+        "score": 0.2572112247141397,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.3075089681848844,
+            "KHAC": 0.07340482166132395,
+            "QUYET_DINH": 0.37222150443112684,
+            "THAO_LUAN": 0.24686470572266478
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 19,
+        "unit_id": "seg:pilot_002_s020:0-41",
+        "score": -0.12580829538052848,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.04090781598084921,
+            "KHAC": 0.8543087446697761,
+            "QUYET_DINH": 0.07172581790271765,
+            "THAO_LUAN": 0.03305762144665711
+          },
+          "method": "tfidf_lr",
+          "probability_kind": "uncalibrated_model_probability"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "pilot_002",
+    "method": "rules_no_textrank",
+    "display_summary": "Tiến độ và nội dung trao đổi\n• Tuấn: Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.\n• Hà: PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Phương: Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Tuấn: Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Phương: Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Phương: Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Tuấn: Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Phương: Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.\n\nQuyết định dự đoán — cần xác nhận\n• Tuấn: Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Hà: Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Hà: Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.\n\nGiao việc và thời hạn\n• Hà: Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Tuấn: Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Tuấn: Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_002_s002:0-56",
+        "segment_id": "pilot_002_s002",
+        "sequence_order": 1,
+        "speaker": "Tuấn",
+        "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_THAO_LUAN",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s004:0-57",
+        "segment_id": "pilot_002_s004",
+        "sequence_order": 3,
+        "speaker": "Hà",
+        "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s005:0-50",
+        "segment_id": "pilot_002_s005",
+        "sequence_order": 4,
+        "speaker": "Tuấn",
+        "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+        "char_start": 0,
+        "char_end": 50,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s006:0-76",
+        "segment_id": "pilot_002_s006",
+        "sequence_order": 5,
+        "speaker": "Phương",
+        "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+        "char_start": 0,
+        "char_end": 76,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s008:0-57",
+        "segment_id": "pilot_002_s008",
+        "sequence_order": 7,
+        "speaker": "Tuấn",
+        "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s009:0-56",
+        "segment_id": "pilot_002_s009",
+        "sequence_order": 8,
+        "speaker": "Phương",
+        "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_progress",
+        "score": 0.9000000000000001,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s010:0-61",
+        "segment_id": "pilot_002_s010",
+        "sequence_order": 9,
+        "speaker": "Hà",
+        "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+        "char_start": 0,
+        "char_end": 61,
+        "start": null,
+        "end": null,
+        "selection_reason": "reserved_GIAO_VIEC",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s011:0-59",
+        "segment_id": "pilot_002_s011",
+        "sequence_order": 10,
+        "speaker": "Tuấn",
+        "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+        "char_start": 0,
+        "char_end": 59,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s012:0-46",
+        "segment_id": "pilot_002_s012",
+        "sequence_order": 11,
+        "speaker": "Phương",
+        "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+        "char_start": 0,
+        "char_end": 46,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s013:0-57",
+        "segment_id": "pilot_002_s013",
+        "sequence_order": 12,
+        "speaker": "Hà",
+        "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s014:0-68",
+        "segment_id": "pilot_002_s014",
+        "sequence_order": 13,
+        "speaker": "Tuấn",
+        "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+        "char_start": 0,
+        "char_end": 68,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s015:0-50",
+        "segment_id": "pilot_002_s015",
+        "sequence_order": 14,
+        "speaker": "Phương",
+        "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+        "char_start": 0,
+        "char_end": 50,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s016:0-53",
+        "segment_id": "pilot_002_s016",
+        "sequence_order": 15,
+        "speaker": "Hà",
+        "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+        "char_start": 0,
+        "char_end": 53,
+        "start": null,
+        "end": null,
+        "selection_reason": "ranked",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      },
+      {
+        "unit_id": "seg:pilot_002_s017:0-53",
+        "segment_id": "pilot_002_s017",
+        "sequence_order": 16,
+        "speaker": "Tuấn",
+        "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+        "char_start": 0,
+        "char_end": 53,
+        "start": null,
+        "end": null,
+        "selection_reason": "adjacent_context",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        }
+      }
+    ],
+    "predictions": [
+      {
+        "index": 0,
+        "unit_id": "seg:pilot_002_s001:0-42",
+        "score": -0.2,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 1.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 1,
+        "unit_id": "seg:pilot_002_s002:0-56",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 2,
+        "unit_id": "seg:pilot_002_s003:0-75",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 3,
+        "unit_id": "seg:pilot_002_s004:0-57",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 4,
+        "unit_id": "seg:pilot_002_s005:0-50",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 5,
+        "unit_id": "seg:pilot_002_s006:0-76",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 6,
+        "unit_id": "seg:pilot_002_s007:0-60",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 7,
+        "unit_id": "seg:pilot_002_s008:0-57",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 8,
+        "unit_id": "seg:pilot_002_s009:0-56",
+        "score": 0.9000000000000001,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": true
+      },
+      {
+        "index": 9,
+        "unit_id": "seg:pilot_002_s010:0-61",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 10,
+        "unit_id": "seg:pilot_002_s011:0-59",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 11,
+        "unit_id": "seg:pilot_002_s012:0-46",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 12,
+        "unit_id": "seg:pilot_002_s013:0-57",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 13,
+        "unit_id": "seg:pilot_002_s014:0-68",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 14,
+        "unit_id": "seg:pilot_002_s015:0-50",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 15,
+        "unit_id": "seg:pilot_002_s016:0-53",
+        "score": 0.4,
+        "prediction": {
+          "label": "QUYET_DINH",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 1.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 16,
+        "unit_id": "seg:pilot_002_s017:0-53",
+        "score": 0.4,
+        "prediction": {
+          "label": "GIAO_VIEC",
+          "probabilities": {
+            "GIAO_VIEC": 1.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 17,
+        "unit_id": "seg:pilot_002_s018:0-55",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 18,
+        "unit_id": "seg:pilot_002_s019:0-59",
+        "score": 0.0,
+        "prediction": {
+          "label": "THAO_LUAN",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 0.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 1.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      },
+      {
+        "index": 19,
+        "unit_id": "seg:pilot_002_s020:0-41",
+        "score": -0.2,
+        "prediction": {
+          "label": "KHAC",
+          "probabilities": {
+            "GIAO_VIEC": 0.0,
+            "KHAC": 1.0,
+            "QUYET_DINH": 0.0,
+            "THAO_LUAN": 0.0
+          },
+          "method": "rules_v1",
+          "probability_kind": "one_hot_rule_decision_not_calibrated"
+        },
+        "correction_signal": false
+      }
+    ],
+    "draft_trained": true
+  },
+  {
+    "sample_id": "pilot_002",
+    "method": "textrank_baseline",
+    "display_summary": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán. PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+    "selected_units": [
+      {
+        "unit_id": "seg:pilot_002_s002:0-56",
+        "segment_id": "pilot_002_s002",
+        "sequence_order": 1,
+        "speaker": "Tuấn",
+        "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+        "char_start": 0,
+        "char_end": 56,
+        "start": null,
+        "end": null,
+        "score": 0.05842603912072504
+      },
+      {
+        "unit_id": "seg:pilot_002_s004:0-57",
+        "segment_id": "pilot_002_s004",
+        "sequence_order": 3,
+        "speaker": "Hà",
+        "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "score": 0.06244664242024077
+      },
+      {
+        "unit_id": "seg:pilot_002_s005:0-50",
+        "segment_id": "pilot_002_s005",
+        "sequence_order": 4,
+        "speaker": "Tuấn",
+        "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+        "char_start": 0,
+        "char_end": 50,
+        "start": null,
+        "end": null,
+        "score": 0.060778250725440734
+      },
+      {
+        "unit_id": "seg:pilot_002_s006:0-76",
+        "segment_id": "pilot_002_s006",
+        "sequence_order": 5,
+        "speaker": "Phương",
+        "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+        "char_start": 0,
+        "char_end": 76,
+        "start": null,
+        "end": null,
+        "score": 0.060035888990904854
+      },
+      {
+        "unit_id": "seg:pilot_002_s010:0-61",
+        "segment_id": "pilot_002_s010",
+        "sequence_order": 9,
+        "speaker": "Hà",
+        "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+        "char_start": 0,
+        "char_end": 61,
+        "start": null,
+        "end": null,
+        "score": 0.05538485025295843
+      },
+      {
+        "unit_id": "seg:pilot_002_s012:0-46",
+        "segment_id": "pilot_002_s012",
+        "sequence_order": 11,
+        "speaker": "Phương",
+        "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+        "char_start": 0,
+        "char_end": 46,
+        "start": null,
+        "end": null,
+        "score": 0.0667706570082108
+      },
+      {
+        "unit_id": "seg:pilot_002_s013:0-57",
+        "segment_id": "pilot_002_s013",
+        "sequence_order": 12,
+        "speaker": "Hà",
+        "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+        "char_start": 0,
+        "char_end": 57,
+        "start": null,
+        "end": null,
+        "score": 0.06306265542332024
+      },
+      {
+        "unit_id": "seg:pilot_002_s018:0-55",
+        "segment_id": "pilot_002_s018",
+        "sequence_order": 17,
+        "speaker": "Phương",
+        "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+        "char_start": 0,
+        "char_end": 55,
+        "start": null,
+        "end": null,
+        "score": 0.056873834411475505
+      }
+    ]
+  }
+]

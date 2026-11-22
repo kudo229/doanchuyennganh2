@@ -1,0 +1,25 @@
+{
+  "scope": "project cleanup only; no model/data/database changes",
+  "removed_files": 194,
+  "removed_bytes": 7693480,
+  "before_files": 430,
+  "protected_files_verified": 55,
+  "model_data_upload_env_unchanged": true,
+  "python_regressions": {
+    "tests_run": 65,
+    "failures": 0,
+    "errors": 0,
+    "passed": true,
+    "scope": "isolated DB; real classifier/metrics/DOCX; ASR error paths mocked, not ASR quality"
+  },
+  "browser_acceptance_passed": true,
+  "backup_location": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\project-cleanup\\20261122T213519",
+  "retained_docs": [
+    "giao-dien-va-quy-trinh-moi.md",
+    "phase4-synthetic-100-model.md",
+    "phan-5-6-huong-dan-va-nghiem-thu.md",
+    "bao-cao-phan-5-6.pdf"
+  ],
+  "after_files": 239,
+  "after_bytes": 229097196.0
+}

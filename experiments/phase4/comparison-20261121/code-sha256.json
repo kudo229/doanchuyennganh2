@@ -1,0 +1,6 @@
+{
+  "backend\\nlp_summary\\relevance.py": "ffc69ade24ddf04bb076c077cf5f885d54310908e2d1eae9a566a1c1806a30d6",
+  "backend\\nlp_summary\\content_selector.py": "2eb188c705d9e0ce5831afc891ca3a76946a1ff7b144b330ee111180f7ab76ca",
+  "backend\\nlp_summary\\grounding.py": "2d932a2ae9a9e4787a42bf716c35c73b3f50cd447f42f7083add92184af3ac0c",
+  "frontend\\js\\summary.js": "62b3c1910f2153d3454682252f74caa4ad2457ab95d00e9186d0919a13e0c60c"
+}

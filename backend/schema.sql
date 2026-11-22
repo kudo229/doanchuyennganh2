@@ -72,3 +72,48 @@ CREATE TABLE IF NOT EXISTS `action_items` (
         ON DELETE CASCADE ON UPDATE CASCADE,
     INDEX `idx_meeting_action` (`meeting_id`, `status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 6. Bảng lưu trữ lịch sử các lần chạy tóm tắt (Giai đoạn 4)
+CREATE TABLE IF NOT EXISTS `summary_runs` (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `meeting_id` INT NOT NULL,
+    `method` VARCHAR(50) NOT NULL DEFAULT 'method_c_guided',
+    `requested_method` VARCHAR(50) NOT NULL DEFAULT 'method_c_guided',
+    `effective_method` VARCHAR(50) NOT NULL DEFAULT 'method_c_guided',
+    `is_fallback` BOOLEAN NOT NULL DEFAULT FALSE,
+    `fallback_reason` TEXT NULL,
+    `classifier_state` VARCHAR(50) NOT NULL DEFAULT 'experimental_draft',
+    `model_name` VARCHAR(150) NULL,
+    `model_revision` VARCHAR(80) NULL,
+    `classifier_version` VARCHAR(80) NULL,
+    `config_json` LONGTEXT NULL,
+    `input_hash` VARCHAR(64) NOT NULL,
+    `action_items_hash` VARCHAR(64) NULL,
+    `status` ENUM('RUNNING', 'COMPLETED', 'FAILED', 'STALE') NOT NULL DEFAULT 'COMPLETED',
+    `error_message` TEXT NULL,
+    `generated_summary` LONGTEXT NULL,
+    `display_summary` LONGTEXT NULL,
+    `edited_summary` LONGTEXT NULL,
+    `decision_items_json` LONGTEXT NULL,
+    `source_unit_ids_json` LONGTEXT NULL,
+    `source_units_json` LONGTEXT NULL,
+    `action_items_json` LONGTEXT NULL,
+    `metrics_json` LONGTEXT NULL,
+    `requires_human_review` BOOLEAN NOT NULL DEFAULT TRUE,
+    `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT `fk_summary_runs_meeting`
+        FOREIGN KEY (`meeting_id`) REFERENCES `meetings`(`id`)
+        ON DELETE CASCADE ON UPDATE CASCADE,
+    INDEX `idx_summary_runs_meeting` (`meeting_id`, `created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS summary_revisions (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ run_id INT NOT NULL,
+ previous_text LONGTEXT NULL,
+ new_text LONGTEXT NOT NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_summary_revision_run FOREIGN KEY (run_id) REFERENCES summary_runs(id) ON DELETE CASCADE,
+ INDEX idx_summary_revision_run (run_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

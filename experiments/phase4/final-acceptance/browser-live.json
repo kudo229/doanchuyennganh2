@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": [
+    "real_login_qa_user",
+    "web_real_vit5_mysql_generation",
+    "web_save_edit",
+    "reload_persists_edit_and_original_generation",
+    "source_audio_seek_real_wav",
+    "web_stale_alert_after_real_action_edit",
+    "web_history_preserves_prior_edit",
+    "no_browser_javascript_errors"
+  ],
+  "real_api": true,
+  "real_mysql": true,
+  "real_model": true,
+  "api_port_redirect_only": true,
+  "qa_meeting_id": 1
+}

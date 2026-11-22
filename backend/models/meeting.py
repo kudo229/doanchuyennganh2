@@ -20,4 +20,5 @@ class Meeting(Base):
     user = relationship("User", back_populates="meetings")
     segments = relationship("TranscriptSegment", back_populates="meeting", cascade="all, delete-orphan")
     action_items = relationship("ActionItem", back_populates="meeting", cascade="all, delete-orphan")
+    summary_runs = relationship("SummaryRun", back_populates="meeting", cascade="all, delete-orphan", order_by="desc(SummaryRun.id)")
 

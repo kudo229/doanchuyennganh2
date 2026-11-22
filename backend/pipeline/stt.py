@@ -1,7 +1,10 @@
 import os
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
-from faster_whisper import WhisperModel
+try:
+    from faster_whisper import WhisperModel
+except ImportError:
+    WhisperModel = None
 
 from backend.pipeline.audio_utils import convert_to_wav_16k_mono, get_audio_info
 
@@ -21,6 +24,8 @@ def get_whisper_model(
     - compute_type: 'int8' (lượng tử hóa 8-bit tiết kiệm RAM/CPU tối đa).
     """
     cache_key = f"{model_size}_{device}_{compute_type}"
+    if WhisperModel is None:
+        raise RuntimeError("Thư viện 'faster-whisper' chưa được cài đặt trong môi trường Python này.")
     
     if cache_key not in _model_cache:
         print(f"-> Đang khởi tạo WhisperModel (bản '{model_size}', thiết bị '{device}', kiểu '{compute_type}')...")

@@ -1,0 +1,528 @@
+{
+  "schema_version": "1.0",
+  "purpose": "pilot_development",
+  "final_test_eligible": false,
+  "source_type": "ai_authored_synthetic",
+  "human_reviewed_samples": 0,
+  "dialogue_count": 100,
+  "group_count": 20,
+  "unit_count": 2000,
+  "label_counts": {
+    "KHAC": 300,
+    "THAO_LUAN": 840,
+    "QUYET_DINH": 360,
+    "GIAO_VIEC": 500
+  },
+  "split_policy": "All five stages of the same story must stay in one group; shared template families cross groups, so held-out synthetic scores do not establish generalization to real meetings.",
+  "generation_method": "20 domain-specific scenario seeds with 5 shared meeting-stage templates; no audio and no external dataset copied.",
+  "samples": [
+    {
+      "sample_id": "synthetic_001",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_002",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_003",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_004",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_005",
+      "group_id": "synth_story_01",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_006",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_007",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_008",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_009",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_010",
+      "group_id": "synth_story_02",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_011",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_012",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_013",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_014",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_015",
+      "group_id": "synth_story_03",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_016",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_017",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_018",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_019",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_020",
+      "group_id": "synth_story_04",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_021",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_022",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_023",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_024",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_025",
+      "group_id": "synth_story_05",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_026",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_027",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_028",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_029",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_030",
+      "group_id": "synth_story_06",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_031",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_032",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_033",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_034",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_035",
+      "group_id": "synth_story_07",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_036",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_037",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_038",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_039",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_040",
+      "group_id": "synth_story_08",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_041",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_042",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_043",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_044",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_045",
+      "group_id": "synth_story_09",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_046",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_047",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_048",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_049",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_050",
+      "group_id": "synth_story_10",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_051",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_052",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_053",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_054",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_055",
+      "group_id": "synth_story_11",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_056",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_057",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_058",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_059",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_060",
+      "group_id": "synth_story_12",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_061",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_062",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_063",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_064",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_065",
+      "group_id": "synth_story_13",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_066",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_067",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_068",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_069",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_070",
+      "group_id": "synth_story_14",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_071",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_072",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_073",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_074",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_075",
+      "group_id": "synth_story_15",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_076",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_077",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_078",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_079",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_080",
+      "group_id": "synth_story_16",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_081",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_082",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_083",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_084",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_085",
+      "group_id": "synth_story_17",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_086",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_087",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_088",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_089",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_090",
+      "group_id": "synth_story_18",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_091",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_092",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_093",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_094",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_095",
+      "group_id": "synth_story_19",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_096",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_097",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_098",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_099",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    },
+    {
+      "sample_id": "synthetic_100",
+      "group_id": "synth_story_20",
+      "role": "pilot_development"
+    }
+  ],
+  "unique_normalized_sentences": 945,
+  "exact_duplicate_occurrences": 1055,
+  "files_sha256": {
+    "dialogues.jsonl": "24e81c2980bb82b4aae2b8530c56e7728b34e7283d1282cf4428650b6024cd5c",
+    "annotations.jsonl": "15d7b6b00485b6d0105dd8e159b6d57c53b96e9bda43cb2238b5dd080bcf4c94",
+    "review-labels.csv": "34d7b2fcf22a416d091c9bc941e4f88e967a135ab57aae5dd639d59887d8e437",
+    "hoi-thoai.md": "944370a031527d2a3a852540060a294ccda0de9fdcb30af810f377e992269244"
+  }
+}

@@ -1,7 +1,11 @@
 import os
 from typing import List, Dict, Any, Optional, Union
-import torch
-from transformers import pipeline
+try:
+    import torch
+    from transformers import pipeline
+except ImportError:
+    torch = None
+    pipeline = None
 
 # Bộ nhớ đệm mô hình NER Singleton để tránh nạp lại nhiều lần vào RAM
 _cached_ner_pipeline = None

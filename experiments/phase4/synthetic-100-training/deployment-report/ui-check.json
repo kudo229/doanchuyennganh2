@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "browser": "Chrome headless",
+  "api": "mocked; no live database mutations",
+  "checks": [
+    "default extractive",
+    "ViT5 B enabled",
+    "C returns to extractive",
+    "trained classifier request",
+    "explicit draft opt-in sent",
+    "error visible",
+    "no page errors"
+  ]
+}

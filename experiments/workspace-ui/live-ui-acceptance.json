@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "real HTTP + existing isolated SQLite/model output; no project MySQL writes; no fresh inference in this UI test",
+  "actions": 3,
+  "audio_seconds": 55,
+  "word_download": true,
+  "audio_playback_survives_mobile_tabs": true,
+  "js_errors": []
+}

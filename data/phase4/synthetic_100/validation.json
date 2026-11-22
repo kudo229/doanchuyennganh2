@@ -1,0 +1,20 @@
+{
+  "status": "PASS_STRUCTURE_AND_TRAINING_LOAD_ONLY",
+  "dialogues": 100,
+  "groups": 20,
+  "units_original": 2000,
+  "unique_normalized_sentences": 945,
+  "duplicate_occurrences": 1055,
+  "deduplicated_label_counts": {
+    "KHAC": 81,
+    "THAO_LUAN": 327,
+    "QUYET_DINH": 132,
+    "GIAO_VIEC": 405
+  },
+  "human_reviewed": 0,
+  "train_load_units": 750,
+  "dev_load_units": 195,
+  "exact_text_overlap_train_dev": 0,
+  "semantic_or_template_overlap_not_excluded": true,
+  "model_trained_or_replaced": false
+}

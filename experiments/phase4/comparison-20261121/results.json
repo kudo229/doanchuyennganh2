@@ -1,0 +1,4694 @@
+{
+  "config": {
+    "model_name": "VietAI/vit5-base-vietnews-summarization",
+    "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+    "device": "cpu",
+    "max_input_tokens": 512,
+    "max_new_tokens": 128,
+    "num_beams": 4,
+    "max_reduce_rounds": 6,
+    "local_files_only": true,
+    "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+  },
+  "input_sha256": "8d9c603d1d3cdf7728b87f8c17f9864aabe4943740f159be3e42873d4d69c90e",
+  "results": [
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "vit5_direct",
+      "input_tokens": 213,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:0-15",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Alo, chào Thảo.",
+          "char_start": 0,
+          "char_end": 15,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:31-85",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+          "char_start": 31,
+          "char_end": 85,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:0-21",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 0,
+          "char_end": 21,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:0-8",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Tốt lắm.",
+          "char_start": 0,
+          "char_end": 8,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:0-31",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 0,
+          "char_end": 31,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:32-65",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Chúc em một ngày làm việc vui vẻ.",
+          "char_start": 32,
+          "char_end": 65,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:0-23",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 0,
+          "char_end": 23,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:24-38",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Em chào anh ạ.",
+          "char_start": 24,
+          "char_end": 38,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Dự án mới nhất của anh Phong , nam doanh nhân Nguyễn Hữu Nam , đẩy mạnh mạng xã hội khi cho ra mắt sản phẩm mới vào ngày 21/11 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.527285500000062,
+        "summary_token_count": 36,
+        "input_unit_ids": [
+          "seg:0:0-15",
+          "seg:0:16-30",
+          "seg:0:31-85",
+          "seg:1:0-21",
+          "seg:1:22-100",
+          "seg:2:0-8",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99",
+          "seg:6:0-31",
+          "seg:6:32-65",
+          "seg:7:0-23",
+          "seg:7:24-38"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 213,
+            "output_tokens": 36
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.5280219999999645,
+      "generated_summary": "Dự án mới nhất của anh Phong , nam doanh nhân Nguyễn Hữu Nam , đẩy mạnh mạng xã hội khi cho ra mắt sản phẩm mới vào ngày 21/11 .",
+      "display_summary": "• Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?\n• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [
+          "21/11"
+        ],
+        "unseen_capitalized_spans": [
+          "Nguyễn Hữu Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 8,
+      "selected_progress_units": 1,
+      "display_syllables": 121
+    },
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "textrank192_vit5",
+      "input_tokens": 192,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:0-15",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Alo, chào Thảo.",
+          "char_start": 0,
+          "char_end": 15,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:0-21",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 0,
+          "char_end": 21,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:0-31",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 0,
+          "char_end": 31,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:32-65",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Chúc em một ngày làm việc vui vẻ.",
+          "char_start": 32,
+          "char_end": 65,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:0-23",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 0,
+          "char_end": 23,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:24-38",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Em chào anh ạ.",
+          "char_start": 24,
+          "char_end": 38,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu , dự kiến gửi vào thứ Tư tuần sau .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.3425068999999894,
+        "summary_token_count": 28,
+        "input_unit_ids": [
+          "seg:0:0-15",
+          "seg:0:16-30",
+          "seg:1:0-21",
+          "seg:1:22-100",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99",
+          "seg:6:0-31",
+          "seg:6:32-65",
+          "seg:7:0-23",
+          "seg:7:24-38"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 192,
+            "output_tokens": 28
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.343136999999956,
+      "generated_summary": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu , dự kiến gửi vào thứ Tư tuần sau .",
+      "display_summary": "• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 7,
+      "selected_progress_units": 1,
+      "display_syllables": 108
+    },
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "filtered_vit5",
+      "input_tokens": 148,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:31-85",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+          "char_start": 31,
+          "char_end": 85,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.6212926999999127,
+        "summary_token_count": 50,
+        "input_unit_ids": [
+          "seg:0:31-85",
+          "seg:1:22-100",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 148,
+            "output_tokens": 50
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.6218377999999802,
+      "generated_summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+      "display_summary": "• Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?\n• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "Nam Việt Nam",
+          "VOH",
+          "Đặng Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 121
+    },
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "filtered_textrank192_vit5",
+      "input_tokens": 148,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:31-85",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+          "char_start": 31,
+          "char_end": 85,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.654993300000001,
+        "summary_token_count": 50,
+        "input_unit_ids": [
+          "seg:0:31-85",
+          "seg:1:22-100",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 148,
+            "output_tokens": 50
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.655569000000014,
+      "generated_summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+      "display_summary": "• Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?\n• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "Nam Việt Nam",
+          "VOH",
+          "Đặng Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 121
+    },
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "guided_before",
+      "input_tokens": 189,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:0-21",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 0,
+          "char_end": 21,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:0-8",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Tốt lắm.",
+          "char_start": 0,
+          "char_end": 8,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:0-31",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 0,
+          "char_end": 31,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:6:32-65",
+          "segment_id": 6,
+          "sequence_order": 6,
+          "speaker": "Phong",
+          "text": "Chúc em một ngày làm việc vui vẻ.",
+          "char_start": 32,
+          "char_end": 65,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:0-23",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 0,
+          "char_end": 23,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:7:24-38",
+          "segment_id": 7,
+          "sequence_order": 7,
+          "speaker": "Thảo",
+          "text": "Em chào anh ạ.",
+          "char_start": 24,
+          "char_end": 38,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu , dự kiến gửi vào thứ Tư tuần sau .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.272421300000019,
+        "summary_token_count": 28,
+        "input_unit_ids": [
+          "seg:0:16-30",
+          "seg:1:0-21",
+          "seg:1:22-100",
+          "seg:2:0-8",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99",
+          "seg:6:0-31",
+          "seg:6:32-65",
+          "seg:7:0-23",
+          "seg:7:24-38"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 189,
+            "output_tokens": 28
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.2730547999999544,
+      "generated_summary": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu , dự kiến gửi vào thứ Tư tuần sau .",
+      "display_summary": "• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 7,
+      "selected_progress_units": 1,
+      "display_syllables": 108
+    },
+    {
+      "sample_id": "marketing_clean_user",
+      "method": "guided_after",
+      "input_tokens": 148,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:31-85",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Phong",
+          "text": "Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+          "char_start": 31,
+          "char_end": 85,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:1:22-100",
+          "segment_id": 1,
+          "sequence_order": 1,
+          "speaker": "Thảo",
+          "text": "Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+          "char_start": 22,
+          "char_end": 100,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:2:9-99",
+          "segment_id": 2,
+          "sequence_order": 2,
+          "speaker": "Phong",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+          "char_start": 9,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:3:0-90",
+          "segment_id": 3,
+          "sequence_order": 3,
+          "speaker": "Thảo",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+          "char_start": 0,
+          "char_end": 90,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:4:0-117",
+          "segment_id": 4,
+          "sequence_order": 4,
+          "speaker": "Phong",
+          "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 0,
+          "char_end": 117,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:5:0-99",
+          "segment_id": 5,
+          "sequence_order": 5,
+          "speaker": "Thảo",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 0,
+          "char_end": 99,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.5930270000000064,
+        "summary_token_count": 50,
+        "input_unit_ids": [
+          "seg:0:31-85",
+          "seg:1:22-100",
+          "seg:2:9-99",
+          "seg:3:0-90",
+          "seg:4:0-117",
+          "seg:5:0-99"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 148,
+            "output_tokens": 50
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.5935617000000093,
+      "generated_summary": "Dự án mới nhất của anh Đặng Việt Nam , Tổng giám đốc Công ty cổ phần truyền thông xã hội Nam Việt Nam ( VOH ) đang gấp rút hoàn thiện kịch bản quảng cáo và gửi yêu cầu trước ngày 22 tháng 11 .",
+      "display_summary": "• Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?\n• Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.\n• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.\n• Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "Nam Việt Nam",
+          "VOH",
+          "Đặng Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 121
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "vit5_direct",
+      "input_tokens": 175,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:0-15",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Alo, chào Thảo.",
+          "char_start": 0,
+          "char_end": 15,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:31-52",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 31,
+          "char_end": 52,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:53-61",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tốt lắm.",
+          "char_start": 53,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:464-495",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 464,
+          "char_end": 495,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:496-519",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 496,
+          "char_end": 519,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:520-536",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Em chào anh nha.",
+          "char_start": 520,
+          "char_end": 536,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.6173073999999588,
+        "summary_token_count": 33,
+        "input_unit_ids": [
+          "seg:0:0-15",
+          "seg:0:16-30",
+          "seg:0:31-52",
+          "seg:0:53-61",
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463",
+          "seg:0:464-495",
+          "seg:0:496-519",
+          "seg:0:520-536"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 175,
+            "output_tokens": 33
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.6180610000000115,
+      "generated_summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 7,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "textrank192_vit5",
+      "input_tokens": 175,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:0-15",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Alo, chào Thảo.",
+          "char_start": 0,
+          "char_end": 15,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:31-52",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 31,
+          "char_end": 52,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:53-61",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tốt lắm.",
+          "char_start": 53,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:464-495",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 464,
+          "char_end": 495,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:496-519",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 496,
+          "char_end": 519,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:520-536",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Em chào anh nha.",
+          "char_start": 520,
+          "char_end": 536,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.6048059999999396,
+        "summary_token_count": 33,
+        "input_unit_ids": [
+          "seg:0:0-15",
+          "seg:0:16-30",
+          "seg:0:31-52",
+          "seg:0:53-61",
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463",
+          "seg:0:464-495",
+          "seg:0:496-519",
+          "seg:0:520-536"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 175,
+            "output_tokens": 33
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.6054856999999174,
+      "generated_summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 7,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "filtered_vit5",
+      "input_tokens": 114,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.828969499999971,
+        "summary_token_count": 41,
+        "input_unit_ids": [
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 114,
+            "output_tokens": 41
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.8294466999999486,
+      "generated_summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "VG",
+          "VG Media",
+          "Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "filtered_textrank192_vit5",
+      "input_tokens": 114,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.835727199999951,
+        "summary_token_count": 41,
+        "input_unit_ids": [
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 114,
+            "output_tokens": 41
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.8362048999999843,
+      "generated_summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "VG",
+          "VG Media",
+          "Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "guided_before",
+      "input_tokens": 175,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:0-15",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Alo, chào Thảo.",
+          "char_start": 0,
+          "char_end": 15,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:16-30",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Anh Phong đây.",
+          "char_start": 16,
+          "char_end": 30,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:31-52",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em chào anh Phong.",
+          "char_start": 31,
+          "char_end": 52,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:53-61",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tốt lắm.",
+          "char_start": 53,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:464-495",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Tuyệt vời, cảm ơn em nhiều nhé.",
+          "char_start": 464,
+          "char_end": 495,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:496-519",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em cảm ơn anh Phong.",
+          "char_start": 496,
+          "char_end": 519,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:520-536",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Em chào anh nha.",
+          "char_start": 520,
+          "char_end": 536,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.68855259999998,
+        "summary_token_count": 33,
+        "input_unit_ids": [
+          "seg:0:0-15",
+          "seg:0:16-30",
+          "seg:0:31-52",
+          "seg:0:53-61",
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463",
+          "seg:0:464-495",
+          "seg:0:496-519",
+          "seg:0:520-536"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 175,
+            "output_tokens": 33
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.6893832999999177,
+      "generated_summary": "Tuần tới , em phụ trách hoàn thiện kịch bản quảng cáo và nộp trước ngày 22 tháng 11 nhé . Người nói : Dạ em chào anh Phong .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 7,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "marketing_user_pasted_asr",
+      "method": "guided_after",
+      "input_tokens": 114,
+      "selected_units": [
+        {
+          "unit_id": "seg:0:62-152",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.",
+          "char_start": 62,
+          "char_end": 152,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:153-243",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.",
+          "char_start": 153,
+          "char_end": 243,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:244-363",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+          "char_start": 244,
+          "char_end": 363,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:0:364-463",
+          "segment_id": 0,
+          "sequence_order": 0,
+          "speaker": "Người nói",
+          "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+          "char_start": 364,
+          "char_end": 463,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.84686099999999,
+        "summary_token_count": 41,
+        "input_unit_ids": [
+          "seg:0:62-152",
+          "seg:0:153-243",
+          "seg:0:244-363",
+          "seg:0:364-463"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 114,
+            "output_tokens": 41
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.8473300000000563,
+      "generated_summary": "Người làm marketing cho trang web của Tập đoàn truyền thông Việt Nam (VG Media ) nói rằng anh sẽ viết kịch bản chi tiết gửi đến khách hàng trước ngày 22 tháng 11 tới .",
+      "display_summary": "• Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé.\n• Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à.\n• Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11.\n• Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "VG",
+          "VG Media",
+          "Việt Nam"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 89
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "vit5_direct",
+      "input_tokens": 346,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s001:0-42",
+          "segment_id": "pilot_001_s001",
+          "sequence_order": 0,
+          "speaker": "Minh",
+          "text": "Chào mọi người, mình bắt đầu buổi họp nhé.",
+          "char_start": 0,
+          "char_end": 42,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s002:0-56",
+          "segment_id": "pilot_001_s002",
+          "sequence_order": 1,
+          "speaker": "Nam",
+          "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s003:0-77",
+          "segment_id": "pilot_001_s003",
+          "sequence_order": 2,
+          "speaker": "Lan",
+          "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+          "char_start": 0,
+          "char_end": 77,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s005:0-55",
+          "segment_id": "pilot_001_s005",
+          "sequence_order": 4,
+          "speaker": "Nam",
+          "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s006:0-64",
+          "segment_id": "pilot_001_s006",
+          "sequence_order": 5,
+          "speaker": "Lan",
+          "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s008:0-71",
+          "segment_id": "pilot_001_s008",
+          "sequence_order": 7,
+          "speaker": "Nam",
+          "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 71,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s010:0-51",
+          "segment_id": "pilot_001_s010",
+          "sequence_order": 9,
+          "speaker": "Minh",
+          "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+          "char_start": 0,
+          "char_end": 51,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s012:0-74",
+          "segment_id": "pilot_001_s012",
+          "sequence_order": 11,
+          "speaker": "Lan",
+          "text": "Nếu chỉ dùng ví dụ có từ khóa rõ ràng thì khó đánh giá trường hợp thực tế.",
+          "char_start": 0,
+          "char_end": 74,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s013:0-66",
+          "segment_id": "pilot_001_s013",
+          "sequence_order": 12,
+          "speaker": "Minh",
+          "text": "Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.",
+          "char_start": 0,
+          "char_end": 66,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s014:0-47",
+          "segment_id": "pilot_001_s014",
+          "sequence_order": 13,
+          "speaker": "Nam",
+          "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+          "char_start": 0,
+          "char_end": 47,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s015:0-48",
+          "segment_id": "pilot_001_s015",
+          "sequence_order": 14,
+          "speaker": "Lan",
+          "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+          "char_start": 0,
+          "char_end": 48,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s018:0-54",
+          "segment_id": "pilot_001_s018",
+          "sequence_order": 17,
+          "speaker": "Lan",
+          "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s019:0-55",
+          "segment_id": "pilot_001_s019",
+          "sequence_order": 18,
+          "speaker": "Minh",
+          "text": "Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s020:0-36",
+          "segment_id": "pilot_001_s020",
+          "sequence_order": 19,
+          "speaker": "Nam",
+          "text": "Cảm ơn mọi người, kết thúc buổi họp.",
+          "char_start": 0,
+          "char_end": 36,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Chiều 12/10 , nhóm phát triển phần mềm nâng cấp NLP đã kết thúc buổi họp . Các thảo luận về việc thực nghiệm chức năng tóm tắt tiếng Việt cần giữ đúng tên người và hạn nộp .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.897248300000001,
+        "summary_token_count": 45,
+        "input_unit_ids": [
+          "seg:pilot_001_s001:0-42",
+          "seg:pilot_001_s002:0-56",
+          "seg:pilot_001_s003:0-77",
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s005:0-55",
+          "seg:pilot_001_s006:0-64",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s008:0-71",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s010:0-51",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s012:0-74",
+          "seg:pilot_001_s013:0-66",
+          "seg:pilot_001_s014:0-47",
+          "seg:pilot_001_s015:0-48",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72",
+          "seg:pilot_001_s018:0-54",
+          "seg:pilot_001_s019:0-55",
+          "seg:pilot_001_s020:0-36"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 346,
+            "output_tokens": 45
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.8978885999999875,
+      "generated_summary": "Chiều 12/10 , nhóm phát triển phần mềm nâng cấp NLP đã kết thúc buổi họp . Các thảo luận về việc thực nghiệm chức năng tóm tắt tiếng Việt cần giữ đúng tên người và hạn nộp .",
+      "display_summary": "• Chào mọi người, mình bắt đầu buổi họp nhé.\n• Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.\n• Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.\n• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Nếu chỉ dùng ví dụ có từ khóa rõ ràng thì khó đánh giá trường hợp thực tế.\n• Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.\n• Phần tóm tắt cần giữ đúng tên người và hạn nộp.\n• Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.\n• Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.\n• Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.\n• Cảm ơn mọi người, kết thúc buổi họp.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [
+          "12/10"
+        ],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 260
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "textrank192_vit5",
+      "input_tokens": 187,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s002:0-56",
+          "segment_id": "pilot_001_s002",
+          "sequence_order": 1,
+          "speaker": "Nam",
+          "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s003:0-77",
+          "segment_id": "pilot_001_s003",
+          "sequence_order": 2,
+          "speaker": "Lan",
+          "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+          "char_start": 0,
+          "char_end": 77,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s005:0-55",
+          "segment_id": "pilot_001_s005",
+          "sequence_order": 4,
+          "speaker": "Nam",
+          "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s014:0-47",
+          "segment_id": "pilot_001_s014",
+          "sequence_order": 13,
+          "speaker": "Nam",
+          "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+          "char_start": 0,
+          "char_end": 47,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s015:0-48",
+          "segment_id": "pilot_001_s015",
+          "sequence_order": 14,
+          "speaker": "Lan",
+          "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+          "char_start": 0,
+          "char_end": 48,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Lan : Đã tải được âm thanh và hiển thị hội thoại , vậy nhóm có nên làm lại phần tóm tắt không ?",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.330170300000077,
+        "summary_token_count": 25,
+        "input_unit_ids": [
+          "seg:pilot_001_s002:0-56",
+          "seg:pilot_001_s003:0-77",
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s005:0-55",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s014:0-47",
+          "seg:pilot_001_s015:0-48",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 187,
+            "output_tokens": 25
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.330579299999954,
+      "generated_summary": "Lan : Đã tải được âm thanh và hiển thị hội thoại , vậy nhóm có nên làm lại phần tóm tắt không ?",
+      "display_summary": "• Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.\n• Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.\n• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Phần tóm tắt cần giữ đúng tên người và hạn nộp.\n• Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 144
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "filtered_vit5",
+      "input_tokens": 346,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s001:0-42",
+          "segment_id": "pilot_001_s001",
+          "sequence_order": 0,
+          "speaker": "Minh",
+          "text": "Chào mọi người, mình bắt đầu buổi họp nhé.",
+          "char_start": 0,
+          "char_end": 42,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s002:0-56",
+          "segment_id": "pilot_001_s002",
+          "sequence_order": 1,
+          "speaker": "Nam",
+          "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s003:0-77",
+          "segment_id": "pilot_001_s003",
+          "sequence_order": 2,
+          "speaker": "Lan",
+          "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+          "char_start": 0,
+          "char_end": 77,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s005:0-55",
+          "segment_id": "pilot_001_s005",
+          "sequence_order": 4,
+          "speaker": "Nam",
+          "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s006:0-64",
+          "segment_id": "pilot_001_s006",
+          "sequence_order": 5,
+          "speaker": "Lan",
+          "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s008:0-71",
+          "segment_id": "pilot_001_s008",
+          "sequence_order": 7,
+          "speaker": "Nam",
+          "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 71,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s010:0-51",
+          "segment_id": "pilot_001_s010",
+          "sequence_order": 9,
+          "speaker": "Minh",
+          "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+          "char_start": 0,
+          "char_end": 51,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s012:0-74",
+          "segment_id": "pilot_001_s012",
+          "sequence_order": 11,
+          "speaker": "Lan",
+          "text": "Nếu chỉ dùng ví dụ có từ khóa rõ ràng thì khó đánh giá trường hợp thực tế.",
+          "char_start": 0,
+          "char_end": 74,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s013:0-66",
+          "segment_id": "pilot_001_s013",
+          "sequence_order": 12,
+          "speaker": "Minh",
+          "text": "Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.",
+          "char_start": 0,
+          "char_end": 66,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s014:0-47",
+          "segment_id": "pilot_001_s014",
+          "sequence_order": 13,
+          "speaker": "Nam",
+          "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+          "char_start": 0,
+          "char_end": 47,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s015:0-48",
+          "segment_id": "pilot_001_s015",
+          "sequence_order": 14,
+          "speaker": "Lan",
+          "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+          "char_start": 0,
+          "char_end": 48,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s018:0-54",
+          "segment_id": "pilot_001_s018",
+          "sequence_order": 17,
+          "speaker": "Lan",
+          "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s019:0-55",
+          "segment_id": "pilot_001_s019",
+          "sequence_order": 18,
+          "speaker": "Minh",
+          "text": "Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s020:0-36",
+          "segment_id": "pilot_001_s020",
+          "sequence_order": 19,
+          "speaker": "Nam",
+          "text": "Cảm ơn mọi người, kết thúc buổi họp.",
+          "char_start": 0,
+          "char_end": 36,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Chiều 12/10 , nhóm phát triển phần mềm nâng cấp NLP đã kết thúc buổi họp . Các thảo luận về việc thực nghiệm chức năng tóm tắt tiếng Việt cần giữ đúng tên người và hạn nộp .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.9190949000000046,
+        "summary_token_count": 45,
+        "input_unit_ids": [
+          "seg:pilot_001_s001:0-42",
+          "seg:pilot_001_s002:0-56",
+          "seg:pilot_001_s003:0-77",
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s005:0-55",
+          "seg:pilot_001_s006:0-64",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s008:0-71",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s010:0-51",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s012:0-74",
+          "seg:pilot_001_s013:0-66",
+          "seg:pilot_001_s014:0-47",
+          "seg:pilot_001_s015:0-48",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72",
+          "seg:pilot_001_s018:0-54",
+          "seg:pilot_001_s019:0-55",
+          "seg:pilot_001_s020:0-36"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 346,
+            "output_tokens": 45
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.9200005000000147,
+      "generated_summary": "Chiều 12/10 , nhóm phát triển phần mềm nâng cấp NLP đã kết thúc buổi họp . Các thảo luận về việc thực nghiệm chức năng tóm tắt tiếng Việt cần giữ đúng tên người và hạn nộp .",
+      "display_summary": "• Chào mọi người, mình bắt đầu buổi họp nhé.\n• Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.\n• Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.\n• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Nếu chỉ dùng ví dụ có từ khóa rõ ràng thì khó đánh giá trường hợp thực tế.\n• Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.\n• Phần tóm tắt cần giữ đúng tên người và hạn nộp.\n• Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.\n• Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.\n• Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.\n• Cảm ơn mọi người, kết thúc buổi họp.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [
+          "12/10"
+        ],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 260
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "filtered_textrank192_vit5",
+      "input_tokens": 187,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s002:0-56",
+          "segment_id": "pilot_001_s002",
+          "sequence_order": 1,
+          "speaker": "Nam",
+          "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s003:0-77",
+          "segment_id": "pilot_001_s003",
+          "sequence_order": 2,
+          "speaker": "Lan",
+          "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+          "char_start": 0,
+          "char_end": 77,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s005:0-55",
+          "segment_id": "pilot_001_s005",
+          "sequence_order": 4,
+          "speaker": "Nam",
+          "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s014:0-47",
+          "segment_id": "pilot_001_s014",
+          "sequence_order": 13,
+          "speaker": "Nam",
+          "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+          "char_start": 0,
+          "char_end": 47,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s015:0-48",
+          "segment_id": "pilot_001_s015",
+          "sequence_order": 14,
+          "speaker": "Lan",
+          "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+          "char_start": 0,
+          "char_end": 48,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Lan : Đã tải được âm thanh và hiển thị hội thoại , vậy nhóm có nên làm lại phần tóm tắt không ?",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.2959500000000617,
+        "summary_token_count": 25,
+        "input_unit_ids": [
+          "seg:pilot_001_s002:0-56",
+          "seg:pilot_001_s003:0-77",
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s005:0-55",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s014:0-47",
+          "seg:pilot_001_s015:0-48",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 187,
+            "output_tokens": 25
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.296598300000028,
+      "generated_summary": "Lan : Đã tải được âm thanh và hiển thị hội thoại , vậy nhóm có nên làm lại phần tóm tắt không ?",
+      "display_summary": "• Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.\n• Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.\n• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Phần tóm tắt cần giữ đúng tên người và hạn nộp.\n• Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 144
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "guided_before",
+      "input_tokens": 186,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s006:0-64",
+          "segment_id": "pilot_001_s006",
+          "sequence_order": 5,
+          "speaker": "Lan",
+          "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s008:0-71",
+          "segment_id": "pilot_001_s008",
+          "sequence_order": 7,
+          "speaker": "Nam",
+          "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 71,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s010:0-51",
+          "segment_id": "pilot_001_s010",
+          "sequence_order": 9,
+          "speaker": "Minh",
+          "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+          "char_start": 0,
+          "char_end": 51,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s018:0-54",
+          "segment_id": "pilot_001_s018",
+          "sequence_order": 17,
+          "speaker": "Lan",
+          "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Lan : Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 1.8723540999999386,
+        "summary_token_count": 22,
+        "input_unit_ids": [
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s006:0-64",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s008:0-71",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s010:0-51",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72",
+          "seg:pilot_001_s018:0-54"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 186,
+            "output_tokens": 22
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 1.872867700000029,
+      "generated_summary": "Lan : Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026 .",
+      "display_summary": "• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.\n• Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 133
+    },
+    {
+      "sample_id": "pilot_001",
+      "method": "guided_after",
+      "input_tokens": 186,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_001_s004:0-64",
+          "segment_id": "pilot_001_s004",
+          "sequence_order": 3,
+          "speaker": "Minh",
+          "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s006:0-64",
+          "segment_id": "pilot_001_s006",
+          "sequence_order": 5,
+          "speaker": "Lan",
+          "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+          "char_start": 0,
+          "char_end": 64,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s007:0-61",
+          "segment_id": "pilot_001_s007",
+          "sequence_order": 6,
+          "speaker": "Minh",
+          "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s008:0-71",
+          "segment_id": "pilot_001_s008",
+          "sequence_order": 7,
+          "speaker": "Nam",
+          "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 71,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s009:0-54",
+          "segment_id": "pilot_001_s009",
+          "sequence_order": 8,
+          "speaker": "Lan",
+          "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s010:0-51",
+          "segment_id": "pilot_001_s010",
+          "sequence_order": 9,
+          "speaker": "Minh",
+          "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+          "char_start": 0,
+          "char_end": 51,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s011:0-55",
+          "segment_id": "pilot_001_s011",
+          "sequence_order": 10,
+          "speaker": "Nam",
+          "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s016:0-54",
+          "segment_id": "pilot_001_s016",
+          "sequence_order": 15,
+          "speaker": "Minh",
+          "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s017:0-72",
+          "segment_id": "pilot_001_s017",
+          "sequence_order": 16,
+          "speaker": "Nam",
+          "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+          "char_start": 0,
+          "char_end": 72,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_001_s018:0-54",
+          "segment_id": "pilot_001_s018",
+          "sequence_order": 17,
+          "speaker": "Lan",
+          "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+          "char_start": 0,
+          "char_end": 54,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Lan : Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026 .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 1.8967337999999927,
+        "summary_token_count": 22,
+        "input_unit_ids": [
+          "seg:pilot_001_s004:0-64",
+          "seg:pilot_001_s006:0-64",
+          "seg:pilot_001_s007:0-61",
+          "seg:pilot_001_s008:0-71",
+          "seg:pilot_001_s009:0-54",
+          "seg:pilot_001_s010:0-51",
+          "seg:pilot_001_s011:0-55",
+          "seg:pilot_001_s016:0-54",
+          "seg:pilot_001_s017:0-72",
+          "seg:pilot_001_s018:0-54"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 186,
+            "output_tokens": 22
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 1.8972969999999805,
+      "generated_summary": "Lan : Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026 .",
+      "display_summary": "• Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?\n• Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.\n• Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.\n• Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.\n• Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.\n• Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.\n• Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.\n• Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.\n• Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.\n• Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [],
+        "surface_flags_detected": false,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 133
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "vit5_direct",
+      "input_tokens": 353,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s001:0-42",
+          "segment_id": "pilot_002_s001",
+          "sequence_order": 0,
+          "speaker": "Hà",
+          "text": "Mọi người nghe rõ không, mình bắt đầu nhé.",
+          "char_start": 0,
+          "char_end": 42,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s002:0-56",
+          "segment_id": "pilot_002_s002",
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s003:0-75",
+          "segment_id": "pilot_002_s003",
+          "sequence_order": 2,
+          "speaker": "Phương",
+          "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+          "char_start": 0,
+          "char_end": 75,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s007:0-60",
+          "segment_id": "pilot_002_s007",
+          "sequence_order": 6,
+          "speaker": "Hà",
+          "text": "Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.",
+          "char_start": 0,
+          "char_end": 60,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s008:0-57",
+          "segment_id": "pilot_002_s008",
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s009:0-56",
+          "segment_id": "pilot_002_s009",
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s011:0-59",
+          "segment_id": "pilot_002_s011",
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s015:0-50",
+          "segment_id": "pilot_002_s015",
+          "sequence_order": 14,
+          "speaker": "Phương",
+          "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s016:0-53",
+          "segment_id": "pilot_002_s016",
+          "sequence_order": 15,
+          "speaker": "Hà",
+          "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+          "char_start": 0,
+          "char_end": 53,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s017:0-53",
+          "segment_id": "pilot_002_s017",
+          "sequence_order": 16,
+          "speaker": "Tuấn",
+          "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 53,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s018:0-55",
+          "segment_id": "pilot_002_s018",
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s019:0-59",
+          "segment_id": "pilot_002_s019",
+          "sequence_order": 18,
+          "speaker": "Hà",
+          "text": "Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s020:0-41",
+          "segment_id": "pilot_002_s020",
+          "sequence_order": 19,
+          "speaker": "Tuấn",
+          "text": "Cảm ơn, mọi người tiếp tục công việc nhé.",
+          "char_start": 0,
+          "char_end": 41,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.185408100000018,
+        "summary_token_count": 37,
+        "input_unit_ids": [
+          "seg:pilot_002_s001:0-42",
+          "seg:pilot_002_s002:0-56",
+          "seg:pilot_002_s003:0-75",
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s007:0-60",
+          "seg:pilot_002_s008:0-57",
+          "seg:pilot_002_s009:0-56",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s011:0-59",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68",
+          "seg:pilot_002_s015:0-50",
+          "seg:pilot_002_s016:0-53",
+          "seg:pilot_002_s017:0-53",
+          "seg:pilot_002_s018:0-55",
+          "seg:pilot_002_s019:0-59",
+          "seg:pilot_002_s020:0-41"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 353,
+            "output_tokens": 37
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.186303500000008,
+      "generated_summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+      "display_summary": "• Mọi người nghe rõ không, mình bắt đầu nhé.\n• Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.\n• Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.\n• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.\n• Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.\n• Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.\n• Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.\n• Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.\n• Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.\n• Cảm ơn, mọi người tiếp tục công việc nhé.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Sư",
+          "ĐH"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 247
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "textrank192_vit5",
+      "input_tokens": 183,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s002:0-56",
+          "segment_id": "pilot_002_s002",
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s003:0-75",
+          "segment_id": "pilot_002_s003",
+          "sequence_order": 2,
+          "speaker": "Phương",
+          "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+          "char_start": 0,
+          "char_end": 75,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s018:0-55",
+          "segment_id": "pilot_002_s018",
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Nguyễn Ngọc Tuấn , lớp 11A1 Trường THPT Lưu Văn Đồng ( Thanh Xuân , Hà Nội ) đã đăng ký thành công dịch vụ máy chủ phần mềm quản lý thẻ ngân hàng trên máy cá nhân .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.1352298999998993,
+        "summary_token_count": 43,
+        "input_unit_ids": [
+          "seg:pilot_002_s002:0-56",
+          "seg:pilot_002_s003:0-75",
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68",
+          "seg:pilot_002_s018:0-55"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 183,
+            "output_tokens": 43
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.1358143999999584,
+      "generated_summary": "Nguyễn Ngọc Tuấn , lớp 11A1 Trường THPT Lưu Văn Đồng ( Thanh Xuân , Hà Nội ) đã đăng ký thành công dịch vụ máy chủ phần mềm quản lý thẻ ngân hàng trên máy cá nhân .",
+      "display_summary": "• Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.\n• Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.\n• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [
+          "1",
+          "11"
+        ],
+        "unseen_capitalized_spans": [
+          "Hà Nội",
+          "Nguyễn Ngọc Tuấn",
+          "THPT",
+          "Thanh Xuân",
+          "Trường THPT Lưu Văn Đồng"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 130
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "filtered_vit5",
+      "input_tokens": 353,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s001:0-42",
+          "segment_id": "pilot_002_s001",
+          "sequence_order": 0,
+          "speaker": "Hà",
+          "text": "Mọi người nghe rõ không, mình bắt đầu nhé.",
+          "char_start": 0,
+          "char_end": 42,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s002:0-56",
+          "segment_id": "pilot_002_s002",
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s003:0-75",
+          "segment_id": "pilot_002_s003",
+          "sequence_order": 2,
+          "speaker": "Phương",
+          "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+          "char_start": 0,
+          "char_end": 75,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s007:0-60",
+          "segment_id": "pilot_002_s007",
+          "sequence_order": 6,
+          "speaker": "Hà",
+          "text": "Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.",
+          "char_start": 0,
+          "char_end": 60,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s008:0-57",
+          "segment_id": "pilot_002_s008",
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s009:0-56",
+          "segment_id": "pilot_002_s009",
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s011:0-59",
+          "segment_id": "pilot_002_s011",
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s015:0-50",
+          "segment_id": "pilot_002_s015",
+          "sequence_order": 14,
+          "speaker": "Phương",
+          "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s016:0-53",
+          "segment_id": "pilot_002_s016",
+          "sequence_order": 15,
+          "speaker": "Hà",
+          "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+          "char_start": 0,
+          "char_end": 53,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s017:0-53",
+          "segment_id": "pilot_002_s017",
+          "sequence_order": 16,
+          "speaker": "Tuấn",
+          "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+          "char_start": 0,
+          "char_end": 53,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s018:0-55",
+          "segment_id": "pilot_002_s018",
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s019:0-59",
+          "segment_id": "pilot_002_s019",
+          "sequence_order": 18,
+          "speaker": "Hà",
+          "text": "Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s020:0-41",
+          "segment_id": "pilot_002_s020",
+          "sequence_order": 19,
+          "speaker": "Tuấn",
+          "text": "Cảm ơn, mọi người tiếp tục công việc nhé.",
+          "char_start": 0,
+          "char_end": 41,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.2469242000000804,
+        "summary_token_count": 37,
+        "input_unit_ids": [
+          "seg:pilot_002_s001:0-42",
+          "seg:pilot_002_s002:0-56",
+          "seg:pilot_002_s003:0-75",
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s007:0-60",
+          "seg:pilot_002_s008:0-57",
+          "seg:pilot_002_s009:0-56",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s011:0-59",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68",
+          "seg:pilot_002_s015:0-50",
+          "seg:pilot_002_s016:0-53",
+          "seg:pilot_002_s017:0-53",
+          "seg:pilot_002_s018:0-55",
+          "seg:pilot_002_s019:0-59",
+          "seg:pilot_002_s020:0-41"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 353,
+            "output_tokens": 37
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.2475341000000526,
+      "generated_summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+      "display_summary": "• Mọi người nghe rõ không, mình bắt đầu nhé.\n• Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.\n• Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.\n• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.\n• Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.\n• Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.\n• Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.\n• Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.\n• Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.\n• Cảm ơn, mọi người tiếp tục công việc nhé.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Sư",
+          "ĐH"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 247
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "filtered_textrank192_vit5",
+      "input_tokens": 183,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s002:0-56",
+          "segment_id": "pilot_002_s002",
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s003:0-75",
+          "segment_id": "pilot_002_s003",
+          "sequence_order": 2,
+          "speaker": "Phương",
+          "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+          "char_start": 0,
+          "char_end": 75,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s018:0-55",
+          "segment_id": "pilot_002_s018",
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "char_start": 0,
+          "char_end": 55,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Nguyễn Ngọc Tuấn , lớp 11A1 Trường THPT Lưu Văn Đồng ( Thanh Xuân , Hà Nội ) đã đăng ký thành công dịch vụ máy chủ phần mềm quản lý thẻ ngân hàng trên máy cá nhân .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 3.1823770000000877,
+        "summary_token_count": 43,
+        "input_unit_ids": [
+          "seg:pilot_002_s002:0-56",
+          "seg:pilot_002_s003:0-75",
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68",
+          "seg:pilot_002_s018:0-55"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 183,
+            "output_tokens": 43
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 3.183240400000045,
+      "generated_summary": "Nguyễn Ngọc Tuấn , lớp 11A1 Trường THPT Lưu Văn Đồng ( Thanh Xuân , Hà Nội ) đã đăng ký thành công dịch vụ máy chủ phần mềm quản lý thẻ ngân hàng trên máy cá nhân .",
+      "display_summary": "• Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.\n• Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.\n• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?\n• Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [
+          "1",
+          "11"
+        ],
+        "unseen_capitalized_spans": [
+          "Hà Nội",
+          "Nguyễn Ngọc Tuấn",
+          "THPT",
+          "Thanh Xuân",
+          "Trường THPT Lưu Văn Đồng"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 0,
+      "display_syllables": 130
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "guided_before",
+      "input_tokens": 188,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s008:0-57",
+          "segment_id": "pilot_002_s008",
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s009:0-56",
+          "segment_id": "pilot_002_s009",
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s011:0-59",
+          "segment_id": "pilot_002_s011",
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.252841500000045,
+        "summary_token_count": 25,
+        "input_unit_ids": [
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s008:0-57",
+          "seg:pilot_002_s009:0-56",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s011:0-59",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 188,
+            "output_tokens": 25
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.25341949999995,
+      "generated_summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+      "display_summary": "• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Ngân",
+          "ĐH"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 127
+    },
+    {
+      "sample_id": "pilot_002",
+      "method": "guided_after",
+      "input_tokens": 188,
+      "selected_units": [
+        {
+          "unit_id": "seg:pilot_002_s004:0-57",
+          "segment_id": "pilot_002_s004",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s005:0-50",
+          "segment_id": "pilot_002_s005",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "char_start": 0,
+          "char_end": 50,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s006:0-76",
+          "segment_id": "pilot_002_s006",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "char_start": 0,
+          "char_end": 76,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s008:0-57",
+          "segment_id": "pilot_002_s008",
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s009:0-56",
+          "segment_id": "pilot_002_s009",
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "char_start": 0,
+          "char_end": 56,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s010:0-61",
+          "segment_id": "pilot_002_s010",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "char_start": 0,
+          "char_end": 61,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s011:0-59",
+          "segment_id": "pilot_002_s011",
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "char_start": 0,
+          "char_end": 59,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s012:0-46",
+          "segment_id": "pilot_002_s012",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "char_start": 0,
+          "char_end": 46,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s013:0-57",
+          "segment_id": "pilot_002_s013",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "char_start": 0,
+          "char_end": 57,
+          "start": null,
+          "end": null
+        },
+        {
+          "unit_id": "seg:pilot_002_s014:0-68",
+          "segment_id": "pilot_002_s014",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "char_start": 0,
+          "char_end": 68,
+          "start": null,
+          "end": null
+        }
+      ],
+      "generation": {
+        "method": "vit5",
+        "summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+        "config": {
+          "model_name": "VietAI/vit5-base-vietnews-summarization",
+          "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "device": "cpu",
+          "max_input_tokens": 512,
+          "max_new_tokens": 128,
+          "num_beams": 4,
+          "max_reduce_rounds": 6,
+          "local_files_only": true,
+          "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache"
+        },
+        "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+        "model_load_seconds": 0.4781332999999677,
+        "generation_seconds": 2.252344600000015,
+        "summary_token_count": 25,
+        "input_unit_ids": [
+          "seg:pilot_002_s004:0-57",
+          "seg:pilot_002_s005:0-50",
+          "seg:pilot_002_s006:0-76",
+          "seg:pilot_002_s008:0-57",
+          "seg:pilot_002_s009:0-56",
+          "seg:pilot_002_s010:0-61",
+          "seg:pilot_002_s011:0-59",
+          "seg:pilot_002_s012:0-46",
+          "seg:pilot_002_s013:0-57",
+          "seg:pilot_002_s014:0-68"
+        ],
+        "trace": [
+          {
+            "level": 0,
+            "chunks": 1,
+            "input_tokens": 188,
+            "output_tokens": 25
+          }
+        ],
+        "limitations": [
+          "Input unit IDs indicate model input, not verified sentence-level evidence.",
+          "News-trained model; factuality and meeting-domain performance need human evaluation."
+        ]
+      },
+      "elapsed_seconds": 2.2529828000000407,
+      "generated_summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+      "display_summary": "• PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.\n• Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.\n• Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.\n• Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.\n• Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.\n• Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.\n• Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.\n• Không cần đưa dữ liệu địa lý vào bản đầu tiên.\n• Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.\n• Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+      "display_kind": "source_extract_pending_human_review",
+      "requires_human_review": true,
+      "generation_promoted_automatically": false,
+      "grounding_check": {
+        "unseen_numeric_expressions": [],
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Ngân",
+          "ĐH"
+        ],
+        "surface_flags_detected": true,
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ]
+      },
+      "notice": "Source extraction is traceable but may still include outdated or conflicting decisions.",
+      "selected_social_units": 0,
+      "selected_progress_units": 1,
+      "display_syllables": 127
+    }
+  ],
+  "versions": {
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "sentencepiece": "0.2.0",
+    "numpy": "1.26.4"
+  },
+  "threads": 4,
+  "decode": {
+    "do_sample": false,
+    "no_repeat_ngram_size": 3
+  },
+  "assessment": "diagnostic_only_no_human_approved_references"
+}

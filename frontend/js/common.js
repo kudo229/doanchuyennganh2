@@ -1,5 +1,5 @@
 // ==================== CẤU HÌNH DÙNG CHUNG TOÀN HỆ THỐNG ====================
-const API_BASE = 'http://127.0.0.1:8000';
+const API_BASE = /^https?:$/.test(window.location.protocol) ? window.location.origin : 'http://127.0.0.1:8000';
 
 // ==================== QUẢN LÝ PHIÊN ĐĂNG NHẬP (SESSION) ====================
 function getCurrentUser() {
@@ -136,3 +136,7 @@ function formatApiError(resData, fallback = 'Đã có lỗi xảy ra.') {
     return resData.message || fallback;
 }
 
+
+// Single agreed summary model for all main workspace actions.
+window.MEETING_SUMMARY_CONFIG=Object.freeze({method:'method_c_guided',classifier_type:'trained',
+    device:'cpu',use_vit5:false,allow_fallback:false,allow_draft_classifier:true});

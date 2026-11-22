@@ -1,0 +1,19 @@
+{
+  "scope": "mocked_api_browser_contract",
+  "passed": true,
+  "errors": [],
+  "requests": [
+    {
+      "speaker_mode": "single",
+      "reuse_transcript": true,
+      "reuse_actions": true,
+      "summary": {
+        "method": "method_c_guided",
+        "classifier_type": "trained",
+        "use_vit5": false,
+        "allow_fallback": false,
+        "allow_draft_classifier": true
+      }
+    }
+  ]
+}

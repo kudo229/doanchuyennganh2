@@ -1,3 +1,9 @@
+# Windows pipes/consoles may otherwise use a legacy code page for logs.
+import sys
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -28,6 +34,8 @@ app.mount("/api/storage", StaticFiles(directory=str(STORAGE_DIR)), name="storage
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(meeting_router)
+from backend.controllers.processing_controller import router as processing_router
+app.include_router(processing_router)
 
 # 5. API Healthcheck Endpoint
 @app.get("/api/health", summary="Health Check API")

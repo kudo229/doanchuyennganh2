@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": [
+    "real_missing_cache_http_503",
+    "previous_success_preserved",
+    "failed_run_persisted_mysql",
+    "explicit_fallback_http_200_actual_textrank",
+    "fallback_metadata_reloaded"
+  ],
+  "fault_injection": "Real service with empty local HF cache; no stubbed inference/results",
+  "fallback_run_id": 14
+}

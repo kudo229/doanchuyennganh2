@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "scope": "Chrome browser, mocked API; no project DB writes",
+  "checks": [
+    "empty disabled actions",
+    "file selection",
+    "fixed classifier",
+    "single-speaker config",
+    "processing locks",
+    "cancel and retry",
+    "completed summary",
+    "result tabs",
+    "save action marks summary stale",
+    "Word download",
+    "rerun confirmation",
+    "report navigation",
+    "search",
+    "mobile no overflow",
+    "no JavaScript errors"
+  ],
+  "requests": [
+    {
+      "speaker_mode": "single",
+      "reuse_transcript": true,
+      "reuse_actions": true,
+      "summary": {
+        "method": "method_c_guided",
+        "classifier_type": "trained",
+        "device": "cpu",
+        "use_vit5": false,
+        "allow_fallback": false,
+        "allow_draft_classifier": true
+      }
+    },
+    {
+      "speaker_mode": "single",
+      "reuse_transcript": true,
+      "reuse_actions": true,
+      "summary": {
+        "method": "method_c_guided",
+        "classifier_type": "trained",
+        "device": "cpu",
+        "use_vit5": false,
+        "allow_fallback": false,
+        "allow_draft_classifier": true
+      }
+    },
+    {
+      "speaker_mode": "single",
+      "reuse_transcript": true,
+      "reuse_actions": true,
+      "summary": {
+        "method": "method_c_guided",
+        "classifier_type": "trained",
+        "device": "cpu",
+        "use_vit5": false,
+        "allow_fallback": false,
+        "allow_draft_classifier": true
+      }
+    }
+  ]
+}

@@ -6,82 +6,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Phòng Làm Việc Cuộc Họp - Meeting AI</title>
     <link rel="stylesheet" href="style.css">
-</head>
+<style>
+      #summarySection .card-header-flex {flex-wrap:wrap;gap:14px;align-items:flex-start}
+      #summarySection .card-header-flex>div {min-width:0;max-width:100%}
+      #summarySection .card-header-flex>div:first-child>div {flex-wrap:wrap}
+      #summarySection select {max-width:100%;min-width:0}
+      #summarySection #summaryStatusBadge {white-space:normal}
+      #summarySection #summaryMetaInfo {overflow-wrap:anywhere}
+    </style>
+<link rel="stylesheet" href="phase56.css">
+<link rel="stylesheet" href="workspace.css"></head>
 
 <body>
-    <!-- 1. Thanh điều hướng Header -->
-    <nav class="navbar">
+    <div class="workspace-shell"><aside class="workspace-sidebar"><a href="workspace.html" class="workspace-brand"><span class="brand-mark">m<span>✦</span></span><div><strong>meeting<span>ai</span></strong><small>Không gian cuộc họp</small></div></a><button id="newMeetingBtn" class="btn new-meeting" type="button">＋ Cuộc họp mới</button><div class="sidebar-label"><button type="button" id="meetingDrawerToggle" class="text-button" aria-expanded="false">Cuộc họp đã lưu ▾</button><span>CUỘC HỌP CỦA BẠN</span><div id="refreshSlot"><button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary" aria-label="Làm mới danh sách">↻</button>
+            </div></div><label class="meeting-search"><span aria-hidden="true">⌕</span><input id="meetingSearch" type="search" placeholder="Tìm cuộc họp…" aria-label="Tìm cuộc họp"></label><div id="meetingListSlot"><div id="userMeetingsList" class="user-meetings-container">
+                <p class="empty-hint">Chưa có cuộc họp nào được ghi lại.</p>
+            </div>
+        </div><p id="meetingSearchEmpty" class="muted" hidden>Không có cuộc họp phù hợp.</p><div class="sidebar-bottom"><span class="local-dot"></span><div><strong>Xử lý trên máy</strong><small>Bản nháp cần được kiểm tra</small></div></div></aside><main class="workspace-main"><nav class="navbar workspace-topbar">
         <div class="nav-brand">
             <span class="logo-icon">🎙️</span>
             <div>
                 <h2>Meeting AI</h2>
-                <span class="nav-sub">Hệ thống ghi biên bản cuộc họp thông minh</span>
+                <span class="nav-sub">Ghi chép rõ ràng. Theo dõi dễ dàng.</span>
             </div>
         </div>
         <div class="nav-user" id="navUserSection">
             <span id="navRoleBadge" class="badge badge-user">Thành Viên (User)</span>
             <span id="navUserGreeting" class="user-greeting">Xin chào, Thành Viên</span>
-            <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị & Thống Kê</button>
+            <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị &amp; Thống Kê</button>
             <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
         </div>
     </nav>
 
-    <div class="container">
-        <!-- ==================== KHỐI 1: TẢI LÊN FILE ÂM THANH ==================== -->
-        <div class="card">
-            <h2>🎙️ Bước 1: Tải lên file âm thanh cuộc họp</h2>
-            <p class="desc">Hỗ trợ các định dạng: MP3, WAV, M4A, AAC, FLAC. File sẽ được lưu trữ riêng cho tài khoản của bạn.</p>
+    <div class="phase56-dashboard workspace-content"><div class="phase56-tabs" role="tablist" aria-label="Không gian làm việc"><button id="appTab" role="tab" aria-selected="true" class="btn btn-primary">Cuộc họp</button><button id="benchmarkTab" role="tab" aria-selected="false" class="btn btn-secondary">Báo cáo thực nghiệm</button></div><section class="card benchmark-card" id="benchmarkPanel" style="display:none"><h2>Báo cáo thực nghiệm</h2>
+<button id="benchmarkRefresh" class="btn btn-secondary">Xem / làm mới benchmark</button>
+<button id="benchmarkDownload" class="btn btn-secondary">Tải báo cáo JSON</button>
+<div id="benchmarkContent"></div>
+<h3>Đối chiếu cuộc họp đang mở</h3>
+<p>Chỉ nhập bản chuẩn đã nghe/đọc và kiểm tra. Bỏ trống loại chưa có chuẩn; điểm không có chuẩn sẽ không được tính.</p>
+<label>Bản chép lời chuẩn<textarea id="referenceTranscript" rows="3"></textarea></label>
+<label>Bản cần đối chiếu <select id="evaluationSummaryField"><option value="effective">Bản trích nguồn hoặc bản sửa đã lưu</option><option value="generated">Bản ViT5 sinh chưa xác minh</option></select></label>
+<label>Lần tóm tắt <select id="evaluationRun"><option value="">Mới nhất</option></select></label>
+<label>Bản tóm tắt chuẩn<textarea id="referenceSummary" rows="3"></textarea></label>
+<label>Công việc chuẩn mỗi dòng theo mẫu Người phụ trách | Nội dung | Hạn chót<textarea id="referenceActions" rows="3" placeholder="Thảo | Hoàn thiện kịch bản | thứ tư tuần sau"></textarea></label><label><input id="referenceNoActions" type="checkbox"> Tôi xác nhận cuộc họp không có công việc</label>
+<label>Người kiểm tra<input id="referenceReviewer" maxlength="150"></label>
+<label><input id="referenceConfirmed" type="checkbox"> Tôi đã đối chiếu và xác nhận bản chuẩn</label>
+<button id="evaluateMeeting" class="btn btn-primary">Tính WER / ROUGE / F1 công việc</button>
+<button id="evaluationHistory" class="btn btn-secondary">Xem lịch sử đối chiếu</button>
+<div id="evaluationResult" role="status"></div>
+</section>
+<div id="workflowView"><header class="workspace-intro"><div><span class="eyebrow">KHÔNG GIAN CUỘC HỌP</span><h1 id="workspaceTitle">Từ cuộc trò chuyện đến biên bản</h1><p id="workspaceSubtitle">Tập trung vào cuộc họp. Để phần ghi chép cho Meeting AI.</p></div><span class="workspace-draft">Bản nháp có câu nguồn</span></header><nav class="workflow-steps" aria-label="Quy trình cuộc họp"><button type="button" data-flow-step="1" class="current"><span>1</span><div><strong>Chọn âm thanh</strong><small>Thêm file cuộc họp</small></div></button><button type="button" data-flow-step="2"><span>2</span><div><strong>Xử lý cuộc họp</strong><small>Theo dõi từng bước</small></div></button><button type="button" data-flow-step="3"><span>3</span><div><strong>Kiểm tra &amp; xuất</strong><small>Hoàn thiện biên bản</small></div></button></nav><div id="workflowMessages"><div id="statusMessage" class="status-box" style="display: none;" role="status" aria-live="polite"></div>
+            </div><div class="card input-card" id="uploadSection">
+            <h2>Chọn âm thanh cuộc họp</h2>
+            <p class="desc">Tải file lên, nghe thử và để Meeting AI chuẩn bị biên bản cho bạn.</p>
 
             <div class="upload-zone" id="dropZone">
-                <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.aac,.flac">
-                <label for="audioInput" class="upload-btn">📁 Kéo thả hoặc Chọn file âm thanh</label>
-                <p id="selectedFileName">Chưa chọn file nào</p>
-            </div>
+                <div class="upload-glyph" aria-hidden="true">↥</div><input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg">
+                <label for="audioInput" class="upload-btn">Chọn file âm thanh</label>
+                <p id="selectedFileName">MP3, WAV, M4A, AAC, FLAC hoặc OGG</p>
+            <p class="upload-help">hoặc kéo thả file vào đây</p></div>
 
             <!-- Trình phát nghe trước âm thanh -->
             <div class="audio-preview-section" id="audioPreviewSection" style="display: none;">
-                <h3>🎧 Nghe thử trước khi gửi:</h3>
+                <h3>Nghe lại âm thanh</h3>
                 <audio id="audioPlayer" controls></audio>
             </div>
 
-            <button id="uploadBtn" class="action-btn" disabled>🚀 Gửi lên Server (FastAPI)</button>
-
             <!-- Trạng thái & kết quả upload -->
-            <div id="statusMessage" class="status-box" style="display: none;"></div>
             <div id="resultBox" class="result-box" style="display: none;"></div>
 
             <!-- Hộp kích hoạt bóc băng AI & Tách người nói -->
-            <div id="aiActionBox" class="ai-action-box" style="display: none;">
-                <div class="ai-action-header">
-                    <div>
-                        <h3>🤖 Giai đoạn 2: Bóc băng & Tách người nói AI</h3>
-                        <p class="desc" style="margin-bottom: 0;">Mô hình: Faster-Whisper Small (int8) + Pyannote Diarization 3.1.</p>
-                    </div>
-                    <button id="startAiBtn" class="btn btn-primary btn-ai">🎙️ Bắt đầu bóc băng & Nhận diện người nói</button>
-                </div>
+            <div class="input-settings"><label class="field-label" for="pipelineSpeaker">Nội dung âm thanh</label><div id="speakerSlot"><select id="pipelineSpeaker"><option value="auto">Tự động tách người nói</option><option value="single">Một người nói / bài giảng</option></select></div><p class="field-help">Với bài giảng hoặc ghi âm cá nhân, chọn một người nói để bỏ bước tách giọng.</p></div><div class="input-actions"><div><p class="privacy-note">Âm thanh được xử lý bằng mô hình trên máy.</p><button class="text-button" id="changeAudioBtn" type="button">Chọn file khác</button></div><div id="startSlot"><button id="pipelineStart" class="btn btn-primary">Bắt đầu xử lý</button>
+</div></div></div>
 
-                <!-- Hiệu ứng đang chạy AI -->
-                <div id="aiLoadingIndicator" class="ai-loading" style="display: none;">
-                    <div class="spinner"></div>
-                    <div>
-                        <strong>Đang xử lý âm thanh tiếng Việt & tách từng người nói...</strong>
-                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Quá trình phân đoạn có thể mất 10 - 30 giây tùy độ dài file, vui lòng đợi nhé!</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ==================== KHỐI 2: KỊCH BẢN ĐỐI THOẠI (TRANSCRIPT) ==================== -->
-        <div id="transcriptSection" class="card" style="margin-top: 25px; display: none;">
+        <div id="pipelineSection" class="card process-card"><div class="section-heading"><div><span class="eyebrow">TIẾN ĐỘ XỬ LÝ</span><h2 id="processingTitle">Sẵn sàng khi bạn chọn âm thanh</h2></div><span class="state-pill" id="processingBadge">Chưa bắt đầu</span><button type="button" id="toggleProcessDetails" class="text-button" aria-expanded="false">Xem các bước</button></div><ol class="processing-steps" id="processingSteps"><li data-stage="normalize"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Chuẩn hóa</strong><small>Chuẩn bị âm thanh</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="asr"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Chép lời</strong><small>Nhận diện tiếng Việt</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="diarization"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Người nói</strong><small>Phân biệt các giọng</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="extract_actions"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Công việc</strong><small>Nhận việc và thời hạn</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="summarize"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Biên bản</strong><small>Chọn nội dung chính</small><span class="stage-label">Chờ xử lý</span></div></li></ol><progress id="pipelineProgress" max="100" value="0" aria-label="Mốc hoàn thành các bước"></progress><div class="process-footer"><div><p id="pipelineStatus" role="status" aria-live="polite">Chọn một file hoặc mở cuộc họp từ danh sách bên trái.</p><p class="field-help" id="processingHint">Thời gian tùy độ dài âm thanh và cấu hình máy; mốc tiến độ không phải thời gian còn lại.</p><span id="processingElapsed" class="elapsed-label"></span></div><div id="cancelSlot"><button id="pipelineCancel" class="btn btn-secondary" disabled>Dừng sau bước hiện tại</button>
+</div></div></div><section id="reviewSection"><div class="review-heading"><div><span class="eyebrow">KIỂM TRA VÀ HOÀN THIỆN</span><h2>Đối chiếu trước khi chia sẻ</h2><p class="muted">Nghe lại câu nguồn, chỉnh nội dung và tải biên bản khi đã kiểm tra.</p></div><div id="exportSlot" class="export-tools"><button id="exportWord" class="btn btn-secondary">Tải biên bản Word</button>
+<label class="export-source-label"><input id="exportSources" type="checkbox"> Kèm câu nguồn</label></div></div><div id="reviewEmpty" class="card empty-state"><span class="empty-symbol">≡</span><h3>Kết quả cuộc họp sẽ xuất hiện ở đây</h3><p>Chọn âm thanh và bắt đầu xử lý. Bạn cũng có thể mở lại cuộc họp đã lưu.</p></div><div id="mobileAudioSlot"></div><div class="mobile-review-switch" role="tablist" aria-label="Chế độ xem trên điện thoại"><button type="button" id="mobileTranscriptTab" role="tab" aria-selected="false">Bản chép lời</button><button type="button" id="mobileResultsTab" role="tab" aria-selected="true">Kết quả cuộc họp</button></div><div id="reviewGrid" class="review-grid"><div id="transcriptSlot"><div id="transcriptSection" class="card transcript-card" style="margin-top: 25px; display: none;">
             <div class="card-header-flex">
                 <div>
-                    <h3>💬 Kịch bản đối thoại cuộc họp</h3>
-                    <p class="desc" style="margin-bottom: 0;">
-                        👉 <em>Bấm vào câu bất kỳ để nghe lại! Âm thanh phát đến đâu, câu thoại sáng viền vàng theo dõi đến đó.</em>
-                    </p>
+                    <h3>Bản chép lời</h3>
+                    <p class="desc" style="margin-bottom: 0;">Bấm một đoạn để nghe lại. Đoạn đang phát được đánh dấu trong danh sách.</p>
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <button id="quickExtractActionsBtn" class="btn btn-warning btn-sm">⚡ Bóc tách Action Items</button>
                     <div class="transcript-badges" id="transcriptBadges">
                         <!-- Thống kê số lượng người nói và thời lượng -->
                     </div>
@@ -94,21 +100,92 @@
             </div>
         </div>
 
-        <!-- ==================== KHỐI 3: VIỆC CẦN LÀM & DEADLINE (ACTION ITEMS) ==================== -->
-        <div id="actionItemsSection" class="card" style="margin-top: 25px; display: none;">
+        </div><div class="card result-card"><div class="review-tabs" role="tablist" aria-label="Kết quả cuộc họp"><button type="button" role="tab" aria-selected="true" data-review-tab="summary">Biên bản</button><button type="button" role="tab" aria-selected="false" data-review-tab="actions">Công việc</button><button type="button" role="tab" aria-selected="false" data-review-tab="decisions">Quyết định</button></div><div id="resultPanels"><div id="summarySection" class="review-panel" style="margin-top: 25px; display: none;" data-review-panel="summary">
             <div class="card-header-flex">
                 <div>
                     <div style="display: flex; align-items: center; gap: 8px;">
-                        <h3>✅ Danh sách Việc cần làm & Hạn chót (Action Items)</h3>
-                        <span id="actionItemsCountBadge" class="badge" style="background: #e0e7ff; color: #3730a3; padding: 4px 9px;">0 việc</span>
+                        <h3>Biên bản cuộc họp</h3>
+                        <span id="summaryStatusBadge" class="badge" style="background: #e0f2fe; color: #0369a1; padding: 4px 9px;">Bản nháp AI</span>
+                        <span id="summaryStaleBadge" class="badge" style="background: #fef3c7; color: #b45309; padding: 4px 9px; display: none;">⚠️ Cần cập nhật lại</span>
                     </div>
-                    <p class="desc" style="margin-bottom: 0;">
-                        Mô hình Token Classification NER (Electra) và Temporal Parser bóc tách người phụ trách, nội dung việc và hạn chót.
-                    </p>
+                    <p class="desc" style="margin-bottom: 0;">Nội dung được chọn từ câu nguồn, cần kiểm tra trước khi sử dụng.</p>
                 </div>
                 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <button id="extractActionsBtn" class="btn btn-warning">⚡ Bóc tách Việc cần làm & Deadline</button>
-                    <button id="addManualActionBtn" class="btn btn-sm btn-outline-primary">+ Thêm việc thủ công</button>
+                    <button id="generateSummaryBtn" class="btn btn-secondary">Tạo lại biên bản</button>
+                </div>
+            </div>
+            <div style="margin-top:12px"><label for="summaryHistorySelect">Lịch sử các bản hoàn thành</label>
+              <select id="summaryHistorySelect" aria-label="Lịch sử tóm tắt" style="max-width:100%"></select></div>
+            <p id="summaryLocalStatus" role="status" aria-live="polite"></p>
+            <p id="summaryAttemptInfo" style="color:#b42318"></p>
+            <p id="summaryFallbackAlert" style="display:none;color:#92400e;background:#fff4d5;padding:12px"></p>
+            <!-- Loading indicator -->
+            <div id="summaryLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px;">
+                <div class="spinner"></div>
+                <div>
+                    <strong>Đang phân tích kịch bản &amp; tạo biên bản tóm tắt bằng NLP...</strong>
+                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Quá trình phân loại câu và chọn lọc nội dung đang diễn ra.</p>
+                </div>
+            </div>
+
+            <!-- Cảnh báo kịch bản thay đổi (Stale) -->
+            <div id="summaryStaleAlert" class="alert-box alert-warning" style="display: none; margin-top: 15px; padding: 12px 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; color: #92400e;">
+                ⚠️ <strong>Lưu ý:</strong> Kịch bản đối thoại hoặc đầu việc đã bị chỉnh sửa sau lần tóm tắt này. Bạn nên bấm <strong>"Tạo tóm tắt"</strong> lại để đồng bộ thông tin mới nhất.
+            </div>
+
+            <!-- Nội dung tóm tắt hiển thị -->
+            <div id="summaryContentBox" style="display: none; margin-top: 20px;">
+                <!-- Khu vực 1: Nội dung tóm tắt chính -->
+                <div class="summary-subcard" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <h4 style="margin: 0; color: #1e293b;">Nội dung chính</h4>
+                        <div style="display: flex; gap: 8px;">
+                            <button id="editSummaryToggleBtn" class="btn btn-sm btn-secondary">Sửa nội dung</button>
+                            <button id="saveSummaryEditBtn" class="btn btn-sm btn-success" style="display: none;">Lưu chỉnh sửa</button>
+                            <button id="cancelSummaryEditBtn" class="btn btn-sm btn-outline-secondary" style="display: none;">Hủy</button>
+                        </div>
+                    </div>
+
+                    <div id="summaryDisplayText" style="line-height: 1.6; color: #334155; font-size: 0.95rem; white-space: pre-wrap;"></div>
+                    <textarea id="summaryEditTextarea" class="form-control" rows="5" style="display: none; width: 100%; margin-top: 10px; font-size: 0.95rem; line-height: 1.5;"></textarea>
+
+                    <div id="summaryMetaInfo" style="margin-top: 12px; font-size: 0.82rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+                        <span id="summaryMetaMethod">Phương pháp: method_c_guided</span> |
+                        <span id="summaryMetaTime">Thời gian tạo: --</span> |
+                        <span style="color: #d97706;">⚠️ Cần con người kiểm tra</span>
+                    </div>
+                </div>
+
+                <!-- Khu vực 2: Câu quyết định dự đoán -->
+                <!-- Khu vực 3: Bảng công việc & Hạn chót -->
+                <details class="support-details"><summary>Công việc trong bản lưu này</summary><div class="summary-subcard" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
+                    <h4 style="margin: 0 0 10px 0; color: #1e293b;">Công việc tại thời điểm lập biên bản</h4>
+                    <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 10px;">
+                        <em>Bản chụp công việc phần 3 tại thời điểm tạo. Khi nguồn thay đổi, bản tóm tắt sẽ có cảnh báo cần cập nhật.</em>
+                    </p>
+                    <div id="summaryActionItemsDisplay">
+                        <!-- Render danh sách action items bằng JS -->
+                    </div>
+                </div>
+            </details></div>
+
+            <details id="summaryLegacyGenerated" style="display:none;margin:16px 0"><summary>Bản sinh thử nghiệm trong lịch sử</summary>
+                <p id="summaryGroundingInfo"></p><pre id="summaryGeneratedText" style="white-space:pre-wrap;word-break:break-word"></pre></details>
+            <details style="margin:16px 0"><summary>Các câu nguồn tại thời điểm tạo</summary><ol id="summarySourceList"></ol></details>
+            <div id="summaryEmptyHint" class="empty-hint">Chưa có biên bản. Hãy hoàn tất xử lý hoặc chọn Tạo lại biên bản khi đã có bản chép lời.</div><details class="support-details"><summary>Thông tin mô hình</summary><p id="summaryClassifierInfo" style="font-size:.85rem;color:#64748b"></p>
+            </details></div>
+
+        <div id="actionItemsSection" class="review-panel" style="margin-top: 25px; display: none;" data-review-panel="actions">
+            <div class="card-header-flex">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <h3>Công việc &amp; thời hạn</h3>
+                        <span id="actionItemsCountBadge" class="badge" style="background: #e0e7ff; color: #3730a3; padding: 4px 9px;">0 việc</span>
+                    </div>
+                    <p class="desc" style="margin-bottom: 0;">Kiểm tra người phụ trách và hạn chót. Bạn có thể sửa trực tiếp rồi lưu từng việc.</p>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                    <button id="addManualActionBtn" class="btn btn-sm btn-outline-primary">+ Thêm công việc</button>
                 </div>
             </div>
 
@@ -149,7 +226,7 @@
             <div id="nerLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px;">
                 <div class="spinner"></div>
                 <div>
-                    <strong>Đang quét thực thể tên người & phân tích hạn chót bằng NLP...</strong>
+                    <strong>Đang quét thực thể tên người &amp; phân tích hạn chót bằng NLP...</strong>
                     <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Mô hình NlpHUST/ner-vietnamese-electra-base đang xử lý.</p>
                 </div>
             </div>
@@ -172,26 +249,50 @@
                 </table>
             </div>
             <div id="actionItemsEmptyHint" class="empty-hint" style="display: none; padding: 25px; text-align: center;">
-                Chưa có việc cần làm nào được ghi nhận. Bấm <strong>"⚡ Bóc tách Việc cần làm & Deadline"</strong> để AI tự động phân tích kịch bản hoặc bấm <strong>"+ Thêm việc thủ công"</strong>.
+                Chưa có việc cần làm nào được ghi nhận. Bấm <strong>"⚡ Bóc tách Việc cần làm &amp; Deadline"</strong> để AI tự động phân tích kịch bản hoặc bấm <strong>"+ Thêm việc thủ công"</strong>.
             </div>
         </div>
 
-        <!-- ==================== KHỐI 4: DANH SÁCH CUỘC HỌP CỦA BẠN ==================== -->
-        <div class="card" style="margin-top: 25px;">
-            <div class="card-header-flex">
-                <h3>📁 Các cuộc họp của bạn</h3>
-                <button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary">🔄 Làm mới</button>
-            </div>
-            <div id="userMeetingsList" class="user-meetings-container">
-                <p class="empty-hint">Chưa có cuộc họp nào được ghi lại.</p>
-            </div>
-        </div>
-    </div>
+        <div class="review-panel" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px;" id="decisionsPanel" data-review-panel="decisions">
+                    <h4 style="margin: 0 0 10px 0; color: #1e293b;">Quyết định cần xác nhận</h4>
+                    <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 10px;">Đối chiếu câu nguồn để xác nhận quyết định cuối cùng. Câu được chọn có thể đã bị thay đổi trong cuộc họp.<em>Các câu được bộ phân loại dự đoán; có thể gồm quyết định cũ đã bị thay/hủy. Bấm mốc thời gian để đối chiếu câu nguồn.</em>
+                    </p>
+                    <ul id="summaryDecisionsList" style="list-style: none; padding-left: 0; margin: 0;">
+                        <!-- Render bằng JS -->
+                    </ul>
+                    <div id="summaryNoDecisionsHint" style="display: none; color: #94a3b8; font-style: italic;">
+                        Không phát hiện câu quyết định rõ ràng nào trong kịch bản.
+                    </div>
+                </div>
 
+                </div></div></div></section><details id="advancedWorkflow" class="card advanced-card"><summary>Thao tác nâng cao</summary><p class="muted">Dùng khi cần cập nhật một phần kết quả. Chạy lại từ âm thanh sẽ thay bản chép lời và công việc hiện tại; các bản biên bản cũ vẫn được giữ trong lịch sử.</p><div class="advanced-actions"><button type="button" id="rerunAudioBtn" class="btn btn-secondary">Chạy lại từ âm thanh</button><button type="button" id="retryActionsBtn" class="btn btn-secondary">Trích lại công việc</button></div><label class="reuse-label" id="reuseSlot"><input id="pipelineReuse" type="checkbox" checked> Dùng lại bản chép lời và công việc khi tiếp tục xử lý</label></details><div id="legacyControls" hidden><button id="uploadBtn" class="action-btn" disabled>🚀 Gửi lên Server (FastAPI)</button>
+
+            <div id="aiActionBox" class="ai-action-box" style="display: none;">
+                <div class="ai-action-header">
+                    <div>
+                        <h3>🤖 Giai đoạn 2: Bóc băng &amp; Tách người nói AI</h3>
+                        <p class="desc" style="margin-bottom: 0;">Mô hình: Faster-Whisper Small (int8) + Pyannote Diarization 3.1.</p>
+                    </div>
+                    <button id="startAiBtn" class="btn btn-primary btn-ai">🎙️ Bắt đầu bóc băng &amp; Nhận diện người nói</button>
+                </div>
+
+                <!-- Hiệu ứng đang chạy AI -->
+                <div id="aiLoadingIndicator" class="ai-loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <div>
+                        <strong>Đang xử lý âm thanh tiếng Việt &amp; tách từng người nói...</strong>
+                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">File dài xử lý trên CPU có thể mất nhiều phút. Vui lòng giữ trang mở và không bấm chạy lại.</p>
+                    </div>
+                </div>
+            </div>
+        <button id="quickExtractActionsBtn" class="btn btn-warning btn-sm">⚡ Bóc tách Action Items</button>
+                    <button id="extractActionsBtn" class="btn btn-warning">⚡ Bóc tách Việc cần làm &amp; Deadline</button>
+                    </div></div></div></main></div><!-- 1. Thanh điều hướng Header -->
     <!-- Scripts -->
     <script src="js/common.js"></script>
+    <script src="js/summary.js"></script>
     <script src="js/workspace.js"></script>
-</body>
+<script src="js/phase56.js"></script>
+<dialog id="rerunDialog" class="confirm-dialog"><h2>Chạy lại từ âm thanh?</h2><p>Bản chép lời và công việc hiện tại sẽ được thay bằng kết quả mới. Biên bản đã lưu vẫn còn trong lịch sử và có thể được đánh dấu cần cập nhật.</p><div><button type="button" id="cancelRerun" class="btn btn-secondary">Giữ kết quả hiện tại</button><button type="button" id="confirmRerun" class="btn btn-primary">Chạy lại</button></div></dialog><script src="js/workspace-flow.js"></script></body>
 
 </html>
-

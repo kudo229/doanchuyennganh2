@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "nlp_core",
+      "tests": 23,
+      "exit_code": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "summary_lifecycle_evaluation",
+      "tests": 21,
+      "exit_code": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "split_protocol",
+      "tests": 4,
+      "exit_code": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "review_tool",
+      "tests": 8,
+      "exit_code": 0,
+      "skipped": 0
+    }
+  ],
+  "python_tests": 48,
+  "node_tests": 8,
+  "syntax": "PASS",
+  "phase1_3_unchanged_files": [
+    "backend\\pipeline\\action_filter.py",
+    "backend\\pipeline\\aligner.py",
+    "backend\\pipeline\\audio_utils.py",
+    "backend\\pipeline\\diarization.py",
+    "backend\\pipeline\\hybrid_extractor.py",
+    "backend\\pipeline\\ner.py",
+    "backend\\pipeline\\stt.py",
+    "backend\\pipeline\\temporal_extractor.py",
+    "backend\\pipeline\\temporal_parser.py",
+    "backend\\pipeline\\__init__.py",
+    "backend\\models\\user.py",
+    "backend\\models\\meeting.py",
+    "backend\\models\\transcript.py",
+    "backend\\services\\meeting_service.py",
+    "backend\\services\\ai_service.py",
+    "requirements.txt",
+    ".gitignore"
+  ],
+  "phase1_3_database_ddl_prefix_unchanged": true,
+  "pilot_files_unchanged": true,
+  "pilot_reviewed": 0,
+  "pilot_samples": 10,
+  "academic_quality_accepted": false,
+  "technical_acceptance": "PASS; see independent real HTTP/MySQL/model and browser evidence"
+}

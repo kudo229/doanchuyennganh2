@@ -20,3 +20,19 @@ backend/storage/*
 .idea/
 .DS_Store
 Thumbs.db
+# Local downloaded speech models
+/models/pyannote/
+
+# Local configuration backups, generated caches and developer environments
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+node_modules/
+*.log
+*.tmp
+*.bak
+# Sample WAV intermediates are generated from the retained MP3 files
+/samples/*_16k.wav

@@ -1,0 +1,418 @@
+[
+  {
+    "id": "marketing_clean_user",
+    "segments": [
+      {
+        "id": 0,
+        "sequence_order": 0,
+        "speaker": "Phong",
+        "text": "Alo, chào Thảo. Anh Phong đây. Chiến dịch ra mắt sản phẩm mới tiến độ thế nào rồi em?",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 1,
+        "sequence_order": 1,
+        "speaker": "Thảo",
+        "text": "Dạ em chào anh Phong. Em vừa hoàn thành khảo sát ý kiến khách hàng và báo cáo số liệu ban đầu rồi ạ.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 2,
+        "sequence_order": 2,
+        "speaker": "Phong",
+        "text": "Tốt lắm. Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ Tư tuần sau nhé.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 3,
+        "sequence_order": 3,
+        "speaker": "Thảo",
+        "text": "Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ Tư tuần sau ạ.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 4,
+        "sequence_order": 4,
+        "speaker": "Phong",
+        "text": "Còn phần cấu hình máy chủ dữ liệu website, anh sẽ giao cho Nam chịu trách nhiệm và hoàn thành trước ngày 22 tháng 11.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 5,
+        "sequence_order": 5,
+        "speaker": "Thảo",
+        "text": "Dạ em hiểu rồi, lát nữa em sẽ nhắc Hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 6,
+        "sequence_order": 6,
+        "speaker": "Phong",
+        "text": "Tuyệt vời, cảm ơn em nhiều nhé. Chúc em một ngày làm việc vui vẻ.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": 7,
+        "sequence_order": 7,
+        "speaker": "Thảo",
+        "text": "Dạ em cảm ơn anh Phong. Em chào anh ạ.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "actions": null
+  },
+  {
+    "id": "marketing_user_pasted_asr",
+    "segments": [
+      {
+        "id": 0,
+        "sequence_order": 0,
+        "speaker": "Người nói",
+        "text": "Alo, chào Thảo. Anh Phong đây. Dạ em chào anh Phong. Tốt lắm. Vậy tuần tới, em phụ trách hoàn thiện kịch bản quảng cáo và gửi trước thứ tư tuần sau nhé. Dạ vâng anh, em sẽ làm phần kịch bản chi tiết và nộp trước 16 giờ chiều thứ tư tuần sau à. Con phân cấu hình mấy chủ giữ liệu website, anh sẽ giao cho Nam chiều trách nhiệm và hoàn thành trước ngày 22 tháng 11. Dạ em hiểu rồi, lát nữa em sẽ nhắc hải làm phần banner hình ảnh truyền thông và nộp trước ngày mai. Tuyệt vời, cảm ơn em nhiều nhé. Dạ em cảm ơn anh Phong. Em chào anh nha.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "actions": null
+  },
+  {
+    "id": "pilot_001",
+    "segments": [
+      {
+        "id": "pilot_001_s001",
+        "sequence_order": 0,
+        "speaker": "Minh",
+        "text": "Chào mọi người, mình bắt đầu buổi họp nhé.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s002",
+        "sequence_order": 1,
+        "speaker": "Nam",
+        "text": "Bản hiện tại đã tải được âm thanh và hiển thị hội thoại.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s003",
+        "sequence_order": 2,
+        "speaker": "Lan",
+        "text": "Phần trích xuất công việc đã có nhưng chưa được kiểm tra trên nhiều cuộc họp.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s004",
+        "sequence_order": 3,
+        "speaker": "Minh",
+        "text": "Có nên làm lại giao diện trước khi thêm chức năng tóm tắt không?",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s005",
+        "sequence_order": 4,
+        "speaker": "Nam",
+        "text": "Làm lại giao diện lúc này có thể chậm tiến độ phần NLP.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s006",
+        "sequence_order": 5,
+        "speaker": "Lan",
+        "text": "Nhóm thống nhất giữ giao diện hiện tại trong đợt phát triển này.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s007",
+        "sequence_order": 6,
+        "speaker": "Minh",
+        "text": "Phần tiếp theo sẽ tập trung vào tóm tắt hội thoại tiếng Việt.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s008",
+        "sequence_order": 7,
+        "speaker": "Nam",
+        "text": "Nam kiểm tra luồng bóc băng và gửi danh sách lỗi trước ngày 20/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s009",
+        "sequence_order": 8,
+        "speaker": "Lan",
+        "text": "Lan chuẩn bị mười hội thoại mẫu trước ngày 19/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s010",
+        "sequence_order": 9,
+        "speaker": "Minh",
+        "text": "Minh viết hướng dẫn gán nhãn trước ngày 18/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s011",
+        "sequence_order": 10,
+        "speaker": "Nam",
+        "text": "Mẫu hội thoại nên có cả giao việc và thay đổi thời hạn.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s012",
+        "sequence_order": 11,
+        "speaker": "Lan",
+        "text": "Nếu chỉ dùng ví dụ có từ khóa rõ ràng thì khó đánh giá trường hợp thực tế.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s013",
+        "sequence_order": 12,
+        "speaker": "Minh",
+        "text": "Các bản viết lại từ cùng kịch bản phải nằm trong cùng tập dữ liệu.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s014",
+        "sequence_order": 13,
+        "speaker": "Nam",
+        "text": "Phần tóm tắt cần giữ đúng tên người và hạn nộp.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s015",
+        "sequence_order": 14,
+        "speaker": "Lan",
+        "text": "Hiện nhóm chưa có kết quả đo chất lượng tóm tắt.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s016",
+        "sequence_order": 15,
+        "speaker": "Minh",
+        "text": "Chưa công bố tỷ lệ chính xác trước khi có thực nghiệm.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s017",
+        "sequence_order": 16,
+        "speaker": "Nam",
+        "text": "Minh tổng hợp tài liệu sau khi nhận dữ liệu của Lan, chưa chốt ngày nộp.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s018",
+        "sequence_order": 17,
+        "speaker": "Lan",
+        "text": "Kết quả rà soát sẽ giúp xác định mẫu nào cần viết lại.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s019",
+        "sequence_order": 18,
+        "speaker": "Minh",
+        "text": "Cuộc họp hôm nay chỉ chốt phạm vi và phân công ban đầu.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_001_s020",
+        "sequence_order": 19,
+        "speaker": "Nam",
+        "text": "Cảm ơn mọi người, kết thúc buổi họp.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "actions": null
+  },
+  {
+    "id": "pilot_002",
+    "segments": [
+      {
+        "id": "pilot_002_s001",
+        "sequence_order": 0,
+        "speaker": "Hà",
+        "text": "Mọi người nghe rõ không, mình bắt đầu nhé.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s002",
+        "sequence_order": 1,
+        "speaker": "Tuấn",
+        "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s003",
+        "sequence_order": 2,
+        "speaker": "Phương",
+        "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s004",
+        "sequence_order": 3,
+        "speaker": "Hà",
+        "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s005",
+        "sequence_order": 4,
+        "speaker": "Tuấn",
+        "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s006",
+        "sequence_order": 5,
+        "speaker": "Phương",
+        "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s007",
+        "sequence_order": 6,
+        "speaker": "Hà",
+        "text": "Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s008",
+        "sequence_order": 7,
+        "speaker": "Tuấn",
+        "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s009",
+        "sequence_order": 8,
+        "speaker": "Phương",
+        "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s010",
+        "sequence_order": 9,
+        "speaker": "Hà",
+        "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s011",
+        "sequence_order": 10,
+        "speaker": "Tuấn",
+        "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s012",
+        "sequence_order": 11,
+        "speaker": "Phương",
+        "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s013",
+        "sequence_order": 12,
+        "speaker": "Hà",
+        "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s014",
+        "sequence_order": 13,
+        "speaker": "Tuấn",
+        "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s015",
+        "sequence_order": 14,
+        "speaker": "Phương",
+        "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s016",
+        "sequence_order": 15,
+        "speaker": "Hà",
+        "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s017",
+        "sequence_order": 16,
+        "speaker": "Tuấn",
+        "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s018",
+        "sequence_order": 17,
+        "speaker": "Phương",
+        "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s019",
+        "sequence_order": 18,
+        "speaker": "Hà",
+        "text": "Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.",
+        "start": null,
+        "end": null
+      },
+      {
+        "id": "pilot_002_s020",
+        "sequence_order": 19,
+        "speaker": "Tuấn",
+        "text": "Cảm ơn, mọi người tiếp tục công việc nhé.",
+        "start": null,
+        "end": null
+      }
+    ],
+    "actions": null
+  }
+]

@@ -1,0 +1,11 @@
+# Run phase 4 web/API without installing the audio-model stack.
+-r requirements-phase4.txt
+fastapi>=0.110,<1
+uvicorn>=0.28
+sqlalchemy>=2,<3
+pymysql>=1.1
+python-dotenv>=1
+python-multipart>=0.0.9
+httpx>=0.28,<1
+cryptography>=42
+rouge-score==0.1.2

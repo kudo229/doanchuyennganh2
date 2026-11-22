@@ -1,0 +1,577 @@
+{
+  "scope": "synthetic_unreviewed_dev",
+  "not_final_test": true,
+  "train_units": 750,
+  "dev_units": 195,
+  "train_groups": 16,
+  "dev_groups": 4,
+  "source": "experiments/phase4/synthetic-100-training/20261121T151936Z-e15fcc21/comparison.json",
+  "artifact_sha256": "d5c3e30bbd4359bf320f6eb75921c3aa35194bf63b103fb672d97806533361e2",
+  "labels": [
+    "GIAO_VIEC",
+    "KHAC",
+    "QUYET_DINH",
+    "THAO_LUAN"
+  ],
+  "models": {
+    "dummy": {
+      "macro_f1": 0.14673913043478262,
+      "accuracy": 0.4153846153846154,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.4153846153846154,
+          "recall": 1.0,
+          "f1-score": 0.5869565217391305,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 70.0
+        },
+        "accuracy": 0.4153846153846154,
+        "macro avg": {
+          "precision": 0.10384615384615385,
+          "recall": 0.25,
+          "f1-score": 0.14673913043478262,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.17254437869822487,
+          "recall": 0.4153846153846154,
+          "f1-score": 0.24381270903010036,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          16,
+          0,
+          0,
+          0
+        ],
+        [
+          28,
+          0,
+          0,
+          0
+        ],
+        [
+          70,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "rules": {
+      "macro_f1": 0.4357141450219293,
+      "accuracy": 0.49743589743589745,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 1.0,
+          "recall": 0.24691358024691357,
+          "f1-score": 0.39603960396039606,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1-score": 0.7692307692307693,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.41358024691358025,
+          "recall": 0.9571428571428572,
+          "f1-score": 0.5775862068965517,
+          "support": 70.0
+        },
+        "accuracy": 0.49743589743589745,
+        "macro avg": {
+          "precision": 0.6033950617283951,
+          "recall": 0.45726410934744266,
+          "f1-score": 0.4357141450219293,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.645900601456157,
+          "recall": 0.49743589743589745,
+          "f1-score": 0.4349637677499641,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          20,
+          0,
+          0,
+          61
+        ],
+        [
+          0,
+          10,
+          0,
+          6
+        ],
+        [
+          0,
+          0,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          3,
+          67
+        ]
+      ]
+    },
+    "nb_ngram1": {
+      "macro_f1": 0.9234332475734985,
+      "accuracy": 0.9333333333333333,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.8977272727272727,
+          "recall": 0.9753086419753086,
+          "f1-score": 0.9349112426035503,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.8333333333333334,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9714285714285714,
+          "f1-score": 0.9577464788732394,
+          "support": 70.0
+        },
+        "accuracy": 0.9333333333333333,
+        "macro avg": {
+          "precision": 0.9605429292929293,
+          "recall": 0.8996307319223986,
+          "f1-score": 0.9234332475734985,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.9375744625744626,
+          "recall": 0.9333333333333333,
+          "f1-score": 0.9312167614004595,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          79,
+          0,
+          0,
+          2
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          20,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          68
+        ]
+      ],
+      "portable_parity_passed": true
+    },
+    "lr_ngram1": {
+      "macro_f1": 0.9650490359284741,
+      "accuracy": 0.9743589743589743,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.9759036144578314,
+          "recall": 1.0,
+          "f1-score": 0.9878048780487805,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.9259259259259259,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.971830985915493,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.9787234042553191,
+          "support": 70.0
+        },
+        "accuracy": 0.9743589743589743,
+        "macro avg": {
+          "precision": 0.9773182654779465,
+          "recall": 0.9540178571428571,
+          "f1-score": 0.9650490359284741,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.974356095939722,
+          "recall": 0.9743589743589743,
+          "f1-score": 0.9740134887871355,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          25,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          69
+        ]
+      ],
+      "portable_parity_passed": true
+    },
+    "svm_ngram1": {
+      "macro_f1": 0.9617286536641376,
+      "accuracy": 0.9692307692307692,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.9642857142857143,
+          "recall": 1.0,
+          "f1-score": 0.9818181818181818,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.9259259259259259,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.9714285714285714,
+          "recall": 0.9714285714285714,
+          "f1-score": 0.9714285714285714,
+          "support": 70.0
+        },
+        "accuracy": 0.9692307692307692,
+        "macro avg": {
+          "precision": 0.9743131868131869,
+          "recall": 0.9504464285714286,
+          "f1-score": 0.9617286536641376,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.9693857424626656,
+          "recall": 0.9692307692307692,
+          "f1-score": 0.9689080493381568,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          25,
+          2
+        ],
+        [
+          1,
+          0,
+          1,
+          68
+        ]
+      ],
+      "portable_parity_passed": true
+    },
+    "nb_ngram2": {
+      "macro_f1": 0.9299680653246019,
+      "accuracy": 0.9435897435897436,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1-score": 0.9473684210526315,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1-score": 0.8333333333333334,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.9714285714285714,
+          "recall": 0.9714285714285714,
+          "f1-score": 0.9714285714285714,
+          "support": 70.0
+        },
+        "accuracy": 0.9435897435897436,
+        "macro avg": {
+          "precision": 0.9678571428571429,
+          "recall": 0.9058035714285715,
+          "f1-score": 0.9299680653246019,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.9482051282051283,
+          "recall": 0.9435897435897436,
+          "f1-score": 0.9413028020837867,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          20,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          68
+        ]
+      ],
+      "portable_parity_passed": true
+    },
+    "lr_ngram2": {
+      "macro_f1": 0.9582595442016588,
+      "accuracy": 0.9692307692307692,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.9759036144578314,
+          "recall": 1.0,
+          "f1-score": 0.9878048780487805,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.96,
+          "recall": 0.8571428571428571,
+          "f1-score": 0.9056603773584906,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.9583333333333334,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.971830985915493,
+          "support": 70.0
+        },
+        "accuracy": 0.9692307692307692,
+        "macro avg": {
+          "precision": 0.9735592369477912,
+          "recall": 0.9450892857142857,
+          "f1-score": 0.9582595442016588,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.9692898774585521,
+          "recall": 0.9692307692307692,
+          "f1-score": 0.9686293624093099,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          24,
+          3
+        ],
+        [
+          0,
+          0,
+          1,
+          69
+        ]
+      ],
+      "portable_parity_passed": true
+    },
+    "svm_ngram2": {
+      "macro_f1": 0.9650490359284741,
+      "accuracy": 0.9743589743589743,
+      "classification_report": {
+        "GIAO_VIEC": {
+          "precision": 0.9759036144578314,
+          "recall": 1.0,
+          "f1-score": 0.9878048780487805,
+          "support": 81.0
+        },
+        "KHAC": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1-score": 0.967741935483871,
+          "support": 16.0
+        },
+        "QUYET_DINH": {
+          "precision": 0.9615384615384616,
+          "recall": 0.8928571428571429,
+          "f1-score": 0.9259259259259259,
+          "support": 28.0
+        },
+        "THAO_LUAN": {
+          "precision": 0.971830985915493,
+          "recall": 0.9857142857142858,
+          "f1-score": 0.9787234042553191,
+          "support": 70.0
+        },
+        "accuracy": 0.9743589743589743,
+        "macro avg": {
+          "precision": 0.9773182654779465,
+          "recall": 0.9540178571428571,
+          "f1-score": 0.9650490359284741,
+          "support": 195.0
+        },
+        "weighted avg": {
+          "precision": 0.974356095939722,
+          "recall": 0.9743589743589743,
+          "f1-score": 0.9740134887871355,
+          "support": 195.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          81,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          15,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          25,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          69
+        ]
+      ],
+      "portable_parity_passed": true
+    }
+  },
+  "notice": "Nhãn tự sinh chưa kiểm duyệt; kết quả phát triển không đại diện cuộc họp thật."
+}

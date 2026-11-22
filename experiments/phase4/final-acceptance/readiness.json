@@ -1,0 +1,25 @@
+{
+  "python": "3.12.14",
+  "modules": {
+    "fastapi": true,
+    "sqlalchemy": true,
+    "pymysql": true,
+    "torch": true,
+    "transformers": true,
+    "sentencepiece": true,
+    "sklearn": true,
+    "rouge_score": true
+  },
+  "pilot": {
+    "samples": 10,
+    "reviewed": 0
+  },
+  "database": {
+    "connected": true,
+    "migration": {
+      "applied": false,
+      "plan": [],
+      "scope": "summary_runs and summary_revisions only"
+    }
+  }
+}

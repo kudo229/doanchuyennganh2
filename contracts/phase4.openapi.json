@@ -1,0 +1,975 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Meeting AI Phase 4 summary API",
+    "description": "Backend API phục vụ tự động chuyển đổi âm thanh cuộc họp sang biên bản & Quản lý người dùng (Kiến trúc MVC)",
+    "version": "1.2.0"
+  },
+  "paths": {
+    "/api/meetings/{meeting_id}/summarize": {
+      "post": {
+        "tags": [
+          "Meetings & Audio"
+        ],
+        "summary": "Tạo tóm tắt cuộc họp tự động (NLP Pipeline Giai đoạn 4)",
+        "description": "Kích hoạt Pipeline Tóm tắt Giai đoạn 4:\n- method_c_guided (Đề xuất): Phân loại câu + Chọn nội dung định hướng + ViT5 sinh + Trích xuất quyết định có nguồn\n- method_b_vit5: Baseline ViT5 Map-Reduce\n- method_a_textrank: Baseline TextRank trích xuất\nLưu kết quả vào summary_runs và cập nhật meetings.summary.",
+        "operationId": "summarize_meeting_api_meetings__meeting_id__summarize_post",
+        "parameters": [
+          {
+            "name": "meeting_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Meeting Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SummarizeRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetings/{meeting_id}/summary": {
+      "get": {
+        "tags": [
+          "Meetings & Audio"
+        ],
+        "summary": "Lấy kết quả tóm tắt và kiểm tra tính hợp lệ dữ liệu",
+        "description": "Lấy bản tóm tắt mới nhất. Tự động kiểm tra hash kịch bản & action items:\nNếu dữ liệu nguồn đã đổi sau lần tóm tắt, trả về cờ is_stale=True.",
+        "operationId": "get_meeting_summary_api_meetings__meeting_id__summary_get",
+        "parameters": [
+          {
+            "name": "meeting_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Meeting Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Meetings & Audio"
+        ],
+        "summary": "Lưu bản tóm tắt do người dùng chỉnh sửa",
+        "description": "Lưu bản tóm tắt do người dùng chỉnh sửa trực tiếp.\nGiữ riêng bản máy sinh (generated_summary) để đối chứng, không bị ghi đè.",
+        "operationId": "update_meeting_summary_api_meetings__meeting_id__summary_put",
+        "parameters": [
+          {
+            "name": "meeting_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Meeting Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SummaryUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/meetings/{meeting_id}/summary-runs": {
+      "get": {
+        "tags": [
+          "Meetings & Audio",
+          "Phase 4"
+        ],
+        "summary": "Summary History",
+        "operationId": "summary_history_api_meetings__meeting_id__summary_runs_get",
+        "parameters": [
+          {
+            "name": "meeting_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Meeting Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionItemCreateRequest": {
+        "properties": {
+          "assignee": {
+            "type": "string",
+            "title": "Assignee",
+            "default": "Chưa phân công"
+          },
+          "task": {
+            "type": "string",
+            "title": "Task"
+          },
+          "deadline_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Raw"
+          },
+          "deadline_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "TODO"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task"
+        ],
+        "title": "ActionItemCreateRequest"
+      },
+      "ActionItemModel": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "assignee": {
+            "type": "string",
+            "title": "Assignee"
+          },
+          "task": {
+            "type": "string",
+            "title": "Task"
+          },
+          "deadline_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Raw"
+          },
+          "deadline_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Date"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assignee",
+          "task",
+          "status"
+        ],
+        "title": "ActionItemModel"
+      },
+      "ActionItemUpdateRequest": {
+        "properties": {
+          "assignee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assignee"
+          },
+          "task": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task"
+          },
+          "deadline_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Raw"
+          },
+          "deadline_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline Date"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "title": "ActionItemUpdateRequest"
+      },
+      "AdminCreateUserRequest": {
+        "properties": {
+          "fullname": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Fullname"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 4,
+            "title": "Password"
+          },
+          "dob": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dob"
+          },
+          "gender": {
+            "type": "string",
+            "title": "Gender",
+            "default": "Nam"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone",
+            "description": "Số điện thoại đúng 10 chữ số"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "Quyền hạn: 'user' hoặc 'admin'",
+            "default": "user"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fullname",
+          "username",
+          "password",
+          "phone"
+        ],
+        "title": "AdminCreateUserRequest",
+        "description": "Schema khi Admin thêm thành viên mới nội bộ."
+      },
+      "Body_upload_audio_api_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "contentMediaType": "application/octet-stream",
+            "title": "File"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_upload_audio_api_upload_post"
+      },
+      "DecisionItemModel": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "segment_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Segment Id"
+          },
+          "speaker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Speaker"
+          },
+          "time_range": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Time Range"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start"
+          },
+          "end": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "confidence_warning": {
+            "type": "string",
+            "title": "Confidence Warning",
+            "default": "Câu quyết định dự đoán cần xác nhận, chưa phân giải thay/hủy."
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "DecisionItemModel"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username",
+            "description": "Tên đăng nhập"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password",
+            "description": "Mật khẩu"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Schema xác thực dữ liệu đăng nhập."
+      },
+      "RegisterRequest": {
+        "properties": {
+          "fullname": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 2,
+            "title": "Fullname",
+            "description": "Họ và tên"
+          },
+          "username": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "Username",
+            "description": "Tên đăng nhập"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 4,
+            "title": "Password",
+            "description": "Mật khẩu"
+          },
+          "dob": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dob",
+            "description": "Ngày tháng năm sinh"
+          },
+          "gender": {
+            "type": "string",
+            "title": "Gender",
+            "description": "Giới tính: Nam, Nữ, Khác",
+            "default": "Nam"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone",
+            "description": "Số điện thoại đúng 10 chữ số"
+          },
+          "email": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 255
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email",
+            "description": "Email (nếu có)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fullname",
+          "username",
+          "password",
+          "phone"
+        ],
+        "title": "RegisterRequest",
+        "description": "Schema xác thực dữ liệu khi người dùng đăng ký tài khoản (Khóa cứng quyền User)."
+      },
+      "SummarizeRequest": {
+        "properties": {
+          "method": {
+            "default": "method_c_guided",
+            "enum": [
+              "method_a_textrank",
+              "method_b_vit5",
+              "method_c_guided"
+            ],
+            "title": "Method",
+            "type": "string"
+          },
+          "classifier_type": {
+            "default": "rules",
+            "enum": [
+              "rules",
+              "tfidf_lr",
+              "trained"
+            ],
+            "title": "Classifier Type",
+            "type": "string"
+          },
+          "device": {
+            "default": "cpu",
+            "enum": [
+              "cpu",
+              "cuda"
+            ],
+            "title": "Device",
+            "type": "string"
+          },
+          "selection_budget": {
+            "default": 192,
+            "maximum": 512,
+            "minimum": 8,
+            "title": "Selection Budget",
+            "type": "integer"
+          },
+          "max_new_tokens": {
+            "default": 128,
+            "maximum": 256,
+            "minimum": 8,
+            "title": "Max New Tokens",
+            "type": "integer"
+          },
+          "use_vit5": {
+            "default": true,
+            "title": "Use Vit5",
+            "type": "boolean"
+          },
+          "allow_fallback": {
+            "default": false,
+            "title": "Allow Fallback",
+            "type": "boolean"
+          },
+          "allow_draft_classifier": {
+            "default": false,
+            "title": "Allow Draft Classifier",
+            "type": "boolean"
+          }
+        },
+        "title": "SummarizeRequest",
+        "type": "object"
+      },
+      "SummaryDetailResponse": {
+        "properties": {
+          "run_id": {
+            "type": "integer",
+            "title": "Run Id"
+          },
+          "meeting_id": {
+            "type": "integer",
+            "title": "Meeting Id"
+          },
+          "method": {
+            "type": "string",
+            "title": "Method"
+          },
+          "requested_method": {
+            "type": "string",
+            "title": "Requested Method"
+          },
+          "effective_method": {
+            "type": "string",
+            "title": "Effective Method"
+          },
+          "is_fallback": {
+            "type": "boolean",
+            "title": "Is Fallback",
+            "default": false
+          },
+          "fallback_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fallback Reason"
+          },
+          "classifier_state": {
+            "type": "string",
+            "title": "Classifier State"
+          },
+          "model_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Model Name"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "display_summary": {
+            "type": "string",
+            "title": "Display Summary"
+          },
+          "generated_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated Summary"
+          },
+          "edited_summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited Summary"
+          },
+          "effective_summary": {
+            "type": "string",
+            "title": "Effective Summary"
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/components/schemas/DecisionItemModel"
+            },
+            "type": "array",
+            "title": "Decisions"
+          },
+          "action_items": {
+            "items": {
+              "$ref": "#/components/schemas/ActionItemModel"
+            },
+            "type": "array",
+            "title": "Action Items"
+          },
+          "source_units": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Source Units"
+          },
+          "metrics": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Metrics"
+          },
+          "requires_human_review": {
+            "type": "boolean",
+            "title": "Requires Human Review",
+            "default": true
+          },
+          "is_stale": {
+            "type": "boolean",
+            "title": "Is Stale",
+            "default": false
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          },
+          "grounding_check": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Grounding Check"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "meeting_id",
+          "method",
+          "requested_method",
+          "effective_method",
+          "classifier_state",
+          "status",
+          "display_summary",
+          "effective_summary"
+        ],
+        "title": "SummaryDetailResponse"
+      },
+      "SummaryUpdateRequest": {
+        "properties": {
+          "edited_summary": {
+            "type": "string",
+            "maxLength": 100000,
+            "minLength": 1,
+            "title": "Edited Summary"
+          },
+          "run_id": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Run Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "edited_summary",
+          "run_id"
+        ],
+        "title": "SummaryUpdateRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ]
+}

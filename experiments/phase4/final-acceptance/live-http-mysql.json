@@ -1,0 +1,910 @@
+{
+  "passed": true,
+  "mysql_version": "9.2.0",
+  "model_is_real": true,
+  "base_url": "http://127.0.0.1:8014",
+  "qa_meeting_id": 1,
+  "checks": [
+    "real_http_health",
+    "invalid_method_422",
+    "real_method_a_textrank",
+    "no_fallback_method_a_textrank",
+    "generation_mode_method_a_textrank",
+    "real_method_b_vit5",
+    "no_fallback_method_b_vit5",
+    "generation_mode_method_b_vit5",
+    "real_method_c_guided",
+    "no_fallback_method_c_guided",
+    "generation_mode_method_c_guided",
+    "real_http_save_edit",
+    "mysql_reload_preserves_generated",
+    "source_snapshots_and_decisions",
+    "mysql_long_unicode_edit",
+    "mysql_long_edit_not_truncated",
+    "legacy_text_bounded_preview",
+    "restore_small_qa_edit",
+    "real_mysql_action_stale",
+    "real_mysql_transcript_stale",
+    "mysql_named_lock_acquired",
+    "cross_connection_duplicate_409",
+    "outdated_edit_409",
+    "historical_run_preserved",
+    "history_endpoint"
+  ],
+  "generated_outputs": {
+    "method_a_textrank": {
+      "run_id": 7,
+      "meeting_id": 1,
+      "method": "method_a_textrank",
+      "requested_method": "method_a_textrank",
+      "effective_method": "method_a_textrank",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "classifier_state": "not_used",
+      "model_name": null,
+      "status": "COMPLETED",
+      "error_message": null,
+      "display_summary": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán. PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+      "generated_summary": null,
+      "edited_summary": null,
+      "effective_summary": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán. PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+      "decisions": [],
+      "action_items": [
+        {
+          "id": 1,
+          "assignee": "Tuấn",
+          "task": "Chuyển lược đồ dữ liệu sang MySQL",
+          "deadline_raw": "20/11/2026",
+          "deadline_date": null,
+          "status": "TODO"
+        }
+      ],
+      "source_units": [
+        {
+          "char_end": 56,
+          "char_start": 0,
+          "end": 5.5,
+          "score": 0.05842603912072504,
+          "segment_id": 2,
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "start": 3.0,
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "unit_id": "seg:2:0-56"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 11.5,
+          "score": 0.06244664242024077,
+          "segment_id": 4,
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "start": 9.0,
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "unit_id": "seg:4:0-57"
+        },
+        {
+          "char_end": 50,
+          "char_start": 0,
+          "end": 14.5,
+          "score": 0.060778250725440734,
+          "segment_id": 5,
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "start": 12.0,
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "unit_id": "seg:5:0-50"
+        },
+        {
+          "char_end": 76,
+          "char_start": 0,
+          "end": 17.5,
+          "score": 0.060035888990904854,
+          "segment_id": 6,
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "start": 15.0,
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "unit_id": "seg:6:0-76"
+        },
+        {
+          "char_end": 61,
+          "char_start": 0,
+          "end": 29.5,
+          "score": 0.05538485025295843,
+          "segment_id": 10,
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "start": 27.0,
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "unit_id": "seg:10:0-61"
+        },
+        {
+          "char_end": 46,
+          "char_start": 0,
+          "end": 35.5,
+          "score": 0.0667706570082108,
+          "segment_id": 12,
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "start": 33.0,
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "unit_id": "seg:12:0-46"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 38.5,
+          "score": 0.06306265542332024,
+          "segment_id": 13,
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "start": 36.0,
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "unit_id": "seg:13:0-57"
+        },
+        {
+          "char_end": 55,
+          "char_start": 0,
+          "end": 53.5,
+          "score": 0.056873834411475505,
+          "segment_id": 18,
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "start": 51.0,
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "unit_id": "seg:18:0-55"
+        }
+      ],
+      "metrics": {
+        "compatibility_preview": false,
+        "converged": true,
+        "count_unit": "whitespace_syllable",
+        "input_units": 20,
+        "iterations": 20,
+        "unique_units": 20
+      },
+      "requires_human_review": true,
+      "is_stale": false,
+      "stale_reason": null,
+      "grounding_check": null,
+      "created_at": "2026-11-20T20:51:31"
+    },
+    "method_b_vit5": {
+      "run_id": 8,
+      "meeting_id": 1,
+      "method": "method_b_vit5",
+      "requested_method": "method_b_vit5",
+      "effective_method": "method_b_vit5",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "classifier_state": "not_used",
+      "model_name": "VietAI/vit5-base-vietnews-summarization",
+      "status": "COMPLETED",
+      "error_message": null,
+      "display_summary": "Mọi người nghe rõ không, mình bắt đầu nhé. Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán. Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân. PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường. Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có. Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không? Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán. Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án. Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026. Dữ liệu thử cần tách khỏi danh sách người đăng ký thật. Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu. Cảm ơn, mọi người tiếp tục công việc nhé.",
+      "generated_summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+      "edited_summary": null,
+      "effective_summary": "Mọi người nghe rõ không, mình bắt đầu nhé. Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán. Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân. PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường. Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có. Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không? Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán. Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án. Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026. Dữ liệu thử cần tách khỏi danh sách người đăng ký thật. Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu. Cảm ơn, mọi người tiếp tục công việc nhé.",
+      "decisions": [],
+      "action_items": [
+        {
+          "id": 1,
+          "assignee": "Tuấn",
+          "task": "Chuyển lược đồ dữ liệu sang MySQL",
+          "deadline_raw": "20/11/2026",
+          "deadline_date": null,
+          "status": "TODO"
+        }
+      ],
+      "source_units": [
+        {
+          "char_end": 42,
+          "char_start": 0,
+          "end": 2.5,
+          "segment_id": 1,
+          "sequence_order": 0,
+          "speaker": "Hà",
+          "start": 0.0,
+          "text": "Mọi người nghe rõ không, mình bắt đầu nhé.",
+          "unit_id": "seg:1:0-42"
+        },
+        {
+          "char_end": 56,
+          "char_start": 0,
+          "end": 5.5,
+          "segment_id": 2,
+          "sequence_order": 1,
+          "speaker": "Tuấn",
+          "start": 3.0,
+          "text": "Sự kiện cần lưu người đăng ký, vé và lịch sử thanh toán.",
+          "unit_id": "seg:2:0-56"
+        },
+        {
+          "char_end": 75,
+          "char_start": 0,
+          "end": 8.5,
+          "segment_id": 3,
+          "sequence_order": 2,
+          "speaker": "Phương",
+          "start": 6.0,
+          "text": "Máy chủ trường đang có MySQL nhưng nhóm đã thử PostgreSQL trên máy cá nhân.",
+          "unit_id": "seg:3:0-75"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 11.5,
+          "segment_id": 4,
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "start": 9.0,
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "unit_id": "seg:4:0-57"
+        },
+        {
+          "char_end": 50,
+          "char_start": 0,
+          "end": 14.5,
+          "segment_id": 5,
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "start": 12.0,
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "unit_id": "seg:5:0-50"
+        },
+        {
+          "char_end": 76,
+          "char_start": 0,
+          "end": 17.5,
+          "segment_id": 6,
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "start": 15.0,
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "unit_id": "seg:6:0-76"
+        },
+        {
+          "char_end": 60,
+          "char_start": 0,
+          "end": 20.5,
+          "segment_id": 7,
+          "sequence_order": 6,
+          "speaker": "Hà",
+          "start": 18.0,
+          "text": "Như vậy bản thử nghiệm sẽ khó triển khai lên máy chủ trường.",
+          "unit_id": "seg:7:0-60"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 23.5,
+          "segment_id": 8,
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "start": 21.0,
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "unit_id": "seg:8:0-57"
+        },
+        {
+          "char_end": 56,
+          "char_start": 0,
+          "end": 26.5,
+          "segment_id": 9,
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "start": 24.0,
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "unit_id": "seg:9:0-56"
+        },
+        {
+          "char_end": 61,
+          "char_start": 0,
+          "end": 29.5,
+          "segment_id": 10,
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "start": 27.0,
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "unit_id": "seg:10:0-61"
+        },
+        {
+          "char_end": 59,
+          "char_start": 0,
+          "end": 32.5,
+          "segment_id": 11,
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "start": 30.0,
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "unit_id": "seg:11:0-59"
+        },
+        {
+          "char_end": 46,
+          "char_start": 0,
+          "end": 35.5,
+          "segment_id": 12,
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "start": 33.0,
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "unit_id": "seg:12:0-46"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 38.5,
+          "segment_id": 13,
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "start": 36.0,
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "unit_id": "seg:13:0-57"
+        },
+        {
+          "char_end": 68,
+          "char_start": 0,
+          "end": 41.5,
+          "segment_id": 14,
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "start": 39.0,
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "unit_id": "seg:14:0-68"
+        },
+        {
+          "char_end": 50,
+          "char_start": 0,
+          "end": 44.5,
+          "segment_id": 15,
+          "sequence_order": 14,
+          "speaker": "Phương",
+          "start": 42.0,
+          "text": "Hệ thống chỉ nhận mã giao dịch từ cổng thanh toán.",
+          "unit_id": "seg:15:0-50"
+        },
+        {
+          "char_end": 53,
+          "char_start": 0,
+          "end": 47.5,
+          "segment_id": 16,
+          "sequence_order": 15,
+          "speaker": "Hà",
+          "start": 45.0,
+          "text": "Không lưu số thẻ ngân hàng trong cơ sở dữ liệu dự án.",
+          "unit_id": "seg:16:0-53"
+        },
+        {
+          "char_end": 53,
+          "char_start": 0,
+          "end": 50.5,
+          "segment_id": 17,
+          "sequence_order": 16,
+          "speaker": "Tuấn",
+          "start": 48.0,
+          "text": "Hà cập nhật tài liệu kiến trúc trước ngày 19/11/2026.",
+          "unit_id": "seg:17:0-53"
+        },
+        {
+          "char_end": 55,
+          "char_start": 0,
+          "end": 53.5,
+          "segment_id": 18,
+          "sequence_order": 17,
+          "speaker": "Phương",
+          "start": 51.0,
+          "text": "Dữ liệu thử cần tách khỏi danh sách người đăng ký thật.",
+          "unit_id": "seg:18:0-55"
+        },
+        {
+          "char_end": 59,
+          "char_start": 0,
+          "end": 56.5,
+          "segment_id": 19,
+          "sequence_order": 18,
+          "speaker": "Hà",
+          "start": 54.0,
+          "text": "Nhóm sẽ đánh giá lại sau khi triển khai thành công bản đầu.",
+          "unit_id": "seg:19:0-59"
+        },
+        {
+          "char_end": 41,
+          "char_start": 0,
+          "end": 59.5,
+          "segment_id": 20,
+          "sequence_order": 19,
+          "speaker": "Tuấn",
+          "start": 57.0,
+          "text": "Cảm ơn, mọi người tiếp tục công việc nhé.",
+          "unit_id": "seg:20:0-41"
+        }
+      ],
+      "metrics": {
+        "compatibility_preview": false,
+        "count_unit": "vit5_token",
+        "generation": {
+          "config": {
+            "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache",
+            "device": "cpu",
+            "local_files_only": true,
+            "max_input_tokens": 512,
+            "max_new_tokens": 128,
+            "max_reduce_rounds": 6,
+            "model_name": "VietAI/vit5-base-vietnews-summarization",
+            "num_beams": 4,
+            "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3"
+          },
+          "generation_seconds": 3.0921616999994512,
+          "input_unit_ids": [
+            "seg:1:0-42",
+            "seg:2:0-56",
+            "seg:3:0-75",
+            "seg:4:0-57",
+            "seg:5:0-50",
+            "seg:6:0-76",
+            "seg:7:0-60",
+            "seg:8:0-57",
+            "seg:9:0-56",
+            "seg:10:0-61",
+            "seg:11:0-59",
+            "seg:12:0-46",
+            "seg:13:0-57",
+            "seg:14:0-68",
+            "seg:15:0-50",
+            "seg:16:0-53",
+            "seg:17:0-53",
+            "seg:18:0-55",
+            "seg:19:0-59",
+            "seg:20:0-41"
+          ],
+          "limitations": [
+            "Input unit IDs indicate model input, not verified sentence-level evidence.",
+            "News-trained model; factuality and meeting-domain performance need human evaluation."
+          ],
+          "method": "vit5",
+          "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "model_load_seconds": 0.33670919999985927,
+          "summary": "Tại diễn đàn Trường ĐH Sư phạm kỹ thuật TP. HCM , nhóm sáng lập dự án PostgreSQL đã giới thiệu những bước tiến trong việc thử nghiệm dịch vụ này .",
+          "summary_token_count": 37,
+          "trace": [
+            {
+              "chunks": 1,
+              "input_tokens": 353,
+              "level": 0,
+              "output_tokens": 37
+            }
+          ]
+        },
+        "grounding_check": {
+          "factuality_verified": false,
+          "limitations": [
+            "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+            "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+          ],
+          "surface_flags_detected": true,
+          "unseen_capitalized_spans": [
+            "HCM",
+            "TP",
+            "Trường ĐH Sư",
+            "ĐH"
+          ],
+          "unseen_numeric_expressions": []
+        }
+      },
+      "requires_human_review": true,
+      "is_stale": false,
+      "stale_reason": null,
+      "grounding_check": {
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ],
+        "surface_flags_detected": true,
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Sư",
+          "ĐH"
+        ],
+        "unseen_numeric_expressions": []
+      },
+      "created_at": "2026-11-20T20:51:31"
+    },
+    "method_c_guided": {
+      "run_id": 9,
+      "meeting_id": 1,
+      "method": "method_c_guided",
+      "requested_method": "method_c_guided",
+      "effective_method": "method_c_guided_vit5",
+      "is_fallback": false,
+      "fallback_reason": null,
+      "classifier_state": "rules_unvalidated",
+      "model_name": "VietAI/vit5-base-vietnews-summarization",
+      "status": "COMPLETED",
+      "error_message": null,
+      "display_summary": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có. Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+      "generated_summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+      "edited_summary": null,
+      "effective_summary": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý. Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm. Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu. Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có. Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt. Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026. Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026. Không cần đưa dữ liệu địa lý vào bản đầu tiên. Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán. Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+      "decisions": [
+        {
+          "id": "seg:5:0-50",
+          "segment_id": 5,
+          "speaker": "Tuấn",
+          "time_range": "[00:12 - 00:14]",
+          "start": 12.0,
+          "end": 14.5,
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "confidence_warning": "Câu quyết định dự đoán, cần xác nhận; chưa phân giải thay/hủy."
+        },
+        {
+          "id": "seg:9:0-56",
+          "segment_id": 9,
+          "speaker": "Phương",
+          "time_range": "[00:24 - 00:26]",
+          "start": 24.0,
+          "end": 26.5,
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "confidence_warning": "Câu quyết định dự đoán, cần xác nhận; chưa phân giải thay/hủy."
+        },
+        {
+          "id": "seg:13:0-57",
+          "segment_id": 13,
+          "speaker": "Hà",
+          "time_range": "[00:36 - 00:38]",
+          "start": 36.0,
+          "end": 38.5,
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "confidence_warning": "Câu quyết định dự đoán, cần xác nhận; chưa phân giải thay/hủy."
+        }
+      ],
+      "action_items": [
+        {
+          "id": 1,
+          "assignee": "Tuấn",
+          "task": "Chuyển lược đồ dữ liệu sang MySQL",
+          "deadline_raw": "20/11/2026",
+          "deadline_date": null,
+          "status": "TODO"
+        }
+      ],
+      "source_units": [
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 11.5,
+          "prediction": {
+            "label": "THAO_LUAN",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 1.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.350411201731641,
+          "segment_id": 4,
+          "selection_reason": "adjacent_context",
+          "sequence_order": 3,
+          "speaker": "Hà",
+          "start": 9.0,
+          "text": "PostgreSQL có thể phù hợp nếu sau này cần dữ liệu địa lý.",
+          "unit_id": "seg:4:0-57"
+        },
+        {
+          "char_end": 50,
+          "char_start": 0,
+          "end": 14.5,
+          "prediction": {
+            "label": "QUYET_DINH",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 1.0,
+              "THAO_LUAN": 0.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.7185888638371252,
+          "segment_id": 5,
+          "selection_reason": "ranked",
+          "sequence_order": 4,
+          "speaker": "Tuấn",
+          "start": 12.0,
+          "text": "Trước mắt nhóm chọn PostgreSQL cho bản thử nghiệm.",
+          "unit_id": "seg:5:0-50"
+        },
+        {
+          "char_end": 76,
+          "char_start": 0,
+          "end": 17.5,
+          "prediction": {
+            "label": "THAO_LUAN",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 1.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.33234459346412426,
+          "segment_id": 6,
+          "selection_reason": "adjacent_context",
+          "sequence_order": 5,
+          "speaker": "Phương",
+          "start": 15.0,
+          "text": "Tuy nhiên tài khoản máy chủ trường không cho cài thêm dịch vụ cơ sở dữ liệu.",
+          "unit_id": "seg:6:0-76"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 23.5,
+          "prediction": {
+            "label": "THAO_LUAN",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 1.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.27666512826521644,
+          "segment_id": 8,
+          "selection_reason": "adjacent_context",
+          "sequence_order": 7,
+          "speaker": "Tuấn",
+          "start": 21.0,
+          "text": "Nếu dùng MySQL thì nhóm có thể dùng ngay dịch vụ hiện có.",
+          "unit_id": "seg:8:0-57"
+        },
+        {
+          "char_end": 56,
+          "char_start": 0,
+          "end": 26.5,
+          "prediction": {
+            "label": "QUYET_DINH",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 1.0,
+              "THAO_LUAN": 0.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.8393316296539063,
+          "segment_id": 9,
+          "selection_reason": "reserved_QUYET_DINH",
+          "sequence_order": 8,
+          "speaker": "Phương",
+          "start": 24.0,
+          "text": "Nhóm đổi sang MySQL và hủy lựa chọn PostgreSQL vừa chốt.",
+          "unit_id": "seg:9:0-56"
+        },
+        {
+          "char_end": 61,
+          "char_start": 0,
+          "end": 29.5,
+          "prediction": {
+            "label": "GIAO_VIEC",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 1.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 0.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.817240687339157,
+          "segment_id": 10,
+          "selection_reason": "reserved_GIAO_VIEC",
+          "sequence_order": 9,
+          "speaker": "Hà",
+          "start": 27.0,
+          "text": "Tuấn chuyển lược đồ dữ liệu sang MySQL trước ngày 20/11/2026.",
+          "unit_id": "seg:10:0-61"
+        },
+        {
+          "char_end": 59,
+          "char_start": 0,
+          "end": 32.5,
+          "prediction": {
+            "label": "GIAO_VIEC",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 1.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 0.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.6143561445778501,
+          "segment_id": 11,
+          "selection_reason": "adjacent_context",
+          "sequence_order": 10,
+          "speaker": "Tuấn",
+          "start": 30.0,
+          "text": "Phương kiểm tra truy vấn thống kê vé trước ngày 23/11/2026.",
+          "unit_id": "seg:11:0-59"
+        },
+        {
+          "char_end": 46,
+          "char_start": 0,
+          "end": 35.5,
+          "prediction": {
+            "label": "THAO_LUAN",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 1.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.37727272727272726,
+          "segment_id": 12,
+          "selection_reason": "reserved_THAO_LUAN",
+          "sequence_order": 11,
+          "speaker": "Phương",
+          "start": 33.0,
+          "text": "Không cần đưa dữ liệu địa lý vào bản đầu tiên.",
+          "unit_id": "seg:12:0-46"
+        },
+        {
+          "char_end": 57,
+          "char_start": 0,
+          "end": 38.5,
+          "prediction": {
+            "label": "QUYET_DINH",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 1.0,
+              "THAO_LUAN": 0.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.7305633100996429,
+          "segment_id": 13,
+          "selection_reason": "ranked",
+          "sequence_order": 12,
+          "speaker": "Hà",
+          "start": 36.0,
+          "text": "Bản đầu chỉ quản lý đăng ký, vé và trạng thái thanh toán.",
+          "unit_id": "seg:13:0-57"
+        },
+        {
+          "char_end": 68,
+          "char_start": 0,
+          "end": 41.5,
+          "prediction": {
+            "label": "THAO_LUAN",
+            "method": "rules_v1",
+            "probabilities": {
+              "GIAO_VIEC": 0.0,
+              "KHAC": 0.0,
+              "QUYET_DINH": 0.0,
+              "THAO_LUAN": 1.0
+            },
+            "probability_kind": "one_hot_rule_decision_not_calibrated"
+          },
+          "score": 0.2750404878695175,
+          "segment_id": 14,
+          "selection_reason": "adjacent_context",
+          "sequence_order": 13,
+          "speaker": "Tuấn",
+          "start": 39.0,
+          "text": "Có nên lưu thông tin thẻ ngân hàng ngay trong bảng người dùng không?",
+          "unit_id": "seg:14:0-68"
+        }
+      ],
+      "metrics": {
+        "compatibility_preview": false,
+        "count_unit": "vit5_token",
+        "generation": {
+          "config": {
+            "cache_dir": "C:\\Users\\ADMIN\\Documents\\Codex\\2026-11-16\\https-github-com-groupnlp1-doanchuyennghanh2-https\\work\\phase4-model-cache",
+            "device": "cpu",
+            "local_files_only": true,
+            "max_input_tokens": 512,
+            "max_new_tokens": 128,
+            "max_reduce_rounds": 6,
+            "model_name": "VietAI/vit5-base-vietnews-summarization",
+            "num_beams": 4,
+            "revision": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3"
+          },
+          "generation_seconds": 2.277308400000038,
+          "input_unit_ids": [
+            "seg:4:0-57",
+            "seg:5:0-50",
+            "seg:6:0-76",
+            "seg:8:0-57",
+            "seg:9:0-56",
+            "seg:10:0-61",
+            "seg:11:0-59",
+            "seg:12:0-46",
+            "seg:13:0-57",
+            "seg:14:0-68"
+          ],
+          "limitations": [
+            "Input unit IDs indicate model input, not verified sentence-level evidence.",
+            "News-trained model; factuality and meeting-domain performance need human evaluation."
+          ],
+          "method": "vit5",
+          "model_commit": "a54febd011c0a39ce49ceacd9225e63ef3a73ad3",
+          "model_load_seconds": 0.33670919999985927,
+          "summary": "Trường ĐH Ngân hàng TP. HCM cho biết nhóm sẽ chuyển dữ liệu từ PostgreSQL sang mẫu thử nghiệm .",
+          "summary_token_count": 25,
+          "trace": [
+            {
+              "chunks": 1,
+              "input_tokens": 188,
+              "level": 0,
+              "output_tokens": 25
+            }
+          ]
+        },
+        "grounding_check": {
+          "factuality_verified": false,
+          "limitations": [
+            "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+            "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+          ],
+          "surface_flags_detected": true,
+          "unseen_capitalized_spans": [
+            "HCM",
+            "TP",
+            "Trường ĐH Ngân",
+            "ĐH"
+          ],
+          "unseen_numeric_expressions": []
+        },
+        "selected_token_count": 188,
+        "selector_config": {
+          "action_overlap_weight": 0.15,
+          "action_weight": 0.4,
+          "centrality_weight": 0.35,
+          "context_radius": 1,
+          "correction_bonus": 0.2,
+          "decision_weight": 0.4,
+          "other_penalty": 0.2,
+          "token_budget": 192
+        }
+      },
+      "requires_human_review": true,
+      "is_stale": false,
+      "stale_reason": null,
+      "grounding_check": {
+        "factuality_verified": false,
+        "limitations": [
+          "Surface checks miss swapped assignees, negation, dates written in words and unsupported relations.",
+          "A flag may be a valid paraphrase/normalization; no flag does not mean factual correctness."
+        ],
+        "surface_flags_detected": true,
+        "unseen_capitalized_spans": [
+          "HCM",
+          "TP",
+          "Trường ĐH Ngân",
+          "ĐH"
+        ],
+        "unseen_numeric_expressions": []
+      },
+      "created_at": "2026-11-20T20:51:34"
+    }
+  },
+  "notice": "Lifecycle verification only. Source transcript is synthetic; silent WAV does not test ASR or academic summarization quality."
+}

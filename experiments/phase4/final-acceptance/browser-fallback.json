@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "fallback_alert_visible",
+    "requested_B_actual_A_visible",
+    "generated_output_absence_visible",
+    "phase4_mobile_no_overflow"
+  ]
+}

@@ -1,8 +1,12 @@
 import os
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
-import torch
-from pyannote.audio import Pipeline
+try:
+    import torch
+    from pyannote.audio import Pipeline
+except ImportError:
+    torch = None
+    Pipeline = None
 
 from backend.core.config import HF_TOKEN
 from backend.pipeline.audio_utils import convert_to_wav_16k_mono, get_audio_info
@@ -21,20 +25,41 @@ def get_diarization_pipeline(
     """
     global _cached_diarization_pipeline
 
+    if Pipeline is None:
+        raise RuntimeError("Thư viện 'pyannote.audio' chưa được cài đặt trong môi trường Python này.")
+
     if _cached_diarization_pipeline is not None:
         return _cached_diarization_pipeline
 
-    auth_token = token or HF_TOKEN
-    if not auth_token:
-        raise ValueError(
-            "Không tìm thấy Hugging Face Token! Vui lòng thiết lập HF_TOKEN trong file .env."
+    local_dir = Path(__file__).resolve().parents[2] / "models" / "pyannote"
+    local_config = local_dir / "speaker-diarization-3.1" / "config.yaml"
+    if local_config.is_file():
+        import yaml
+        from pyannote.audio.pipelines import SpeakerDiarization
+        config = yaml.safe_load(local_config.read_text(encoding="utf-8"))
+        params = dict(config["pipeline"]["params"])
+        for key, name in (("segmentation", "segmentation-3.0"),
+                          ("embedding", "wespeaker-voxceleb-resnet34-LM")):
+            checkpoint = local_dir / name / "pytorch_model.bin"
+            if not checkpoint.is_file():
+                raise FileNotFoundError(f"Thiếu trọng số model local: {checkpoint}")
+            params[key] = str(checkpoint)
+        print("-> Đang nạp Pyannote từ models/pyannote trên máy...")
+        # Explicitly allow only the metadata classes in these Pyannote checkpoints.
+        from torch.torch_version import TorchVersion
+        from pyannote.audio.core.task import Specifications, Problem, Resolution
+        with torch.serialization.safe_globals([TorchVersion, Specifications, Problem, Resolution]):
+            pipeline = SpeakerDiarization(**params)
+        pipeline.instantiate(config["params"])
+    else:
+        auth_token = token or HF_TOKEN
+        if not auth_token:
+            raise ValueError("Thiếu model local và HF_TOKEN để tải Pyannote.")
+        pipeline = Pipeline.from_pretrained(
+            "pyannote/speaker-diarization-3.1", use_auth_token=auth_token.strip()
         )
-
-    print("-> Đang tải mô hình phân đoạn người nói: pyannote/speaker-diarization-3.1...")
-    pipeline = Pipeline.from_pretrained(
-        "pyannote/speaker-diarization-3.1",
-        use_auth_token=auth_token.strip()
-    )
+        if pipeline is None:
+            raise RuntimeError("Không nạp được Pyannote; kiểm tra quyền tải model.")
 
     # Chọn thiết bị chạy (Ưu tiên GPU CUDA nếu có, fallback về CPU)
     if device is None:
