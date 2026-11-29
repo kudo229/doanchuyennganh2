@@ -45,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const nerLoadingIndicator = document.getElementById('nerLoadingIndicator');
     const actionItemsTableBody = document.getElementById('actionItemsTableBody');
     const actionItemsEmptyHint = document.getElementById('actionItemsEmptyHint');
+    const actionItemsPlaceholder = document.getElementById('actionItemsPlaceholder');
+    const phase4TransitionCard = document.getElementById('phase4TransitionCard');
 
     // Summary & Decisions (Giai đoạn 4)
     const summarySection = document.getElementById('summarySection');
@@ -74,9 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const notifyMeeting = () => window.dispatchEvent(new CustomEvent('meeting:opened',{detail:{meetingId:currentMeetingId}}));
     window.meetingWorkspace={getSelectedFile:()=>currentSelectedFile,getMeetingId:()=>currentMeetingId,
         refresh:id=>window.loadMeetingDetails(id),refreshList:()=>loadUserMeetings(currentUser.id),reset:()=>{
-        window.phase4Summary.clear();meetingLoadSerial++;currentMeetingId=null;currentSelectedFile=null;audioInput.value='';audioPlayer.pause();audioPlayer.removeAttribute('src');audioPlayer.load();
-        sessionStorage.removeItem('last_upload_result');audioHome.after(audioPreviewSection);audioPreviewSection.style.display='none';
-        resultBox.style.display='none';hideStatus();transcriptSection.style.display='none';actionItemsSection.style.display='none';summarySection.style.display='none';
+        window.phase4Summary?.clear?.();meetingLoadSerial++;currentMeetingId=null;currentSelectedFile=null;audioInput.value='';audioPlayer.pause();audioPlayer.removeAttribute('src');audioPlayer.load();
+        sessionStorage.removeItem('last_upload_result');if (audioHome && audioHome.parentNode) audioHome.after(audioPreviewSection);audioPreviewSection.style.display='none';
+        resultBox.style.display='none';hideStatus();transcriptSection.style.display='none';actionItemsSection.style.display='none';if (summarySection) summarySection.style.display='none';
+        if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'block';
+        if (phase4TransitionCard) phase4TransitionCard.style.display = 'none';
         selectedFileName.textContent='MP3, WAV, M4A, AAC, FLAC hoặc OGG';notifyMeeting();
     }};
     let lastActiveBubble = null;
@@ -139,9 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        audioHome.after(audioPreviewSection);
-        if(audioPlayer.src.startsWith('blob:')) URL.revokeObjectURL(audioPlayer.src);
-        window.phase4Summary.clear();meetingLoadSerial++;
+        if (audioHome && audioHome.parentNode) {
+            audioHome.after(audioPreviewSection);
+        }
+        if (audioPlayer.src && audioPlayer.src.startsWith('blob:')) {
+            URL.revokeObjectURL(audioPlayer.src);
+        }
+        window.phase4Summary?.clear?.();
+        meetingLoadSerial++;
         currentSelectedFile = file;
         currentMeetingId = null;
         notifyMeeting();
@@ -157,11 +166,28 @@ document.addEventListener('DOMContentLoaded', () => {
         aiActionBox.style.display = 'none';
         transcriptSection.style.display = 'none';
         actionItemsSection.style.display = 'none';
-        summarySection.style.display = 'none';
+        if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'block';
+        if (phase4TransitionCard) phase4TransitionCard.style.display = 'none';
+        if (summarySection) summarySection.style.display = 'none';
     }
 
+    // Reset giá trị file input khi click để có thể chọn lại cùng 1 file
+    audioInput.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audioInput.value = null;
+    });
+
     audioInput.addEventListener('change', (e) => {
-        handleFileSelect(e.target.files[0]);
+        if (e.target.files && e.target.files.length > 0) {
+            handleFileSelect(e.target.files[0]);
+        }
+    });
+
+    // Bấm vào bất kỳ đâu trong khung dropZone để mở file picker
+    dropZone.addEventListener('click', (e) => {
+        if (e.target !== audioInput) {
+            audioInput.click();
+        }
     });
 
     dropZone.addEventListener('dragover', (e) => {
@@ -189,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         uploadBtn.disabled = true;
-        showStatus('Đang tải file lên máy chủ FastAPI và lưu vào MySQL...', 'info');
+        showStatus('Đang tải file lên máy chủ FastAPI và lưu vào MySQL (Giai đoạn 1)...', 'info');
 
         const formData = new FormData();
         formData.append('file', currentSelectedFile);
@@ -207,7 +233,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             currentMeetingId = data.data.meeting_id;
-                notifyMeeting();
+            sessionStorage.setItem('meeting_ai_current_id', currentMeetingId);
+            notifyMeeting();
             if (summarySection) summarySection.style.display = 'none';
             sessionStorage.setItem('last_upload_result', JSON.stringify(data));
             showStatus(`✓ Tải lên thành công! Cuộc họp #${data.data.meeting_id} đã được lưu an toàn trong MySQL.`, 'success');
@@ -215,11 +242,15 @@ document.addEventListener('DOMContentLoaded', () => {
             renderMeetingCard(data.data);
 
             aiActionBox.style.display = 'block';
-            startAiBtn.textContent = '🎙️ Bắt đầu bóc băng & Nhận diện người nói';
+            startAiBtn.disabled = false;
+            startAiBtn.textContent = '🎙️ Bắt đầu bóc băng & Nhận diện người nói (Giai đoạn 2)';
             transcriptSection.style.display = 'none';
             actionItemsSection.style.display = 'none';
+            if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'block';
+            if (phase4TransitionCard) phase4TransitionCard.style.display = 'none';
 
             loadUserMeetings(currentUser.id);
+            document.getElementById('stage2Card')?.scrollIntoView({ behavior: 'smooth' });
 
         } catch (error) {
             showStatus(`Thất bại: ${error.message}`, 'error');
@@ -229,10 +260,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     function renderMeetingCard(meeting) {
-        resultBox.style.display='block';resultBox.replaceChildren();
-        const title=document.createElement('strong');title.textContent=meeting.filename||'Âm thanh cuộc họp';
-        const info=document.createElement('span');const labels={UPLOADED:'Đã tải lên · Chưa xử lý',PROCESSING:'Đang xử lý bản chép lời',COMPLETED:'Đã có bản chép lời',FAILED:'Bước bóc băng chưa hoàn thành'};
-        info.textContent=' · '+(labels[meeting.db_status]||'Đã lưu âm thanh');resultBox.append(title,info);
+        resultBox.style.display = 'block';
+        const mid = meeting.meeting_id || meeting.id;
+        const status = meeting.db_status || meeting.status || 'UPLOADED';
+        resultBox.innerHTML = `
+            <div class="meeting-success-card">
+                <h3>🎉 Cuộc họp #${mid} đã lưu vào MySQL thành công! (Giai đoạn 1 hoàn tất)</h3>
+                <div class="meeting-details-grid">
+                    <div><strong>Mã cuộc họp:</strong> <span class="badge badge-primary">#${mid}</span></div>
+                    <div><strong>Tên file:</strong> ${escapeHtml(meeting.filename || 'Audio')}</div>
+                    <div><strong>Dung lượng:</strong> ${meeting.size_mb ? meeting.size_mb + ' MB' : '-'}</div>
+                    <div><strong>Trạng thái CSDL:</strong> <span class="badge badge-success">${status}</span></div>
+                </div>
+                <p class="next-step-hint">👉 <em>Bước tiếp theo: Bấm nút <strong>"🎙️ Bắt đầu bóc băng &amp; Nhận diện người nói (Giai đoạn 2)"</strong> bên dưới để tiếp tục!</em></p>
+            </div>
+        `;
     }
 
     // ==================== GIAI ĐOẠN 2: BÓC BĂNG AI & ĐỒNG BỘ ÂM THANH ====================
@@ -247,7 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
         showStatus(`Đang thực thi bóc băng & tách người nói cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
-            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/transcribe?model_size=small&device=cpu`, {
+            const speakerMode = document.getElementById('pipelineSpeaker')?.value || 'auto';
+            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/transcribe?model_size=small&device=cpu&speaker_mode=${speakerMode}`, {
                 method: 'POST'
             });
 
@@ -256,16 +299,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 throw new Error(formatApiError(resJson, 'Lỗi trong quá trình bóc băng AI.'));
             }
 
-            showStatus(`✓ Bóc băng & nhận diện người nói thành công cho cuộc họp #${currentMeetingId}!`, 'success');
+            showStatus(`✓ Bóc băng & nhận diện người nói thành công cho cuộc họp #${currentMeetingId}! (Giai đoạn 2 hoàn tất)`, 'success');
 
             renderTranscript(resJson.data);
 
             actionItemsSection.style.display = 'block';
+            if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'none';
             renderActionItems(resJson.data.actions || []);
-            if (summarySection && (resJson.data.segments || []).length > 0) {
-                summarySection.style.display = 'block';
-                loadMeetingSummary(currentMeetingId);
-            }
+            if (phase4TransitionCard) phase4TransitionCard.style.display = 'flex';
 
             transcriptSection.scrollIntoView({ behavior: 'smooth' });
             loadUserMeetings(currentUser.id);
@@ -466,9 +507,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const actions = resJson.data?.actions || [];
             renderActionItems(actions);
 
-            showStatus(`Đã trích ${actions.length} công việc. Hãy kiểm tra người phụ trách và thời hạn.`, 'success');
-            loadMeetingSummary(currentMeetingId);
-            actionItemsSection.scrollIntoView({ behavior: 'smooth' });
+            showStatus(`✓ Đã bóc tách thành công ${actions.length} công việc! (Giai đoạn 3 hoàn tất)`, 'success');
+            if (phase4TransitionCard) phase4TransitionCard.style.display = 'flex';
+            document.getElementById('phase4TransitionCard')?.scrollIntoView({ behavior: 'smooth' });
 
         } catch (err) {
             showStatus(`Bóc tách việc thất bại: ${err.message}`, 'error');
@@ -697,6 +738,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const meeting = res.data;
             if(ticket!==meetingLoadSerial)return;
             currentMeetingId = meeting.id;
+            sessionStorage.setItem('meeting_ai_current_id', meeting.id);
             currentSelectedFile = null;
             notifyMeeting();
 
@@ -720,23 +762,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 renderTranscript(meeting);
                 dialogueList.before(audioPreviewSection);
                 aiActionBox.style.display = 'block';
-                startAiBtn.textContent = '🔄 Bóc băng lại bằng AI';
+                startAiBtn.textContent = '🔄 Bóc băng lại bằng AI (Giai đoạn 2)';
 
                 actionItemsSection.style.display = 'block';
+                if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'none';
                 renderActionItems(meeting.actions || []);
 
-                if (summarySection) {
-                    summarySection.style.display = 'block';
-                    loadMeetingSummary(meeting.id);
-                }
-
+                if (phase4TransitionCard) phase4TransitionCard.style.display = 'flex';
+                if (summarySection) summarySection.style.display = 'none';
 
             } else {
-                audioHome.after(audioPreviewSection);
+                if (audioHome && audioHome.parentNode) {
+                    audioHome.after(audioPreviewSection);
+                }
                 aiActionBox.style.display = 'block';
-                startAiBtn.textContent = '🎙️ Bắt đầu bóc băng & Nhận diện người nói';
+                startAiBtn.textContent = '🎙️ Bắt đầu bóc băng & Nhận diện người nói (Giai đoạn 2)';
                 transcriptSection.style.display = 'none';
                 actionItemsSection.style.display = 'none';
+                if (actionItemsPlaceholder) actionItemsPlaceholder.style.display = 'block';
+                if (phase4TransitionCard) phase4TransitionCard.style.display = 'none';
                 if (summarySection) summarySection.style.display = 'none';
             }
             window.dispatchEvent(new CustomEvent('meeting:loaded',{detail:meeting}));

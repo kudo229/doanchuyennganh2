@@ -1,0 +1,33 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - search_transcript
+  - ask_task
+
+entities:
+  - topic
+  - person
+
+slots:
+  topic:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: topic
+  person:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: person
+
+responses:
+  utter_greet:
+    - text: "Xin chào! Tôi là Trợ lý Cuộc họp. Bạn có thể hỏi tôi về kịch bản cuộc họp hoặc công việc của từng người!"
+  utter_goodbye:
+    - text: "Tạm biệt bạn! Hẹn gặp lại trong cuộc họp tiếp theo."
+
+actions:
+  - action_search_transcript
+  - action_ask_task

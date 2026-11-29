@@ -1,0 +1,22 @@
+version: "3.1"
+
+stories:
+  - story: Tra cứu kịch bản và sau đó hỏi việc
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: search_transcript
+      - action: action_search_transcript
+      - intent: ask_task
+      - action: action_ask_task
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - story: Hỏi trực tiếp công việc và chào tạm biệt
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: ask_task
+      - action: action_ask_task
+      - intent: goodbye
+      - action: utter_goodbye

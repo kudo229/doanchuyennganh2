@@ -1,0 +1,3 @@
+# Cấu hình webhook để Rasa Core giao tiếp với Rasa Action Server (actions/actions.py)
+action_endpoint:
+  url: "http://localhost:5055/webhook"

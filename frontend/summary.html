@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giai đoạn 4: Biên Bản Tóm Tắt & Báo Cáo Mô Hình - Meeting AI</title>
+    <link rel="stylesheet" href="style.css?v=2.4">
+    <link rel="stylesheet" href="workspace.css?v=2.4">
+    <link rel="stylesheet" href="rasa-chatbot.css?v=1.1">
+    <style>
+        .stage-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .stage-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+        .stage-header p {
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .phase-nav-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 6px;
+            align-items: center;
+        }
+        .phase-nav-tabs .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .phase-nav-tabs .nav-btn.active, .phase-nav-tabs .nav-btn.btn-primary {
+            background: #ffffff;
+            color: #6d28d9;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .phase-nav-tabs .nav-btn:hover:not(.active):not(.btn-primary) {
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .subtab-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .summary-subcard {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+        }
+        .summary-subcard h4 {
+            margin: 0 0 10px;
+            font-size: 1rem;
+            color: #1e293b;
+        }
+        #summaryDisplayText {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: #334155;
+            white-space: pre-wrap;
+        }
+        #summaryEditTextarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            border: 1.5px solid #6366f1;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="workspace-shell">
+        <!-- SIDEBAR -->
+        <aside class="workspace-sidebar">
+            <a href="workspace.html" class="workspace-brand">
+                <span class="brand-mark">m<span>✦</span></span>
+                <div>
+                    <strong>meeting<span>ai</span></strong>
+                    <small>Đồ án NLP Cuộc Họp</small>
+                </div>
+            </a>
+
+            <div class="sidebar-label">
+                <span>CHỌN CUỘC HỌP ĐỂ TÓM TẮT</span>
+                <div id="refreshSlot">
+                    <button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary" title="Làm mới danh sách">↻</button>
+                </div>
+            </div>
+
+            <label class="meeting-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="meetingSearch" type="search" placeholder="Tìm cuộc họp…" aria-label="Tìm cuộc họp">
+            </label>
+
+            <div id="meetingListSlot">
+                <div id="userMeetingsList" class="user-meetings-container">
+                    <p class="empty-hint">Chưa có cuộc họp nào.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <span class="local-dot"></span>
+                <div>
+                    <strong>Giai đoạn 4 &amp; Mô hình</strong>
+                    <small>TF-IDF + Logistic Regression</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW -->
+        <main class="workspace-main">
+            <!-- TOPBAR NAVBAR -->
+            <nav class="navbar workspace-topbar">
+                <div class="nav-brand">
+                    <div class="phase-nav-tabs">
+                        <button id="navPhase123Btn" class="nav-btn" title="Quay lại giao diện xử lý Giai đoạn 1 - 2 - 3">
+                            🎙️ Giai đoạn 1 - 2 - 3 (Chép lời &amp; Bóc việc)
+                        </button>
+                        <button id="navPhase4Btn" class="nav-btn btn-primary" title="Đang ở trang tóm tắt biên bản và báo cáo mô hình">
+                            📝 Giai đoạn 4: Biên bản &amp; Mô hình AI
+                        </button>
+                    </div>
+                </div>
+
+                <div class="nav-user" id="navUserSection">
+                    <span id="navRoleBadge" class="badge badge-user">Thành Viên (User)</span>
+                    <span id="navUserGreeting" class="user-greeting">Xin chào, Thành Viên</span>
+                    <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị &amp; Thống Kê</button>
+                    <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
+                </div>
+            </nav>
+
+            <!-- CONTENT -->
+            <div class="workspace-content phase56-dashboard" style="padding-top: 24px;">
+                <!-- HEADER INTRO -->
+                <header class="workspace-intro" style="margin-bottom: 20px;">
+                    <div>
+                        <span class="eyebrow">PHÂN HỆ GIAI ĐOẠN 4 &amp; BÁO CÁO MÔ HÌNH NLP</span>
+                        <h1 style="font-size: 1.6rem; margin: 4px 0 8px;">Tạo Biên Bản Tóm Tắt &amp; Đánh Giá Mô Hình AI</h1>
+                        <p style="color: #64748b; font-size: 0.95rem; margin: 0;">
+                            Áp dụng mô hình <strong>TF-IDF + Logistic Regression</strong> để phân loại câu quan trọng, tạo biên bản trích xuất có câu nguồn, xuất file Word và xem báo cáo thực nghiệm.
+                        </p>
+                    </div>
+                    <span class="workspace-draft" style="font-size: 0.85rem; padding: 6px 14px;">TF-IDF + Classifier</span>
+                </header>
+
+                <!-- STATUS MESSAGE -->
+                <div id="summaryLocalStatus" style="font-size: 0.9rem; font-weight: 500; margin-bottom: 12px;"></div>
+
+                <!-- CARD THÔNG TIN CUỘC HỌP ĐANG CHỌN -->
+                <div id="meetingInfoCard" class="stage-card" style="display: none; background: #faf5ff; border: 1.5px solid #e9d5ff; padding: 18px 22px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                        <div>
+                            <h3 id="meetingTitleText" style="margin: 0 0 6px; color: #6b21a8; font-size: 1.15rem;">Đang chọn: Cuộc họp</h3>
+                            <div id="meetingMetaDetails" style="font-size: 0.88rem; color: #7e22ce;"></div>
+                        </div>
+                        <a href="workspace.html" class="btn btn-sm btn-secondary" style="font-size: 0.85rem;">
+                            ⬅️ Quay lại xem kịch bản (GĐ 1-2-3)
+                        </a>
+                    </div>
+                    <div style="margin-top: 12px; padding-top: 10px; border-top: 1px dashed #d8b4fe;">
+                        <span style="font-size: 0.82rem; font-weight: 600; color: #6b21a8;">🎧 Audio đối chứng câu nguồn:</span>
+                        <audio id="audioPlayer" controls style="width: 100%; height: 36px; margin-top: 6px;"></audio>
+                    </div>
+                </div>
+
+                <!-- TABS SWITCHER -->
+                <div class="subtab-group">
+                    <button id="tabSummaryBtn" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.92rem;">
+                        📝 Biên bản Cuộc họp (Giai đoạn 4)
+                    </button>
+                    <button id="tabBenchmarkBtn" class="btn btn-secondary" style="padding: 10px 20px; font-size: 0.92rem;">
+                        📊 Báo cáo Thực nghiệm Mô hình AI (Benchmark)
+                    </button>
+                </div>
+
+
+                <!-- ================================================================= -->
+                <!-- PANEL 1: BIÊN BẢN TÓM TẮT CUỘC HỌP (GIAI ĐOẠN 4) -->
+                <!-- ================================================================= -->
+                <div id="panelSummary">
+                    <div class="stage-card">
+                        <div class="stage-header">
+                            <div>
+                                <h2>Quy trình Tóm tắt Biên bản bằng TF-IDF + Logistic Regression</h2>
+                                <p>Phân loại các câu thành 4 nhóm (Thảo luận, Quyết định, Giao việc, Khác), lọc câu quan trọng và tổ chức biên bản có dẫn nguồn thời gian.</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                <button id="generateSummaryBtn" class="btn btn-primary" style="padding: 11px 22px; font-size: 0.95rem; font-weight: 700;">
+                                    📝 Tạo Biên bản Tóm tắt (Giai đoạn 4)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dropdown lịch sử tóm tắt -->
+                        <div style="display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; flex-wrap: wrap;">
+                            <label for="summaryHistorySelect" style="font-size: 0.88rem; font-weight: 600; color: #475569;">Lịch sử các lần tạo biên bản:</label>
+                            <select id="summaryHistorySelect" style="padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.88rem; max-width: 380px;"></select>
+                            <span id="summaryStatusBadge" class="badge" style="background: #e0f2fe; color: #0369a1; padding: 4px 10px;">Bản nháp AI</span>
+                        </div>
+
+                        <!-- Loading Indicator -->
+                        <div id="summaryLoadingIndicator" class="ai-loading" style="display: none; margin: 15px 0; background: #f8fafc; padding: 14px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            <div class="spinner"></div>
+                            <div>
+                                <strong>Đang phân loại câu &amp; trích chọn nội dung bằng TF-IDF + Classifier...</strong>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Mô hình đang quét các câu thoại và chọn lọc những ý quan trọng nhất.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cảnh báo Stale -->
+                        <div id="summaryStaleAlert" class="alert-box alert-warning" style="display: none; margin: 14px 0; padding: 12px 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; color: #92400e;">
+                            ⚠️ <strong>Lưu ý:</strong> Kịch bản đối thoại hoặc đầu việc đã bị chỉnh sửa sau lần tóm tắt này. Bạn nên bấm <strong>"Tạo Biên bản Tóm tắt"</strong> lại để cập nhật thông tin mới nhất.
+                        </div>
+
+                        <!-- Thông báo lỗi lần chạy trước -->
+                        <p id="summaryAttemptInfo" style="color: #b42318; font-size: 0.85rem; margin: 6px 0;"></p>
+                        <p id="summaryFallbackAlert" style="display: none; color: #92400e; background: #fff4d5; padding: 10px; border-radius: 6px; font-size: 0.85rem;"></p>
+
+                        <!-- Empty Hint khi chưa có tóm tắt -->
+                        <div id="summaryEmptyHint" class="empty-hint" style="padding: 30px; text-align: center; color: #64748b; background: #f8fafc; border-radius: 8px; border: 1px dashed #cbd5e1; margin: 15px 0;">
+                            Cuộc họp này chưa có biên bản tóm tắt. Vui lòng bấm nút <strong>"📝 Tạo Biên bản Tóm tắt (Giai đoạn 4)"</strong> ở trên để bắt đầu!
+                        </div>
+
+                        <!-- KHU VỰC HIỂN THỊ NỘI DUNG TÓM TẮT -->
+                        <div id="summaryContentBox" style="display: none; margin-top: 20px;">
+                            <!-- 1. Nội dung chính -->
+                            <div class="summary-subcard">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                                    <h4 style="margin: 0; color: #1e293b;">📌 1. Nội dung tóm tắt chính cuộc họp</h4>
+                                    <div style="display: flex; gap: 8px;">
+                                        <button id="editSummaryToggleBtn" class="btn btn-sm btn-secondary">✏️ Sửa nội dung</button>
+                                        <button id="saveSummaryEditBtn" class="btn btn-sm btn-success" style="display: none;">💾 Lưu chỉnh sửa</button>
+                                        <button id="cancelSummaryEditBtn" class="btn btn-sm btn-outline-secondary" style="display: none;">Hủy</button>
+                                    </div>
+                                </div>
+
+                                <div id="summaryDisplayText"></div>
+                                <textarea id="summaryEditTextarea" rows="7" style="display: none; margin-top: 10px;"></textarea>
+
+                                <div id="summaryMetaInfo" style="margin-top: 12px; font-size: 0.82rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
+                                    <span id="summaryMetaMethod">Phương pháp: TF-IDF + Logistic Regression</span> |
+                                    <span id="summaryMetaTime">Thời gian tạo: --</span> |
+                                    <span style="color: #d97706;">⚠️ Bản trích xuất cần con người kiểm tra</span>
+                                </div>
+                            </div>
+
+                            <!-- 2. Quyết định cần xác nhận -->
+                            <div class="summary-subcard">
+                                <h4 style="margin: 0 0 8px; color: #1e293b;">⚖️ 2. Quyết định được nhận diện trong cuộc họp</h4>
+                                <p style="font-size: 0.82rem; color: #64748b; margin-bottom: 10px;">
+                                    Các câu được mô hình phân loại gán nhãn quyết định. Bấm nút thời gian để nghe lại audio kiểm chứng.
+                                </p>
+                                <ul id="summaryDecisionsList" style="list-style: none; padding-left: 0; margin: 0;"></ul>
+                                <div id="summaryNoDecisionsHint" style="display: none; color: #94a3b8; font-style: italic; font-size: 0.88rem;">
+                                    Không phát hiện câu quyết định rõ ràng nào trong kịch bản.
+                                </div>
+                            </div>
+
+                            <!-- 3. Bảng chụp công việc tại thời điểm tóm tắt -->
+                            <div class="summary-subcard">
+                                <h4 style="margin: 0 0 8px; color: #1e293b;">📋 3. Bảng công việc tại thời điểm lập biên bản</h4>
+                                <div id="summaryActionItemsDisplay" style="font-size: 0.9rem; line-height: 1.6; color: #334155;"></div>
+                            </div>
+
+                            <!-- 4. Danh sách câu nguồn trích xuất -->
+                            <details class="summary-subcard" style="cursor: pointer;">
+                                <summary style="font-weight: 600; color: #475569; font-size: 0.95rem;">
+                                    🔍 4. Danh sách các câu thoại nguồn (Bấm để mở rộng và nghe lại)
+                                </summary>
+                                <ol id="summarySourceList" style="margin-top: 12px; padding-left: 20px; font-size: 0.88rem; line-height: 1.6;"></ol>
+                            </details>
+
+                            <!-- 5. Thông tin kỹ thuật mô hình -->
+                            <div style="font-size: 0.82rem; color: #64748b; margin-top: 10px;">
+                                <span id="summaryClassifierInfo"></span>
+                            </div>
+
+                            <!-- XUẤT FILE WORD (.DOCX) -->
+                            <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 10px; padding: 20px; margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                                <div>
+                                    <strong style="color: #166534; font-size: 1.05rem; display: block;">Xuất Biên Bản Cuộc Họp Hoàn Chỉnh Ra File Word</strong>
+                                    <span style="font-size: 0.85rem; color: #15803d;">File Word (.docx) chứa đầy đủ tiêu đề, thông tin cuộc họp, biên bản tóm tắt và bảng việc cần làm.</span>
+                                    <div style="margin-top: 6px;">
+                                        <label style="font-size: 0.85rem; color: #166534; cursor: pointer;">
+                                            <input type="checkbox" id="exportSources"> Kèm toàn bộ câu thoại nguồn trong file Word
+                                        </label>
+                                    </div>
+                                </div>
+                                <button id="exportWord" class="btn btn-success" style="padding: 12px 24px; font-size: 1rem; font-weight: 700; background: #16a34a; border-color: #15803d;">
+                                    📥 Tải Biên bản Word (.docx)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ================================================================= -->
+                <!-- PANEL 2: BÁO CÁO THỰC NGHIỆM & ĐÁNH GIÁ MÔ HÌNH (BENCHMARK - GĐ 6) -->
+                <!-- ================================================================= -->
+                <div id="panelBenchmark" style="display: none;">
+                    <div class="stage-card">
+                        <div class="stage-header">
+                            <div>
+                                <h2>Báo cáo Thực nghiệm &amp; Đánh giá Khoa học (Giai đoạn 6)</h2>
+                                <p>Số liệu so sánh 5 thuật toán phân loại và công cụ đo chỉ số chất lượng thực tế (WER, ROUGE, F1).</p>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <button id="benchmarkRefresh" class="btn btn-secondary">🔄 Làm mới Benchmark</button>
+                                <button id="benchmarkDownload" class="btn btn-secondary">💾 Tải Báo cáo JSON</button>
+                            </div>
+                        </div>
+
+                        <!-- Khối nội dung bảng so sánh mô hình -->
+                        <div id="benchmarkContent"></div>
+
+                        <!-- KHỐI ĐỐI CHIẾU VỚI BẢN CHUẨN (GROUND TRUTH) -->
+                        <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e2e8f0;">
+                            <h3 style="color: #1e293b; margin: 0 0 6px;">🧪 Đối chiếu Cuộc họp đang mở với Bản chuẩn (Ground Truth)</h3>
+                            <p style="font-size: 0.85rem; color: #64748b; margin: 0 0 16px;">
+                                Nhập bản chuẩn để hệ thống đo đạc chính xác WER (Whisper), ROUGE-1/2/L (Tóm tắt) và F1 (Bóc tách công việc).
+                            </p>
+
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
+                                <div>
+                                    <label style="font-weight: 600; font-size: 0.85rem; color: #334155; display: block; margin-bottom: 4px;">
+                                        1. Bản chép lời chuẩn (Đo WER):
+                                    </label>
+                                    <textarea id="referenceTranscript" rows="4" placeholder="Nhập văn bản chính xác từng câu thoại mà người nói đã phát biểu..." style="width: 100%; padding: 8px; font-size: 0.88rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+                                </div>
+                                <div>
+                                    <label style="font-weight: 600; font-size: 0.85rem; color: #334155; display: block; margin-bottom: 4px;">
+                                        2. Bản tóm tắt chuẩn (Đo ROUGE):
+                                    </label>
+                                    <textarea id="referenceSummary" rows="4" placeholder="Nhập nội dung tóm tắt mẫu đạt chuẩn do con người viết..." style="width: 100%; padding: 8px; font-size: 0.88rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 14px;">
+                                <label style="font-weight: 600; font-size: 0.85rem; color: #334155; display: block; margin-bottom: 4px;">
+                                    3. Danh sách công việc chuẩn (Đo F1 Action Items):
+                                </label>
+                                <textarea id="referenceActions" rows="3" placeholder="Mỗi dòng một công việc theo mẫu: Người phụ trách | Nội dung công việc | Hạn chót (Ví dụ: Thảo | Hoàn thiện kịch bản | 2026-11-11)" style="width: 100%; padding: 8px; font-size: 0.88rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;"></textarea>
+                                <label style="font-size: 0.82rem; color: #64748b; margin-top: 4px; display: inline-block;">
+                                    <input id="referenceNoActions" type="checkbox"> Xác nhận cuộc họp này không có công việc nào được giao
+                                </label>
+                            </div>
+
+                            <div style="display: flex; gap: 16px; align-items: center; margin-top: 14px; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 200px;">
+                                    <label style="font-size: 0.82rem; font-weight: 600; color: #334155;">Người kiểm tra / đánh giá:</label>
+                                    <input id="referenceReviewer" type="text" style="width: 100%; padding: 7px 10px; font-size: 0.85rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box;">
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 8px; margin-top: 16px;">
+                                    <label style="font-size: 0.85rem; color: #334155; cursor: pointer;">
+                                        <input id="referenceConfirmed" type="checkbox" checked> Tôi đã đối chiếu và xác nhận bản chuẩn
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 18px;">
+                                <button id="evaluateMeeting" class="btn btn-primary" style="padding: 11px 24px; font-size: 0.95rem; font-weight: 700;">
+                                    ⚡ Tính WER / ROUGE / F1 Cuộc Họp
+                                </button>
+                            </div>
+
+                            <div id="evaluationResult" style="margin-top: 15px;"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/common.js?v=2.2"></script>
+    <script src="js/summary.js?v=2.2"></script>
+    <script src="js/summary-page.js?v=2.2"></script>
+    <script src="js/rasa-chatbot.js?v=1.0"></script>
+</body>
+
+</html>

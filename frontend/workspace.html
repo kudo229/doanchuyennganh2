@@ -4,295 +4,482 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phòng Làm Việc Cuộc Họp - Meeting AI</title>
-    <link rel="stylesheet" href="style.css">
-<style>
-      #summarySection .card-header-flex {flex-wrap:wrap;gap:14px;align-items:flex-start}
-      #summarySection .card-header-flex>div {min-width:0;max-width:100%}
-      #summarySection .card-header-flex>div:first-child>div {flex-wrap:wrap}
-      #summarySection select {max-width:100%;min-width:0}
-      #summarySection #summaryStatusBadge {white-space:normal}
-      #summarySection #summaryMetaInfo {overflow-wrap:anywhere}
+    <title>Phòng Làm Việc Cuộc Họp (Giai đoạn 1 - 2 - 3) - Meeting AI</title>
+    <link rel="stylesheet" href="style.css?v=2.4">
+    <link rel="stylesheet" href="workspace.css?v=2.4">
+    <link rel="stylesheet" href="rasa-chatbot.css?v=1.1">
+    <style>
+        .step-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .step-badge.step-1 { background: #e0f2fe; color: #0284c7; }
+        .step-badge.step-2 { background: #f3e8ff; color: #7e22ce; }
+        .step-badge.step-3 { background: #fef3c7; color: #b45309; }
+        .stage-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.25s ease;
+        }
+        .stage-card:hover {
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+        .stage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .stage-header h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: #1e293b;
+        }
+        .stage-header p {
+            margin: 4px 0 0;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        .phase-nav-tabs {
+            display: inline-flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            gap: 6px;
+            align-items: center;
+        }
+        .phase-nav-tabs .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            border-radius: 9px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .phase-nav-tabs .nav-btn.active, .phase-nav-tabs .nav-btn.btn-primary {
+            background: #ffffff;
+            color: #6d28d9;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        .phase-nav-tabs .nav-btn:hover:not(.active):not(.btn-primary) {
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .meeting-success-card {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+        .meeting-success-card h3 {
+            color: #166534;
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+        }
+        .meeting-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            font-size: 0.88rem;
+            color: #1e293b;
+        }
+        .next-step-hint {
+            margin: 12px 0 0;
+            font-size: 0.88rem;
+            color: #15803d;
+            font-weight: 500;
+        }
+        .next-phase-banner {
+            background: linear-gradient(135deg, #f8fafc 0%, #ede9fe 100%);
+            border: 1.5px solid #ddd6fe;
+            border-radius: 14px;
+            padding: 24px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: 0 4px 16px rgba(109, 40, 217, 0.05);
+        }
+        .next-phase-banner h3 {
+            margin: 0 0 6px;
+            color: #5b21b6;
+            font-size: 1.15rem;
+        }
+        .next-phase-banner p {
+            margin: 0;
+            color: #6d28d9;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .workflow-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .workflow-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+        .workflow-chip.active {
+            background: #ede9fe;
+            border-color: #c4b5fd;
+            color: #6d28d9;
+        }
+        .workflow-chip.done {
+            background: #dcfce7;
+            border-color: #86efac;
+            color: #15803d;
+        }
     </style>
-<link rel="stylesheet" href="phase56.css">
-<link rel="stylesheet" href="workspace.css"></head>
+</head>
 
 <body>
-    <div class="workspace-shell"><aside class="workspace-sidebar"><a href="workspace.html" class="workspace-brand"><span class="brand-mark">m<span>✦</span></span><div><strong>meeting<span>ai</span></strong><small>Không gian cuộc họp</small></div></a><button id="newMeetingBtn" class="btn new-meeting" type="button">＋ Cuộc họp mới</button><div class="sidebar-label"><button type="button" id="meetingDrawerToggle" class="text-button" aria-expanded="false">Cuộc họp đã lưu ▾</button><span>CUỘC HỌP CỦA BẠN</span><div id="refreshSlot"><button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary" aria-label="Làm mới danh sách">↻</button>
-            </div></div><label class="meeting-search"><span aria-hidden="true">⌕</span><input id="meetingSearch" type="search" placeholder="Tìm cuộc họp…" aria-label="Tìm cuộc họp"></label><div id="meetingListSlot"><div id="userMeetingsList" class="user-meetings-container">
-                <p class="empty-hint">Chưa có cuộc họp nào được ghi lại.</p>
-            </div>
-        </div><p id="meetingSearchEmpty" class="muted" hidden>Không có cuộc họp phù hợp.</p><div class="sidebar-bottom"><span class="local-dot"></span><div><strong>Xử lý trên máy</strong><small>Bản nháp cần được kiểm tra</small></div></div></aside><main class="workspace-main"><nav class="navbar workspace-topbar">
-        <div class="nav-brand">
-            <span class="logo-icon">🎙️</span>
-            <div>
-                <h2>Meeting AI</h2>
-                <span class="nav-sub">Ghi chép rõ ràng. Theo dõi dễ dàng.</span>
-            </div>
-        </div>
-        <div class="nav-user" id="navUserSection">
-            <span id="navRoleBadge" class="badge badge-user">Thành Viên (User)</span>
-            <span id="navUserGreeting" class="user-greeting">Xin chào, Thành Viên</span>
-            <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị &amp; Thống Kê</button>
-            <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
-        </div>
-    </nav>
-
-    <div class="phase56-dashboard workspace-content"><div class="phase56-tabs" role="tablist" aria-label="Không gian làm việc"><button id="appTab" role="tab" aria-selected="true" class="btn btn-primary">Cuộc họp</button><button id="benchmarkTab" role="tab" aria-selected="false" class="btn btn-secondary">Báo cáo thực nghiệm</button></div><section class="card benchmark-card" id="benchmarkPanel" style="display:none"><h2>Báo cáo thực nghiệm</h2>
-<button id="benchmarkRefresh" class="btn btn-secondary">Xem / làm mới benchmark</button>
-<button id="benchmarkDownload" class="btn btn-secondary">Tải báo cáo JSON</button>
-<div id="benchmarkContent"></div>
-<h3>Đối chiếu cuộc họp đang mở</h3>
-<p>Chỉ nhập bản chuẩn đã nghe/đọc và kiểm tra. Bỏ trống loại chưa có chuẩn; điểm không có chuẩn sẽ không được tính.</p>
-<label>Bản chép lời chuẩn<textarea id="referenceTranscript" rows="3"></textarea></label>
-<label>Bản cần đối chiếu <select id="evaluationSummaryField"><option value="effective">Bản trích nguồn hoặc bản sửa đã lưu</option><option value="generated">Bản ViT5 sinh chưa xác minh</option></select></label>
-<label>Lần tóm tắt <select id="evaluationRun"><option value="">Mới nhất</option></select></label>
-<label>Bản tóm tắt chuẩn<textarea id="referenceSummary" rows="3"></textarea></label>
-<label>Công việc chuẩn mỗi dòng theo mẫu Người phụ trách | Nội dung | Hạn chót<textarea id="referenceActions" rows="3" placeholder="Thảo | Hoàn thiện kịch bản | thứ tư tuần sau"></textarea></label><label><input id="referenceNoActions" type="checkbox"> Tôi xác nhận cuộc họp không có công việc</label>
-<label>Người kiểm tra<input id="referenceReviewer" maxlength="150"></label>
-<label><input id="referenceConfirmed" type="checkbox"> Tôi đã đối chiếu và xác nhận bản chuẩn</label>
-<button id="evaluateMeeting" class="btn btn-primary">Tính WER / ROUGE / F1 công việc</button>
-<button id="evaluationHistory" class="btn btn-secondary">Xem lịch sử đối chiếu</button>
-<div id="evaluationResult" role="status"></div>
-</section>
-<div id="workflowView"><header class="workspace-intro"><div><span class="eyebrow">KHÔNG GIAN CUỘC HỌP</span><h1 id="workspaceTitle">Từ cuộc trò chuyện đến biên bản</h1><p id="workspaceSubtitle">Tập trung vào cuộc họp. Để phần ghi chép cho Meeting AI.</p></div><span class="workspace-draft">Bản nháp có câu nguồn</span></header><nav class="workflow-steps" aria-label="Quy trình cuộc họp"><button type="button" data-flow-step="1" class="current"><span>1</span><div><strong>Chọn âm thanh</strong><small>Thêm file cuộc họp</small></div></button><button type="button" data-flow-step="2"><span>2</span><div><strong>Xử lý cuộc họp</strong><small>Theo dõi từng bước</small></div></button><button type="button" data-flow-step="3"><span>3</span><div><strong>Kiểm tra &amp; xuất</strong><small>Hoàn thiện biên bản</small></div></button></nav><div id="workflowMessages"><div id="statusMessage" class="status-box" style="display: none;" role="status" aria-live="polite"></div>
-            </div><div class="card input-card" id="uploadSection">
-            <h2>Chọn âm thanh cuộc họp</h2>
-            <p class="desc">Tải file lên, nghe thử và để Meeting AI chuẩn bị biên bản cho bạn.</p>
-
-            <div class="upload-zone" id="dropZone">
-                <div class="upload-glyph" aria-hidden="true">↥</div><input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg">
-                <label for="audioInput" class="upload-btn">Chọn file âm thanh</label>
-                <p id="selectedFileName">MP3, WAV, M4A, AAC, FLAC hoặc OGG</p>
-            <p class="upload-help">hoặc kéo thả file vào đây</p></div>
-
-            <!-- Trình phát nghe trước âm thanh -->
-            <div class="audio-preview-section" id="audioPreviewSection" style="display: none;">
-                <h3>Nghe lại âm thanh</h3>
-                <audio id="audioPlayer" controls></audio>
-            </div>
-
-            <!-- Trạng thái & kết quả upload -->
-            <div id="resultBox" class="result-box" style="display: none;"></div>
-
-            <!-- Hộp kích hoạt bóc băng AI & Tách người nói -->
-            <div class="input-settings"><label class="field-label" for="pipelineSpeaker">Nội dung âm thanh</label><div id="speakerSlot"><select id="pipelineSpeaker"><option value="auto">Tự động tách người nói</option><option value="single">Một người nói / bài giảng</option></select></div><p class="field-help">Với bài giảng hoặc ghi âm cá nhân, chọn một người nói để bỏ bước tách giọng.</p></div><div class="input-actions"><div><p class="privacy-note">Âm thanh được xử lý bằng mô hình trên máy.</p><button class="text-button" id="changeAudioBtn" type="button">Chọn file khác</button></div><div id="startSlot"><button id="pipelineStart" class="btn btn-primary">Bắt đầu xử lý</button>
-</div></div></div>
-
-        <div id="pipelineSection" class="card process-card"><div class="section-heading"><div><span class="eyebrow">TIẾN ĐỘ XỬ LÝ</span><h2 id="processingTitle">Sẵn sàng khi bạn chọn âm thanh</h2></div><span class="state-pill" id="processingBadge">Chưa bắt đầu</span><button type="button" id="toggleProcessDetails" class="text-button" aria-expanded="false">Xem các bước</button></div><ol class="processing-steps" id="processingSteps"><li data-stage="normalize"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Chuẩn hóa</strong><small>Chuẩn bị âm thanh</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="asr"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Chép lời</strong><small>Nhận diện tiếng Việt</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="diarization"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Người nói</strong><small>Phân biệt các giọng</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="extract_actions"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Công việc</strong><small>Nhận việc và thời hạn</small><span class="stage-label">Chờ xử lý</span></div></li><li data-stage="summarize"><span class="stage-dot" aria-hidden="true">○</span><div><strong>Biên bản</strong><small>Chọn nội dung chính</small><span class="stage-label">Chờ xử lý</span></div></li></ol><progress id="pipelineProgress" max="100" value="0" aria-label="Mốc hoàn thành các bước"></progress><div class="process-footer"><div><p id="pipelineStatus" role="status" aria-live="polite">Chọn một file hoặc mở cuộc họp từ danh sách bên trái.</p><p class="field-help" id="processingHint">Thời gian tùy độ dài âm thanh và cấu hình máy; mốc tiến độ không phải thời gian còn lại.</p><span id="processingElapsed" class="elapsed-label"></span></div><div id="cancelSlot"><button id="pipelineCancel" class="btn btn-secondary" disabled>Dừng sau bước hiện tại</button>
-</div></div></div><section id="reviewSection"><div class="review-heading"><div><span class="eyebrow">KIỂM TRA VÀ HOÀN THIỆN</span><h2>Đối chiếu trước khi chia sẻ</h2><p class="muted">Nghe lại câu nguồn, chỉnh nội dung và tải biên bản khi đã kiểm tra.</p></div><div id="exportSlot" class="export-tools"><button id="exportWord" class="btn btn-secondary">Tải biên bản Word</button>
-<label class="export-source-label"><input id="exportSources" type="checkbox"> Kèm câu nguồn</label></div></div><div id="reviewEmpty" class="card empty-state"><span class="empty-symbol">≡</span><h3>Kết quả cuộc họp sẽ xuất hiện ở đây</h3><p>Chọn âm thanh và bắt đầu xử lý. Bạn cũng có thể mở lại cuộc họp đã lưu.</p></div><div id="mobileAudioSlot"></div><div class="mobile-review-switch" role="tablist" aria-label="Chế độ xem trên điện thoại"><button type="button" id="mobileTranscriptTab" role="tab" aria-selected="false">Bản chép lời</button><button type="button" id="mobileResultsTab" role="tab" aria-selected="true">Kết quả cuộc họp</button></div><div id="reviewGrid" class="review-grid"><div id="transcriptSlot"><div id="transcriptSection" class="card transcript-card" style="margin-top: 25px; display: none;">
-            <div class="card-header-flex">
+    <div class="workspace-shell">
+        <!-- SIDEBAR -->
+        <aside class="workspace-sidebar">
+            <a href="workspace.html" class="workspace-brand">
+                <span class="brand-mark">m<span>✦</span></span>
                 <div>
-                    <h3>Bản chép lời</h3>
-                    <p class="desc" style="margin-bottom: 0;">Bấm một đoạn để nghe lại. Đoạn đang phát được đánh dấu trong danh sách.</p>
+                    <strong>meeting<span>ai</span></strong>
+                    <small>Đồ án NLP Cuộc Họp</small>
                 </div>
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <div class="transcript-badges" id="transcriptBadges">
-                        <!-- Thống kê số lượng người nói và thời lượng -->
+            </a>
+            
+            <button id="newMeetingBtn" class="btn new-meeting" type="button">＋ Cuộc họp mới</button>
+            
+            <div class="sidebar-label">
+                <span>CUỘC HỌP CỦA BẠN</span>
+                <div id="refreshSlot">
+                    <button id="refreshMeetingsBtn" class="btn btn-sm btn-secondary" title="Làm mới danh sách">↻</button>
+                </div>
+            </div>
+
+            <label class="meeting-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="meetingSearch" type="search" placeholder="Tìm cuộc họp…" aria-label="Tìm cuộc họp">
+            </label>
+
+            <div id="meetingListSlot">
+                <div id="userMeetingsList" class="user-meetings-container">
+                    <p class="empty-hint">Chưa có cuộc họp nào được ghi lại.</p>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <span class="local-dot"></span>
+                <div>
+                    <strong>Chế độ xử lý từng bước</strong>
+                    <small>Giai đoạn 1 ➔ 2 ➔ 3 độc lập</small>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW -->
+        <main class="workspace-main">
+            <!-- TOPBAR NAVBAR -->
+            <nav class="navbar workspace-topbar">
+                <div class="nav-brand">
+                    <div class="phase-nav-tabs">
+                        <button id="navPhase123Btn" class="nav-btn btn-primary" title="Chép lời, nhận diện người nói và trích xuất việc">
+                            🎙️ Giai đoạn 1 - 2 - 3 (Chép lời & Bóc việc)
+                        </button>
+                        <button id="navPhase4Btn" class="nav-btn" title="Chuyển sang trang tóm tắt biên bản và báo cáo mô hình">
+                            📝 Giai đoạn 4: Biên bản & Mô hình AI ➔
+                        </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- Danh sách câu thoại đồng bộ âm thanh -->
-            <div id="dialogueList" class="dialogue-container">
-                <!-- Dữ liệu câu thoại render bằng JavaScript -->
-            </div>
-        </div>
+                <div class="nav-user" id="navUserSection">
+                    <span id="navRoleBadge" class="badge badge-user">Thành Viên (User)</span>
+                    <span id="navUserGreeting" class="user-greeting">Xin chào, Thành Viên</span>
+                    <button id="navAdminSwitchBtn" class="nav-btn" style="display: none;">📊 Quản Trị &amp; Thống Kê</button>
+                    <button id="logoutBtn" class="nav-btn btn-danger">🚪 Đăng xuất</button>
+                </div>
+            </nav>
 
-        </div><div class="card result-card"><div class="review-tabs" role="tablist" aria-label="Kết quả cuộc họp"><button type="button" role="tab" aria-selected="true" data-review-tab="summary">Biên bản</button><button type="button" role="tab" aria-selected="false" data-review-tab="actions">Công việc</button><button type="button" role="tab" aria-selected="false" data-review-tab="decisions">Quyết định</button></div><div id="resultPanels"><div id="summarySection" class="review-panel" style="margin-top: 25px; display: none;" data-review-panel="summary">
-            <div class="card-header-flex">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <h3>Biên bản cuộc họp</h3>
-                        <span id="summaryStatusBadge" class="badge" style="background: #e0f2fe; color: #0369a1; padding: 4px 9px;">Bản nháp AI</span>
-                        <span id="summaryStaleBadge" class="badge" style="background: #fef3c7; color: #b45309; padding: 4px 9px; display: none;">⚠️ Cần cập nhật lại</span>
+            <!-- WORKSPACE CONTENT -->
+            <div class="workspace-content phase56-dashboard" style="padding-top: 24px;">
+                <!-- HEADER INTRO -->
+                <header class="workspace-intro" style="margin-bottom: 20px;">
+                    <div>
+                        <span class="eyebrow">QUY TRÌNH LŨY TIẾN THEO TÀI LIỆU LỘ TRÌNH ĐỒ ÁN</span>
+                        <h1 id="workspaceTitle" style="font-size: 1.6rem; margin: 4px 0 8px;">Xử Lý Cuộc Họp Theo Từng Giai Đoạn</h1>
+                        <p id="workspaceSubtitle" style="color: #64748b; font-size: 0.95rem; margin: 0;">
+                            Mỗi giai đoạn được chạy độc lập bằng nút riêng để bạn kiểm tra trực quan kết quả từng bước!
+                        </p>
                     </div>
-                    <p class="desc" style="margin-bottom: 0;">Nội dung được chọn từ câu nguồn, cần kiểm tra trước khi sử dụng.</p>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <button id="generateSummaryBtn" class="btn btn-secondary">Tạo lại biên bản</button>
-                </div>
-            </div>
-            <div style="margin-top:12px"><label for="summaryHistorySelect">Lịch sử các bản hoàn thành</label>
-              <select id="summaryHistorySelect" aria-label="Lịch sử tóm tắt" style="max-width:100%"></select></div>
-            <p id="summaryLocalStatus" role="status" aria-live="polite"></p>
-            <p id="summaryAttemptInfo" style="color:#b42318"></p>
-            <p id="summaryFallbackAlert" style="display:none;color:#92400e;background:#fff4d5;padding:12px"></p>
-            <!-- Loading indicator -->
-            <div id="summaryLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px;">
-                <div class="spinner"></div>
-                <div>
-                    <strong>Đang phân tích kịch bản &amp; tạo biên bản tóm tắt bằng NLP...</strong>
-                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Quá trình phân loại câu và chọn lọc nội dung đang diễn ra.</p>
-                </div>
-            </div>
+                    <span class="workspace-draft" style="font-size: 0.85rem; padding: 6px 14px;">Mô hình trên máy</span>
+                </header>
 
-            <!-- Cảnh báo kịch bản thay đổi (Stale) -->
-            <div id="summaryStaleAlert" class="alert-box alert-warning" style="display: none; margin-top: 15px; padding: 12px 16px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; color: #92400e;">
-                ⚠️ <strong>Lưu ý:</strong> Kịch bản đối thoại hoặc đầu việc đã bị chỉnh sửa sau lần tóm tắt này. Bạn nên bấm <strong>"Tạo tóm tắt"</strong> lại để đồng bộ thông tin mới nhất.
-            </div>
+                <!-- STATUS MESSAGE -->
+                <div id="statusMessage" class="status-box" style="display: none;" role="status"></div>
 
-            <!-- Nội dung tóm tắt hiển thị -->
-            <div id="summaryContentBox" style="display: none; margin-top: 20px;">
-                <!-- Khu vực 1: Nội dung tóm tắt chính -->
-                <div class="summary-subcard" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                        <h4 style="margin: 0; color: #1e293b;">Nội dung chính</h4>
-                        <div style="display: flex; gap: 8px;">
-                            <button id="editSummaryToggleBtn" class="btn btn-sm btn-secondary">Sửa nội dung</button>
-                            <button id="saveSummaryEditBtn" class="btn btn-sm btn-success" style="display: none;">Lưu chỉnh sửa</button>
-                            <button id="cancelSummaryEditBtn" class="btn btn-sm btn-outline-secondary" style="display: none;">Hủy</button>
+                <!-- ================================================================= -->
+                <!-- GIAI ĐOẠN 1: TIẾP NHẬN AUDIO & LƯU TRỮ CSDL MYSQL -->
+                <!-- ================================================================= -->
+                <section class="stage-card" id="stage1Card">
+                    <div class="stage-header">
+                        <div>
+                            <span class="step-badge step-1">Giai đoạn 1</span>
+                            <h2>Tiếp nhận Audio & Lưu trữ CSDL MySQL</h2>
+                            <p>Tải file âm thanh lên máy chủ FastAPI, nghe thử trực tiếp trên trình duyệt và lưu vào bảng <code>meetings</code>.</p>
                         </div>
                     </div>
 
-                    <div id="summaryDisplayText" style="line-height: 1.6; color: #334155; font-size: 0.95rem; white-space: pre-wrap;"></div>
-                    <textarea id="summaryEditTextarea" class="form-control" rows="5" style="display: none; width: 100%; margin-top: 10px; font-size: 0.95rem; line-height: 1.5;"></textarea>
-
-                    <div id="summaryMetaInfo" style="margin-top: 12px; font-size: 0.82rem; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 8px;">
-                        <span id="summaryMetaMethod">Phương pháp: method_c_guided</span> |
-                        <span id="summaryMetaTime">Thời gian tạo: --</span> |
-                        <span style="color: #d97706;">⚠️ Cần con người kiểm tra</span>
+                    <!-- Vùng kéo thả chọn file -->
+                    <div class="upload-zone" id="dropZone" style="cursor: pointer; padding: 32px 20px; background: #faf5ff; border: 2px dashed #c4b5fd; border-radius: 14px; text-align: center; transition: all 0.2s;">
+                        <div style="font-size: 38px; margin-bottom: 8px;" aria-hidden="true">🎙️</div>
+                        <input type="file" id="audioInput" accept=".mp3,.wav,.m4a,.aac,.flac,.ogg" style="display: none;">
+                        <span class="upload-btn" style="cursor: pointer; display: inline-block; padding: 10px 22px; font-weight: 600; font-size: 0.92rem; background: #ffffff; color: #6d28d9; border: 1.5px solid #ddd6fe; border-radius: 8px; box-shadow: 0 2px 6px rgba(109, 40, 217, 0.08);">
+                            📁 Chọn file âm thanh cuộc họp
+                        </span>
+                        <p id="selectedFileName" style="margin-top: 10px; font-size: 0.85rem; color: #7e22ce;">
+                            Hỗ trợ định dạng: <strong>MP3, WAV, M4A, AAC, FLAC</strong> (hoặc kéo thả file vào đây)
+                        </p>
                     </div>
-                </div>
 
-                <!-- Khu vực 2: Câu quyết định dự đoán -->
-                <!-- Khu vực 3: Bảng công việc & Hạn chót -->
-                <details class="support-details"><summary>Công việc trong bản lưu này</summary><div class="summary-subcard" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;">
-                    <h4 style="margin: 0 0 10px 0; color: #1e293b;">Công việc tại thời điểm lập biên bản</h4>
-                    <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 10px;">
-                        <em>Bản chụp công việc phần 3 tại thời điểm tạo. Khi nguồn thay đổi, bản tóm tắt sẽ có cảnh báo cần cập nhật.</em>
-                    </p>
-                    <div id="summaryActionItemsDisplay">
-                        <!-- Render danh sách action items bằng JS -->
+                    <!-- Trình phát nghe trước âm thanh -->
+                    <div class="audio-preview-section" id="audioPreviewSection" style="display: none; margin: 15px 0;">
+                        <h3>🎧 Trình phát nghe lại âm thanh cuộc họp:</h3>
+                        <audio id="audioPlayer" controls style="width: 100%; margin-top: 6px;"></audio>
                     </div>
-                </div>
-            </details></div>
 
-            <details id="summaryLegacyGenerated" style="display:none;margin:16px 0"><summary>Bản sinh thử nghiệm trong lịch sử</summary>
-                <p id="summaryGroundingInfo"></p><pre id="summaryGeneratedText" style="white-space:pre-wrap;word-break:break-word"></pre></details>
-            <details style="margin:16px 0"><summary>Các câu nguồn tại thời điểm tạo</summary><ol id="summarySourceList"></ol></details>
-            <div id="summaryEmptyHint" class="empty-hint">Chưa có biên bản. Hãy hoàn tất xử lý hoặc chọn Tạo lại biên bản khi đã có bản chép lời.</div><details class="support-details"><summary>Thông tin mô hình</summary><p id="summaryClassifierInfo" style="font-size:.85rem;color:#64748b"></p>
-            </details></div>
-
-        <div id="actionItemsSection" class="review-panel" style="margin-top: 25px; display: none;" data-review-panel="actions">
-            <div class="card-header-flex">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <h3>Công việc &amp; thời hạn</h3>
-                        <span id="actionItemsCountBadge" class="badge" style="background: #e0e7ff; color: #3730a3; padding: 4px 9px;">0 việc</span>
-                    </div>
-                    <p class="desc" style="margin-bottom: 0;">Kiểm tra người phụ trách và hạn chót. Bạn có thể sửa trực tiếp rồi lưu từng việc.</p>
-                </div>
-                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                    <button id="addManualActionBtn" class="btn btn-sm btn-outline-primary">+ Thêm công việc</button>
-                </div>
-            </div>
-
-            <!-- Form Thêm việc thủ công (ẩn/hiện) -->
-            <div id="manualActionBox" class="manual-action-box" style="display: none; margin-top: 15px;">
-                <h4 style="margin-bottom: 10px; color: var(--primary);">➕ Thêm công việc thủ công</h4>
-                <form id="manualActionForm">
-                    <div class="form-row">
-                        <div class="form-group" style="flex: 1;">
-                            <label>Người phụ trách:</label>
-                            <input type="text" id="manualAssignee" placeholder="VD: Lan, Tuấn, Nam..." required>
-                        </div>
-                        <div class="form-group" style="flex: 2;">
-                            <label>Nội dung công việc:</label>
-                            <input type="text" id="manualTask" placeholder="VD: Thiết kế giao diện báo cáo, kiểm thử API..." required>
-                        </div>
-                        <div class="form-group" style="flex: 1;">
-                            <label>Hạn chót (Deadline):</label>
-                            <input type="date" id="manualDeadlineDate">
-                        </div>
-                        <div class="form-group" style="flex: 1;">
-                            <label>Trạng thái:</label>
-                            <select id="manualStatus" class="form-control">
-                                <option value="TODO">TODO (Chưa làm)</option>
-                                <option value="IN_PROGRESS">IN PROGRESS (Đang làm)</option>
-                                <option value="DONE">DONE (Đã xong)</option>
+                    <!-- Tùy chọn tách người nói -->
+                    <div style="display: flex; gap: 16px; align-items: center; margin: 15px 0; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 240px;">
+                            <label class="field-label" for="pipelineSpeaker" style="font-weight: 600; font-size: 0.88rem; color: #334155; margin-bottom: 6px; display: block;">
+                                Cấu hình phân tách giọng nói:
+                            </label>
+                            <select id="pipelineSpeaker" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;">
+                                <option value="auto">👥 Tự động tách từng người nói (Pyannote Diarization 3.1)</option>
+                                <option value="single">👤 Cuộc họp 1 người nói / Bài giảng (Chỉ dùng Whisper)</option>
                             </select>
                         </div>
                     </div>
-                    <div class="form-actions" style="margin-top: 12px; display: flex; gap: 10px;">
-                        <button type="submit" class="btn btn-success btn-sm">💾 Thêm vào danh sách</button>
-                        <button type="button" id="cancelManualActionBtn" class="btn btn-secondary btn-sm">Hủy</button>
+
+                    <!-- Nút gửi lên Server Giai đoạn 1 -->
+                    <div style="margin-top: 15px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <button id="uploadBtn" class="btn btn-primary" style="padding: 11px 24px; font-size: 0.95rem;" disabled>
+                            🚀 Tải lên Server &amp; Lưu MySQL (Giai đoạn 1)
+                        </button>
+                        <span class="muted" style="font-size: 0.85rem;">Dữ liệu sẽ được lưu an toàn vào MySQL và thư mục storage.</span>
                     </div>
-                </form>
-            </div>
 
-            <!-- Hiệu ứng đang chạy NER AI -->
-            <div id="nerLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px;">
-                <div class="spinner"></div>
-                <div>
-                    <strong>Đang quét thực thể tên người &amp; phân tích hạn chót bằng NLP...</strong>
-                    <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Mô hình NlpHUST/ner-vietnamese-electra-base đang xử lý.</p>
-                </div>
-            </div>
+                    <!-- Khung kết quả Giai đoạn 1 -->
+                    <div id="resultBox" class="result-box" style="display: none;"></div>
+                </section>
 
-            <!-- Bảng Action Items -->
-            <div class="table-responsive" style="margin-top: 15px;">
-                <table class="data-table action-items-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 140px;">👤 Người phụ trách</th>
-                            <th style="min-width: 320px;">📋 Nội dung công việc</th>
-                            <th style="width: 210px;">📅 Hạn chót (Deadline)</th>
-                            <th style="width: 140px;">📌 Trạng thái</th>
-                            <th style="width: 120px; text-align: center;">Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="actionItemsTableBody">
-                        <!-- Render bằng JavaScript -->
-                    </tbody>
-                </table>
-            </div>
-            <div id="actionItemsEmptyHint" class="empty-hint" style="display: none; padding: 25px; text-align: center;">
-                Chưa có việc cần làm nào được ghi nhận. Bấm <strong>"⚡ Bóc tách Việc cần làm &amp; Deadline"</strong> để AI tự động phân tích kịch bản hoặc bấm <strong>"+ Thêm việc thủ công"</strong>.
-            </div>
-        </div>
 
-        <div class="review-panel" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 18px;" id="decisionsPanel" data-review-panel="decisions">
-                    <h4 style="margin: 0 0 10px 0; color: #1e293b;">Quyết định cần xác nhận</h4>
-                    <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 10px;">Đối chiếu câu nguồn để xác nhận quyết định cuối cùng. Câu được chọn có thể đã bị thay đổi trong cuộc họp.<em>Các câu được bộ phân loại dự đoán; có thể gồm quyết định cũ đã bị thay/hủy. Bấm mốc thời gian để đối chiếu câu nguồn.</em>
-                    </p>
-                    <ul id="summaryDecisionsList" style="list-style: none; padding-left: 0; margin: 0;">
-                        <!-- Render bằng JS -->
-                    </ul>
-                    <div id="summaryNoDecisionsHint" style="display: none; color: #94a3b8; font-style: italic;">
-                        Không phát hiện câu quyết định rõ ràng nào trong kịch bản.
+                <!-- ================================================================= -->
+                <!-- GIAI ĐOẠN 2: BÓC BĂNG SPEECH-TO-TEXT & TÁCH NGƯỜI NÓI -->
+                <!-- ================================================================= -->
+                <section class="stage-card" id="stage2Card">
+                    <div class="stage-header">
+                        <div>
+                            <span class="step-badge step-2">Giai đoạn 2</span>
+                            <h2>Bóc băng Speech-to-Text &amp; Tách người nói</h2>
+                            <p>Chuyển đổi âm thanh thành kịch bản đối thoại bằng <strong>Faster-Whisper (Small int8)</strong> và phân đoạn người nói bằng <strong>Pyannote 3.1</strong>.</p>
+                        </div>
                     </div>
-                </div>
 
-                </div></div></div></section><details id="advancedWorkflow" class="card advanced-card"><summary>Thao tác nâng cao</summary><p class="muted">Dùng khi cần cập nhật một phần kết quả. Chạy lại từ âm thanh sẽ thay bản chép lời và công việc hiện tại; các bản biên bản cũ vẫn được giữ trong lịch sử.</p><div class="advanced-actions"><button type="button" id="rerunAudioBtn" class="btn btn-secondary">Chạy lại từ âm thanh</button><button type="button" id="retryActionsBtn" class="btn btn-secondary">Trích lại công việc</button></div><label class="reuse-label" id="reuseSlot"><input id="pipelineReuse" type="checkbox" checked> Dùng lại bản chép lời và công việc khi tiếp tục xử lý</label></details><div id="legacyControls" hidden><button id="uploadBtn" class="action-btn" disabled>🚀 Gửi lên Server (FastAPI)</button>
+                    <!-- Nút kích hoạt AI GĐ 2 -->
+                    <div id="aiActionBox" class="ai-action-box" style="display: none; background: #faf5ff; border: 1px solid #e9d5ff; border-radius: 10px; padding: 18px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                            <div>
+                                <strong style="color: #6b21a8; font-size: 1rem; display: block;">Sẵn sàng chạy mô hình AI nhận diện giọng nói tiếng Việt</strong>
+                                <span style="font-size: 0.85rem; color: #7e22ce;">Thuật toán Maximum Overlap sẽ tự động gán từng câu thoại cho Người nói A, B, C...</span>
+                            </div>
+                            <button id="startAiBtn" class="btn btn-primary" style="background: #7e22ce; border-color: #6b21a8; padding: 11px 22px; font-size: 0.95rem;">
+                                🎙️ Bắt đầu bóc băng &amp; Nhận diện người nói (Giai đoạn 2)
+                            </button>
+                        </div>
 
-            <div id="aiActionBox" class="ai-action-box" style="display: none;">
-                <div class="ai-action-header">
+                        <!-- Loading Indicator AI GĐ 2 -->
+                        <div id="aiLoadingIndicator" class="ai-loading" style="display: none; margin-top: 15px; background: #ffffff; padding: 14px; border-radius: 8px; border: 1px solid #d8b4fe;">
+                            <div class="spinner" style="border-top-color: #7e22ce;"></div>
+                            <div>
+                                <strong style="color: #6b21a8;">Đang bóc băng tiếng Việt &amp; nhận diện người nói...</strong>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Quá trình chạy trên CPU có thể mất từ vài chục giây đến vài phút tùy độ dài audio. Vui lòng giữ trang mở.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Khung hiển thị kịch bản cuộc họp -->
+                    <div id="transcriptSection" class="transcript-section" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h3 style="margin: 0; font-size: 1.05rem; color: #1e293b;">Kịch bản đối thoại cuộc họp</h3>
+                                <p class="desc" style="margin: 2px 0 0; font-size: 0.85rem; color: #64748b;">
+                                    Bấm vào bất kỳ câu thoại nào để nghe lại. Câu đang phát sẽ tự động sáng viền vàng (Highlight) và cuộn theo.
+                                </p>
+                            </div>
+                            <div id="transcriptBadges" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+                        </div>
+
+                        <!-- Danh sách bong bóng thoại -->
+                        <div id="dialogueList" class="dialogue-container" style="max-height: 520px; overflow-y: auto; padding-right: 6px;"></div>
+                    </div>
+                </section>
+
+
+                <!-- ================================================================= -->
+                <!-- GIAI ĐOẠN 3: BÓC TÁCH VIỆC CẦN LÀM & HẠN CHÓT (NER HYBRID) -->
+                <!-- ================================================================= -->
+                <section class="stage-card" id="stage3Card">
+                    <div class="stage-header">
+                        <div>
+                            <span class="step-badge step-3">Giai đoạn 3</span>
+                            <h2>Bóc tách Việc cần làm &amp; Hạn chót (NER Hybrid)</h2>
+                            <p>Sử dụng <strong>PhoBERT/Electra NER</strong> kết hợp bộ phân tích thời gian tương đối để trích xuất Ai làm gì và Deadline khi nào.</p>
+                        </div>
+                    </div>
+
+                    <div id="actionItemsSection" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <h3 style="margin: 0; font-size: 1.05rem; color: #1e293b;">Bảng công việc &amp; Thời hạn (Action Items)</h3>
+                                <span id="actionItemsCountBadge" class="badge" style="background: #fef3c7; color: #92400e; padding: 4px 10px; font-weight: 700;">0 việc</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                                <button id="extractActionsBtn" class="btn btn-warning" style="padding: 9px 18px; font-size: 0.9rem; font-weight: 600;">
+                                    ⚡ Bóc tách Việc cần làm &amp; Deadline (Giai đoạn 3)
+                                </button>
+                                <button id="addManualActionBtn" class="btn btn-sm btn-outline-primary" style="padding: 8px 14px;">
+                                    + Thêm việc thủ công
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Form Thêm việc thủ công -->
+                        <div id="manualActionBox" class="manual-action-box" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 16px; margin-bottom: 16px;">
+                            <h4 style="margin: 0 0 12px; color: #92400e; font-size: 0.95rem;">➕ Thêm công việc thủ công</h4>
+                            <form id="manualActionForm">
+                                <div class="form-row" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                                    <div class="form-group">
+                                        <label style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 4px;">Người phụ trách:</label>
+                                        <input type="text" id="manualAssignee" placeholder="VD: Thảo, Nam, Hải..." required style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                                    </div>
+                                    <div class="form-group" style="grid-column: span 2;">
+                                        <label style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 4px;">Nội dung công việc:</label>
+                                        <input type="text" id="manualTask" placeholder="VD: Hoàn thiện kịch bản quảng cáo..." required style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 4px;">Hạn chót (Deadline):</label>
+                                        <input type="date" id="manualDeadlineDate" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                                    </div>
+                                    <div class="form-group">
+                                        <label style="font-weight: 600; font-size: 0.82rem; display: block; margin-bottom: 4px;">Trạng thái:</label>
+                                        <select id="manualStatus" style="width: 100%; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                                            <option value="TODO">TODO (Chưa làm)</option>
+                                            <option value="IN_PROGRESS">IN PROGRESS (Đang làm)</option>
+                                            <option value="DONE">DONE (Đã xong)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 14px; display: flex; gap: 10px;">
+                                    <button type="submit" class="btn btn-success btn-sm">💾 Thêm vào danh sách</button>
+                                    <button type="button" id="cancelManualActionBtn" class="btn btn-secondary btn-sm">Hủy</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Hiệu ứng đang chạy NER AI -->
+                        <div id="nerLoadingIndicator" class="ai-loading" style="display: none; margin: 15px 0; background: #fffbeb; padding: 14px; border-radius: 8px; border: 1px solid #fde68a;">
+                            <div class="spinner" style="border-top-color: #d97706;"></div>
+                            <div>
+                                <strong style="color: #92400e;">Đang quét thực thể tên người &amp; phân tích hạn chót bằng NLP...</strong>
+                                <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">Mô hình NlpHUST/ner-vietnamese-electra-base đang xử lý.</p>
+                            </div>
+                        </div>
+
+                        <!-- Bảng Action Items -->
+                        <div class="table-responsive">
+                            <table class="data-table action-items-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="background: #f8fafc; border-bottom: 2px solid #e2e8f0; text-align: left;">
+                                        <th style="padding: 10px; width: 150px;">👤 Người phụ trách</th>
+                                        <th style="padding: 10px;">📋 Nội dung công việc</th>
+                                        <th style="padding: 10px; width: 220px;">📅 Hạn chót (Deadline)</th>
+                                        <th style="padding: 10px; width: 140px;">📌 Trạng thái</th>
+                                        <th style="padding: 10px; width: 110px; text-align: center;">Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="actionItemsTableBody">
+                                    <!-- Render bằng JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="actionItemsEmptyHint" class="empty-hint" style="display: none; padding: 20px; text-align: center; color: #64748b;">
+                            Chưa có việc cần làm nào được ghi nhận. Bấm nút <strong>"⚡ Bóc tách Việc cần làm &amp; Deadline"</strong> để AI tự động phân tích kịch bản.
+                        </div>
+                    </div>
+
+                    <div id="actionItemsPlaceholder" style="padding: 20px; text-align: center; color: #94a3b8; background: #f8fafc; border-radius: 8px; border: 1px dashed #e2e8f0;">
+                        Sau khi hoàn thành <strong>Giai đoạn 2 (Bóc băng)</strong>, chức năng bóc tách công việc sẽ tự động sẵn sàng tại đây.
+                    </div>
+                </section>
+
+
+                <!-- ================================================================= -->
+                <!-- BANNER CHUYỂN TIẾP SANG GIAI ĐOẠN 4: BIÊN BẢN & MÔ HÌNH -->
+                <!-- ================================================================= -->
+                <div id="phase4TransitionCard" class="next-phase-banner" style="display: none;">
                     <div>
-                        <h3>🤖 Giai đoạn 2: Bóc băng &amp; Tách người nói AI</h3>
-                        <p class="desc" style="margin-bottom: 0;">Mô hình: Faster-Whisper Small (int8) + Pyannote Diarization 3.1.</p>
+                        <h3>🎉 Đã hoàn tất xử lý Giai đoạn 1, 2 và 3!</h3>
+                        <p>Kịch bản đối thoại và danh sách công việc đã sẵn sàng trong MySQL. Bước tiếp theo: Chuyển sang <strong>Giai đoạn 4</strong> để chạy mô hình tóm tắt biên bản và xem báo cáo thực nghiệm.</p>
                     </div>
-                    <button id="startAiBtn" class="btn btn-primary btn-ai">🎙️ Bắt đầu bóc băng &amp; Nhận diện người nói</button>
+                    <button id="goToPhase4Btn" class="btn btn-primary" style="background: #6d28d9; border-color: #5b21b6; padding: 12px 24px; font-size: 0.95rem; font-weight: 700; white-space: nowrap;">
+                        📝 Chuyển sang Giai đoạn 4: Biên bản &amp; Mô hình ➔
+                    </button>
                 </div>
 
-                <!-- Hiệu ứng đang chạy AI -->
-                <div id="aiLoadingIndicator" class="ai-loading" style="display: none;">
-                    <div class="spinner"></div>
-                    <div>
-                        <strong>Đang xử lý âm thanh tiếng Việt &amp; tách từng người nói...</strong>
-                        <p style="font-size: 0.85rem; color: #64748b; margin-top: 4px;">File dài xử lý trên CPU có thể mất nhiều phút. Vui lòng giữ trang mở và không bấm chạy lại.</p>
-                    </div>
-                </div>
             </div>
-        <button id="quickExtractActionsBtn" class="btn btn-warning btn-sm">⚡ Bóc tách Action Items</button>
-                    <button id="extractActionsBtn" class="btn btn-warning">⚡ Bóc tách Việc cần làm &amp; Deadline</button>
-                    </div></div></div></main></div><!-- 1. Thanh điều hướng Header -->
+        </main>
+    </div>
+
     <!-- Scripts -->
-    <script src="js/common.js"></script>
-    <script src="js/summary.js"></script>
-    <script src="js/workspace.js"></script>
-<script src="js/phase56.js"></script>
-<dialog id="rerunDialog" class="confirm-dialog"><h2>Chạy lại từ âm thanh?</h2><p>Bản chép lời và công việc hiện tại sẽ được thay bằng kết quả mới. Biên bản đã lưu vẫn còn trong lịch sử và có thể được đánh dấu cần cập nhật.</p><div><button type="button" id="cancelRerun" class="btn btn-secondary">Giữ kết quả hiện tại</button><button type="button" id="confirmRerun" class="btn btn-primary">Chạy lại</button></div></dialog><script src="js/workspace-flow.js"></script></body>
+    <script src="js/common.js?v=2.2"></script>
+    <script src="js/workspace.js?v=2.2"></script>
+    <script src="js/rasa-chatbot.js?v=1.0"></script>
+    <script>
+        // Điều hướng nút chuyển sang Giai đoạn 4
+        document.getElementById('goToPhase4Btn')?.addEventListener('click', () => {
+            const mid = sessionStorage.getItem('meeting_ai_current_id');
+            window.location.href = mid ? `summary.html?meeting_id=${mid}` : 'summary.html';
+        });
+    </script>
+</body>
 
 </html>

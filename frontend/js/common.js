@@ -80,6 +80,34 @@ function initNavbar(activePage = 'workspace') {
         }
     }
 
+    const navPhase123Btn = document.getElementById('navPhase123Btn');
+    const navPhase4Btn = document.getElementById('navPhase4Btn');
+
+    if (navPhase123Btn) {
+        navPhase123Btn.style.display = 'inline-flex';
+        if (activePage === 'workspace' || activePage === 'phase123') {
+            navPhase123Btn.classList.add('btn-primary');
+        } else {
+            navPhase123Btn.classList.remove('btn-primary');
+        }
+        navPhase123Btn.onclick = () => {
+            window.location.href = 'workspace.html';
+        };
+    }
+
+    if (navPhase4Btn) {
+        navPhase4Btn.style.display = 'inline-flex';
+        if (activePage === 'summary' || activePage === 'phase4') {
+            navPhase4Btn.classList.add('btn-primary');
+        } else {
+            navPhase4Btn.classList.remove('btn-primary');
+        }
+        navPhase4Btn.onclick = () => {
+            const mid = sessionStorage.getItem('meeting_ai_current_id');
+            window.location.href = mid ? `summary.html?meeting_id=${mid}` : 'summary.html';
+        };
+    }
+
     // Nút chuyển hướng giữa Workspace và Admin
     if (user.role === 'admin') {
         if (navAdminSwitchBtn) {

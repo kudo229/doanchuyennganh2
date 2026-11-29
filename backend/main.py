@@ -4,6 +4,20 @@ for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
 
+try:
+    import torch
+    # Tương thích PyTorch 2.6+: Cho phép Pyannote và các mô hình AI nạp checkpoint pickle an toàn
+    _orig_torch_load = torch.load
+
+    def _safe_torch_load(*args, **kwargs):
+        if kwargs.get("weights_only") is None:
+            kwargs["weights_only"] = False
+        return _orig_torch_load(*args, **kwargs)
+
+    torch.load = _safe_torch_load
+except ImportError:
+    pass
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -34,6 +48,8 @@ app.mount("/api/storage", StaticFiles(directory=str(STORAGE_DIR)), name="storage
 app.include_router(auth_router)
 app.include_router(admin_router)
 app.include_router(meeting_router)
+from backend.controllers import chat_router
+app.include_router(chat_router)
 from backend.controllers.processing_controller import router as processing_router
 app.include_router(processing_router)
 

@@ -1,0 +1,22 @@
+version: "3.1"
+
+rules:
+  - rule: Chào hỏi
+    steps:
+      - intent: greet
+      - action: utter_greet
+
+  - rule: Tạm biệt
+    steps:
+      - intent: goodbye
+      - action: utter_goodbye
+
+  - rule: Tìm kiếm câu thoại trong kịch bản (Giai đoạn 2 - TF-IDF & Cosine Similarity)
+    steps:
+      - intent: search_transcript
+      - action: action_search_transcript
+
+  - rule: Hỏi công việc được giao (Giai đoạn 3 - Action Items)
+    steps:
+      - intent: ask_task
+      - action: action_ask_task

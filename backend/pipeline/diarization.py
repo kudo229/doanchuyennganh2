@@ -3,6 +3,23 @@ from pathlib import Path
 from typing import List, Dict, Any, Optional, Union
 try:
     import torch
+    # Tương thích PyTorch 2.6+: PyTorch 2.6 mặc định weights_only=True làm gián đoạn nạp checkpoint của Pyannote & Lightning Fabric
+    _orig_torch_load = torch.load
+
+    def _safe_torch_load(*args, **kwargs):
+        if kwargs.get("weights_only") is None:
+            kwargs["weights_only"] = False
+        return _orig_torch_load(*args, **kwargs)
+
+    torch.load = _safe_torch_load
+
+    try:
+        from torch.torch_version import TorchVersion
+        if hasattr(torch.serialization, "add_safe_globals"):
+            torch.serialization.add_safe_globals([TorchVersion])
+    except Exception:
+        pass
+
     from pyannote.audio import Pipeline
 except ImportError:
     torch = None

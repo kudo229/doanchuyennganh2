@@ -1,0 +1,40 @@
+version: "3.1"
+
+nlu:
+  - intent: greet
+    examples: |
+      - xin chào
+      - chào bot
+      - hello
+      - hi
+      - chào bạn
+
+  - intent: goodbye
+    examples: |
+      - tạm biệt
+      - bye
+      - goodbye
+      - chào nhé
+      - cảm ơn bot nhé
+
+  - intent: search_transcript
+    examples: |
+      - tìm đoạn nói về [bảo mật](topic)
+      - trong cuộc họp có nhắc đến [kịch bản quảng cáo](topic) không
+      - ai nói về [máy chủ website](topic)
+      - tìm câu thảo luận về [khảo sát khách hàng](topic)
+      - tìm phát biểu về [banner truyền thông](topic)
+      - tìm nội dung về [tiến độ dự án](topic)
+      - có đoạn nào nhắc đến [dữ liệu](topic) không
+      - tìm thảo luận về [báo cáo](topic)
+
+  - intent: ask_task
+    examples: |
+      - [Thảo](person) làm việc gì
+      - [Nam](person) được giao việc gì
+      - [Hải](person) có nhiệm vụ nào không
+      - kiểm tra công việc của [Thảo](person)
+      - công việc của [Nam](person) là gì
+      - việc của [Hải](person) hạn chót khi nào
+      - [Thảo](person) phải làm gì
+      - xem việc của [Nam](person)

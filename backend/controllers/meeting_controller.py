@@ -58,6 +58,7 @@ def transcribe_meeting(
     meeting_id: int,
     model_size: str = "small",
     device: str = "cpu",
+    speaker_mode: str = "auto",
     db: Session = Depends(get_db)
 ):
     """
@@ -75,7 +76,8 @@ def transcribe_meeting(
             db=db,
             meeting_id=meeting_id,
             model_size=model_size,
-            device=device
+            device=device,
+            speaker_mode=speaker_mode
         )
 
 @router.post("/api/meetings/{meeting_id}/extract-actions", summary="Bóc tách Việc cần làm & Hạn chót (NER Hybrid Pipeline)")

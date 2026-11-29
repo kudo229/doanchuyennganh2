@@ -1,0 +1,370 @@
+/* ==============================================================================
+   RASA CHATBOT FLOATING WIDGET STYLES (GÓC DƯỚI BÊN PHẢI)
+   Thiết kế hiện đại, responsive, gradient Indigo/Purple, hỗ trợ Dark/Light Theme
+   ============================================================================== */
+
+/* 1. NÚT KÍCH HOẠT CHATBOT NỔI (FLOATING BUTTON) */
+.rasa-floating-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 9999;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    user-select: none;
+    outline: none;
+}
+
+.rasa-floating-btn:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5), 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.rasa-floating-btn:active {
+    transform: scale(0.96);
+}
+
+/* Chấm xanh online báo hiệu bot sẵn sàng */
+.rasa-online-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 14px;
+    height: 14px;
+    background: #10b981;
+    border: 2.5px solid #ffffff;
+    border-radius: 50%;
+}
+
+/* Tooltip hiển thị khi hover vào nút */
+.rasa-btn-tooltip {
+    position: absolute;
+    right: 72px;
+    background: #1e1b4b;
+    color: #f5f3ff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rasa-floating-btn:hover .rasa-btn-tooltip {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 2. CỬA SỔ CHATBOX (FLOATING CHAT WINDOW) */
+.rasa-chat-box {
+    position: fixed;
+    bottom: 88px;
+    right: 24px;
+    width: 360px;
+    max-width: calc(100vw - 32px);
+    height: 500px;
+    max-height: calc(100vh - 120px);
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(124, 58, 237, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9998;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.92) translateY(16px);
+    transform-origin: bottom right;
+    transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rasa-chat-box.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1) translateY(0);
+}
+
+/* 3. HEADER CỬA SỔ CHAT */
+.rasa-chat-header {
+    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+    color: #ffffff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.rasa-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rasa-header-avatar {
+    width: 38px;
+    height: 38px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.rasa-header-title {
+    margin: 0;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.rasa-header-subtitle {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: #e0e7ff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rasa-header-subtitle .context-pill {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+
+.rasa-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rasa-header-btn {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.rasa-header-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* 4. GỢI Ý CÂU HỎI NHANH (SUGGESTIONS ROW) */
+.rasa-quick-suggestions {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;
+}
+
+.rasa-quick-suggestions::-webkit-scrollbar {
+    display: none;
+}
+
+.rasa-suggestion-chip {
+    padding: 4px 10px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    flex-shrink: 0;
+}
+
+.rasa-suggestion-chip:hover {
+    background: #ede9fe;
+    color: #6d28d9;
+    border-color: #c4b5fd;
+}
+
+/* 5. KHUNG HIỂN THỊ TIN NHẮN (MESSAGE BODY) */
+.rasa-chat-messages {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #fdfdfd;
+}
+
+.rasa-msg-row {
+    display: flex;
+    flex-direction: column;
+    max-width: 86%;
+    animation: fadeInMsg 0.2s ease-out;
+}
+
+@keyframes fadeInMsg {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rasa-msg-row.bot {
+    align-self: flex-start;
+}
+
+.rasa-msg-row.user {
+    align-self: flex-end;
+}
+
+.rasa-msg-bubble {
+    padding: 10px 14px;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.rasa-msg-row.bot .rasa-msg-bubble {
+    background: #f1f5f9;
+    color: #1e293b;
+    border-bottom-left-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.rasa-msg-row.user .rasa-msg-bubble {
+    background: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+    color: #ffffff;
+    border-bottom-right-radius: 3px;
+    box-shadow: 0 2px 6px rgba(124, 58, 237, 0.2);
+}
+
+.rasa-msg-bubble p {
+    margin: 0 0 6px 0;
+}
+
+.rasa-msg-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.rasa-msg-time {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    margin-top: 3px;
+    padding: 0 4px;
+}
+
+.rasa-msg-row.user .rasa-msg-time {
+    text-align: right;
+}
+
+/* Hiệu ứng gõ chữ (Typing Indicator) */
+.rasa-typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    background: #f1f5f9;
+    border-radius: 14px;
+    width: fit-content;
+    border-bottom-left-radius: 3px;
+}
+
+.rasa-typing-dot {
+    width: 6px;
+    height: 6px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.rasa-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.rasa-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* 6. THANH NHẬP LIỆU (FOOTER INPUT) */
+.rasa-chat-footer {
+    padding: 10px 12px;
+    background: #ffffff;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.rasa-chat-input {
+    flex: 1;
+    padding: 9px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    font-size: 0.88rem;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rasa-chat-input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.rasa-chat-send-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+    border: none;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.15s, opacity 0.15s;
+    flex-shrink: 0;
+}
+
+.rasa-chat-send-btn:hover {
+    transform: scale(1.05);
+}
+
+.rasa-chat-send-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
