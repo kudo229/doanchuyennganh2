@@ -7,12 +7,18 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Khởi tạo thanh điều hướng Navbar
     initNavbar('workspace');
 
+    // Biến lưu trữ trạng thái phần cứng
+    let currentHardwareDevice = 'cuda';
+    let currentGpuName = 'NVIDIA GeForce GTX 1650';
+
     // Kiểm tra và hiển thị card GPU tăng tốc
     const checkHardwareDevice = async () => {
         try {
             const res = await fetch(`${API_BASE}/api/system/device`);
             if (res.ok) {
                 const data = await res.json();
+                currentHardwareDevice = data.device || 'cuda';
+                currentGpuName = data.gpu_name || 'NVIDIA GeForce GTX 1650';
                 const badge = document.getElementById('hardwareStatusBadge');
                 if (badge && data.badge_text) {
                     badge.textContent = data.badge_text;
@@ -308,7 +314,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         startAiBtn.disabled = true;
         aiLoadingIndicator.style.display = 'flex';
-        showStatus(`Đang thực thi bóc băng & tách người nói cho cuộc họp #${currentMeetingId}...`, 'info');
+        const isGpu = currentHardwareDevice === 'cuda';
+        const gpuTxt = isGpu ? `trên ⚡ GPU ${currentGpuName} (CUDA)` : 'trên 🖥️ CPU';
+        showStatus(`Đang thực thi bóc băng & tách người nói ${gpuTxt} cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
             const speakerMode = document.getElementById('pipelineSpeaker')?.value || 'auto';
@@ -514,7 +522,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (nerLoadingIndicator) nerLoadingIndicator.style.display = 'flex';
         if (actionItemsSection) actionItemsSection.style.display = 'block';
 
-        showStatus(`Đang dùng NLP bóc tách người phụ trách & deadline cho cuộc họp #${currentMeetingId}...`, 'info');
+        const isGpu = currentHardwareDevice === 'cuda';
+        const gpuTxt = isGpu ? `bằng ⚡ GPU NLP (${currentGpuName})` : 'bằng NLP';
+        showStatus(`Đang ${gpuTxt} bóc tách người phụ trách & deadline cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
             const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/extract-actions?device=auto`, {
