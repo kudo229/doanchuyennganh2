@@ -107,7 +107,7 @@ def process_meeting_transcription(
         diar_device = "cuda" if has_torch_cuda else "cpu"
 
     stt_compute = "float16" if stt_device == "cuda" else "int8"
-    gpu_tag = " [⚡ GPU CUDA]" if stt_device == "cuda" else " [🖥️ CPU]"
+    gpu_tag = " [⚡ GPU]" if stt_device == "cuda" else " [🖥️ CPU]"
 
     if stt_device == 'cpu' or diar_device == 'cpu':
         torch.set_num_threads(max(1,int(os.getenv('MEETING_AI_CPU_THREADS','4'))))
@@ -140,7 +140,7 @@ def process_meeting_transcription(
         )
         transcript_segments = stt_result.get("segments", [])
 
-        diar_tag = " [⚡ GPU CUDA]" if diar_device == "cuda" else " [🖥️ CPU]"
+        diar_tag = " [⚡ GPU]" if diar_device == "cuda" else " [🖥️ CPU]"
         report('diarization', f"Đang nhận diện người nói{diar_tag}...")
         # 5. Tách người nói Speaker Diarization (pyannote.audio)
         print(f"-> [Meeting #{meeting_id}] Đang nhận diện người nói bằng pyannote.audio (device={diar_device})...")

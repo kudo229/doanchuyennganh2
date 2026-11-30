@@ -81,11 +81,11 @@ def get_hardware_device_info():
     return {
         "status": "success",
         "device": "cuda" if is_gpu else "cpu",
-        "gpu_name": gpu_name or "CPU Intel/AMD",
+        "gpu_name": "GPU" if is_gpu else "CPU",
         "whisper_cuda": has_ct2_cuda,
         "torch_cuda": torch_cuda,
         "torch_err": torch_err,
-        "badge_text": f"⚡ GPU: {gpu_name} (CUDA)" if is_gpu else "🖥️ Chế độ CPU"
+        "badge_text": "⚡ Chế độ GPU" if is_gpu else "🖥️ Chế độ CPU"
     }
 
 

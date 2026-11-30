@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Biến lưu trữ trạng thái phần cứng
     let currentHardwareDevice = 'cuda';
-    let currentGpuName = 'NVIDIA GeForce GTX 1650';
+    let currentGpuName = 'GPU';
 
     // Kiểm tra và hiển thị card GPU tăng tốc
     const checkHardwareDevice = async () => {
@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (res.ok) {
                 const data = await res.json();
                 currentHardwareDevice = data.device || 'cuda';
-                currentGpuName = data.gpu_name || 'NVIDIA GeForce GTX 1650';
+                currentGpuName = data.gpu_name || 'GPU';
                 const badge = document.getElementById('hardwareStatusBadge');
                 if (badge && data.badge_text) {
                     badge.textContent = data.badge_text;
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', () => {
         startAiBtn.disabled = true;
         aiLoadingIndicator.style.display = 'flex';
         const isGpu = currentHardwareDevice === 'cuda';
-        const gpuTxt = isGpu ? `trên ⚡ GPU ${currentGpuName} (CUDA)` : 'trên 🖥️ CPU';
+        const gpuTxt = isGpu ? 'trên ⚡ GPU' : 'trên 🖥️ CPU';
         showStatus(`Đang thực thi bóc băng & tách người nói ${gpuTxt} cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
@@ -523,7 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (actionItemsSection) actionItemsSection.style.display = 'block';
 
         const isGpu = currentHardwareDevice === 'cuda';
-        const gpuTxt = isGpu ? `bằng ⚡ GPU NLP (${currentGpuName})` : 'bằng NLP';
+        const gpuTxt = isGpu ? 'bằng ⚡ GPU' : 'bằng NLP';
         showStatus(`Đang ${gpuTxt} bóc tách người phụ trách & deadline cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
