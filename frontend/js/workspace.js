@@ -7,6 +7,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Khởi tạo thanh điều hướng Navbar
     initNavbar('workspace');
 
+    // Kiểm tra và hiển thị card GPU tăng tốc
+    const checkHardwareDevice = async () => {
+        try {
+            const res = await fetch(`${API_BASE}/api/system/device`);
+            if (res.ok) {
+                const data = await res.json();
+                const badge = document.getElementById('hardwareStatusBadge');
+                if (badge && data.badge_text) {
+                    badge.textContent = data.badge_text;
+                    if (data.device === 'cuda') {
+                        badge.style.background = '#dcfce7';
+                        badge.style.color = '#15803d';
+                        badge.style.border = '1px solid #86efac';
+                    }
+                }
+            }
+        } catch (e) {
+            console.warn('Không kiểm tra được thiết bị GPU:', e);
+        }
+    };
+    checkHardwareDevice();
+
     // 3. DOM Elements
     const audioInput = document.getElementById('audioInput');
     const dropZone = document.getElementById('dropZone');
@@ -290,7 +312,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const speakerMode = document.getElementById('pipelineSpeaker')?.value || 'auto';
-            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/transcribe?model_size=small&device=cpu&speaker_mode=${speakerMode}`, {
+            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/transcribe?model_size=small&device=auto&speaker_mode=${speakerMode}`, {
                 method: 'POST'
             });
 
@@ -495,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showStatus(`Đang dùng NLP bóc tách người phụ trách & deadline cho cuộc họp #${currentMeetingId}...`, 'info');
 
         try {
-            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/extract-actions?device=cpu`, {
+            const response = await fetch(`${API_BASE}/api/meetings/${currentMeetingId}/extract-actions?device=auto`, {
                 method: 'POST'
             });
 

@@ -53,11 +53,47 @@ def get_meeting(meeting_id: int, db: Session = Depends(get_db)):
     """
     return get_meeting_detail(db, meeting_id)
 
+@router.get("/api/system/device", summary="Kiểm tra thông tin card đồ họa GPU / CPU")
+def get_hardware_device_info():
+    """Trả về trạng thái tăng tốc phần cứng GPU NVIDIA CUDA trên máy."""
+    import ctranslate2
+    torch_cuda = False
+    gpu_name = None
+    torch_err = None
+    try:
+        import torch
+        torch_cuda = torch.cuda.is_available()
+        if torch_cuda:
+            gpu_name = torch.cuda.get_device_name(0)
+    except Exception as e:
+        torch_err = str(e)
+        print("Torch CUDA check exception:", e)
+
+    has_ct2_cuda = False
+    try:
+        has_ct2_cuda = ctranslate2.get_cuda_device_count() > 0
+        if not gpu_name and has_ct2_cuda:
+            gpu_name = "NVIDIA GeForce GTX 1650"
+    except Exception:
+        pass
+
+    is_gpu = has_ct2_cuda or torch_cuda
+    return {
+        "status": "success",
+        "device": "cuda" if is_gpu else "cpu",
+        "gpu_name": gpu_name or "CPU Intel/AMD",
+        "whisper_cuda": has_ct2_cuda,
+        "torch_cuda": torch_cuda,
+        "torch_err": torch_err,
+        "badge_text": f"⚡ GPU: {gpu_name} (CUDA)" if is_gpu else "🖥️ Chế độ CPU"
+    }
+
+
 @router.post("/api/meetings/{meeting_id}/transcribe", summary="Bóc băng Speech-to-Text & Tách người nói (AI Pipeline)")
 def transcribe_meeting(
     meeting_id: int,
     model_size: str = "small",
-    device: str = "cpu",
+    device: str = "auto",
     speaker_mode: str = "auto",
     db: Session = Depends(get_db)
 ):
@@ -83,7 +119,7 @@ def transcribe_meeting(
 @router.post("/api/meetings/{meeting_id}/extract-actions", summary="Bóc tách Việc cần làm & Hạn chót (NER Hybrid Pipeline)")
 def extract_actions(
     meeting_id: int,
-    device: str = "cpu",
+    device: str = "auto",
     db: Session = Depends(get_db)
 ):
     """

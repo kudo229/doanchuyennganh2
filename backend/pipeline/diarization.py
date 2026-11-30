@@ -78,9 +78,12 @@ def get_diarization_pipeline(
         if pipeline is None:
             raise RuntimeError("Không nạp được Pyannote; kiểm tra quyền tải model.")
 
-    # Chọn thiết bị chạy (Ưu tiên GPU CUDA nếu có, fallback về CPU)
-    if device is None:
+    # Chọn thiết bị chạy (Ưu tiên GPU CUDA nếu có, fallback an toàn về CPU)
+    if device in (None, "auto"):
         selected_device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    elif str(device).lower() == "cuda" and not torch.cuda.is_available():
+        print("⚠️ PyTorch hiện tại chưa cài CUDA, tự động phân bổ Pyannote chạy trên CPU...")
+        selected_device = torch.device("cpu")
     else:
         selected_device = torch.device(device)
 

@@ -18,12 +18,13 @@ from backend.pipeline.hybrid_extractor import extract_action_items_from_segments
 def speech_to_text(
     audio_path: Union[str, Path],
     model_size: str = "small",
-    device: str = "cpu",
-    compute_type: str = "int8",
+    device: Optional[str] = "auto",
+    compute_type: Optional[str] = None,
     language: str = "vi"
 ) -> Dict[str, Any]:
     """
     Nghiệp vụ bóc băng âm thanh cuộc họp sang văn bản.
+    Tự động kích hoạt GPU CUDA nếu có, tối ưu thời gian xử lý.
     """
     return transcribe(
         audio_path=audio_path,
@@ -60,7 +61,7 @@ def process_meeting_transcription(
     db: Session,
     meeting_id: int,
     model_size: str = "small",
-    device: str = "cpu",
+    device: str = "auto",
     speaker_mode: str = "auto",
     progress_callback=None
 ) -> Dict[str, Any]:
@@ -69,7 +70,7 @@ def process_meeting_transcription(
     1. Lấy thông tin cuộc họp và kiểm tra file âm thanh.
     2. Cập nhật trạng thái 'PROCESSING'.
     3. Chuẩn hóa file về 16kHz Mono WAV (FFmpeg).
-    4. Bóc băng văn bản (faster-whisper small int8).
+    4. Bóc băng văn bản (Tự động ưu tiên GPU CUDA qua faster-whisper float16).
     5. Tách người nói (pyannote/speaker-diarization-3.1).
     6. Chạy thuật toán Alignment (Maximum Overlap) gán từng câu thoại cho Người nói A, Người nói B...
     7. Lưu toàn bộ câu thoại vào bảng 'transcript_segments' trong MySQL.
@@ -83,8 +84,32 @@ def process_meeting_transcription(
     def report(stage,message):
         if progress_callback:progress_callback(stage,message)
 
-    if device == 'cpu':
-        import torch
+    # Nhận diện GPU CUDA có sẵn trên máy
+    import ctranslate2
+    has_ct2_cuda = False
+    try:
+        has_ct2_cuda = ctranslate2.get_cuda_device_count() > 0
+    except Exception:
+        has_ct2_cuda = False
+
+    import torch
+    has_torch_cuda = torch.cuda.is_available() if torch else False
+
+    # Xác định thiết bị tối ưu cho từng mô hình
+    if device == "cpu":
+        stt_device = "cpu"
+        diar_device = "cpu"
+    elif device == "cuda":
+        stt_device = "cuda" if has_ct2_cuda else "cpu"
+        diar_device = "cuda" if has_torch_cuda else "cpu"
+    else:  # "auto"
+        stt_device = "cuda" if has_ct2_cuda else "cpu"
+        diar_device = "cuda" if has_torch_cuda else "cpu"
+
+    stt_compute = "float16" if stt_device == "cuda" else "int8"
+    gpu_tag = " [⚡ GPU CUDA]" if stt_device == "cuda" else " [🖥️ CPU]"
+
+    if stt_device == 'cpu' or diar_device == 'cpu':
         torch.set_num_threads(max(1,int(os.getenv('MEETING_AI_CPU_THREADS','4'))))
 
     audio_file = Path(meeting.audio_path)
@@ -103,26 +128,27 @@ def process_meeting_transcription(
         wav_path = convert_to_wav_16k_mono(audio_file)
         duration_sec = get_audio_duration(wav_path)
 
-        report('asr','Đang bóc băng. File dài trên CPU có thể mất nhiều phút.')
+        report('asr', f"Đang bóc băng bằng Faster-Whisper{gpu_tag}...")
         # 4. Bóc băng Speech-to-Text (faster-whisper)
-        print(f"-> [Meeting #{meeting_id}] Đang bóc băng tiếng Việt bằng faster-whisper...")
+        print(f"-> [Meeting #{meeting_id}] Đang bóc băng tiếng Việt bằng faster-whisper (device={stt_device}, compute={stt_compute})...")
         stt_result = speech_to_text(
             audio_path=wav_path,
             model_size=model_size,
-            device=device,
-            compute_type="int8",
+            device=stt_device,
+            compute_type=stt_compute,
             language="vi"
         )
         transcript_segments = stt_result.get("segments", [])
 
-        report('diarization','Đang xử lý người nói.')
+        diar_tag = " [⚡ GPU CUDA]" if diar_device == "cuda" else " [🖥️ CPU]"
+        report('diarization', f"Đang nhận diện người nói{diar_tag}...")
         # 5. Tách người nói Speaker Diarization (pyannote.audio)
-        print(f"-> [Meeting #{meeting_id}] Đang nhận diện người nói bằng pyannote.audio...")
+        print(f"-> [Meeting #{meeting_id}] Đang nhận diện người nói bằng pyannote.audio (device={diar_device})...")
         if speaker_mode == 'single':
             diar_result={'turns':[{'start':0.0,'end':duration_sec,'speaker':'Người nói A'}],
                 'num_speakers':1,'speakers':['Người nói A']}
         else:
-            diar_result = speaker_diarization(audio_path=wav_path,device=device)
+            diar_result = speaker_diarization(audio_path=wav_path, device=diar_device)
         diar_turns = diar_result.get("turns", [])
 
         report('alignment','Ghép câu thoại với người nói.')
@@ -208,7 +234,7 @@ def process_meeting_transcription(
 def extract_and_save_action_items(
     db: Session,
     meeting_id: int,
-    device: str = "cpu"
+    device: str = "auto"
 ) -> Dict[str, Any]:
     """
     Toàn bộ quy trình AI Giai đoạn 3 (NER Hybrid + Database Persistence):
@@ -219,6 +245,8 @@ def extract_and_save_action_items(
     5. Lưu toàn bộ danh sách công việc vào bảng 'action_items' trong MySQL.
     6. Trả về kết quả hoàn chỉnh để hiển thị lên bảng Web UI.
     """
+    import torch
+    ner_device = "cuda" if (device in ("auto", "cuda") and torch and torch.cuda.is_available()) else "cpu"
     meeting = db.query(Meeting).filter(Meeting.id == meeting_id).first()
     if not meeting:
         raise HTTPException(status_code=404, detail=f"Không tìm thấy cuộc họp #{meeting_id}")
@@ -251,11 +279,11 @@ def extract_and_save_action_items(
 
     base_date = meeting.created_at.date() if meeting.created_at else date.today()
 
-    print(f"-> [Meeting #{meeting_id}] Bắt đầu bóc tách Action Items (NER Hybrid) với {len(segments_data)} câu thoại...")
+    print(f"-> [Meeting #{meeting_id}] Bắt đầu bóc tách Action Items (NER Hybrid, device={ner_device}) với {len(segments_data)} câu thoại...")
     extracted_actions = extract_action_items_from_segments(
         segments=segments_data,
         base_date=base_date,
-        device=device
+        device=ner_device
     )
 
     try:

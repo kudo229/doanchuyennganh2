@@ -1,8 +1,24 @@
 # Windows pipes/consoles may otherwise use a legacy code page for logs.
+import os
 import sys
+from pathlib import Path
+
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+
+# Tự động nạp NVIDIA CUDA DLL (cuBLAS, cuDNN) cho GPU trên Windows
+_venv_nvidia = Path(sys.prefix) / "Lib" / "site-packages" / "nvidia"
+if _venv_nvidia.exists():
+    for _sub in ("cublas", "cudnn", "cuda_nvrtc"):
+        _bin = _venv_nvidia / _sub / "bin"
+        if _bin.exists():
+            os.environ["PATH"] = str(_bin) + os.pathsep + os.environ.get("PATH", "")
+            if hasattr(os, "add_dll_directory"):
+                try:
+                    os.add_dll_directory(str(_bin))
+                except Exception:
+                    pass
 
 try:
     import torch
